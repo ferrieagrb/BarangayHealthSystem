@@ -290,9 +290,8 @@ class AppearancePreferencesTest extends TestCase
         $data['puroks'] = collect([$purok]);
         $data['subgroups'] = collect([$subgroup]);
         $data['bhws'] = collect([$worker]);
-        $data['availableSupplies'] = collect();
         foreach (['adminActivityLogs', 'securityLogs', 'citizenLogs', 'supplyLogs',
-            'healthRecordLogs', 'vehicleLogs', 'announcementLogs', 'eventLogs',
+            'healthRecordLogs', 'announcementLogs', 'eventLogs',
             'referralLogs', 'maintenanceLogs', 'releaseLogs'] as $key) {
             $data[$key] = $empty;
         }
@@ -329,7 +328,7 @@ class AppearancePreferencesTest extends TestCase
                 'citizendetails', 'ecard', 'announcement_create', 'supply_create', 'logs', 'referral', 'archive'],
             'admin' => ['admin_home', 'admin_analytics', 'admin_users', 'admin_supplies', 'admin_logs', 'user_create', 'demographics', 'permissions', 'archive'],
             'superadmin' => ['dashboard', 'system-analytics', 'system-connections', 'users', 'audit-logs'],
-            'citizen' => ['dashboard', 'calendar', 'announcements', 'announcement-detail', 'ecard', 'supplies'],
+            'citizen' => ['dashboard', 'calendar', 'announcements', 'announcement-detail', 'ecard'],
         ];
         foreach ($pages as $role => $views) {
             $user = $this->makeUser($role);
@@ -403,9 +402,6 @@ class AppearancePreferencesTest extends TestCase
                     $viewData['workloadChartLabels'] = [];
                     $viewData['workloadRecordedValues'] = [];
                     $viewData['workloadForecastValues'] = [];
-                }
-                if ($role === 'citizen' && $view === 'supplies') {
-                    $viewData['scheduledReleases'] = $empty;
                 }
                 if ($view === 'archive') {
                     $archiveConfig = new \ReflectionClass(\App\Http\Controllers\ArchiveController::class);

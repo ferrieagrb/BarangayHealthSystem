@@ -864,6 +864,7 @@ body,
     @include('partials.appearance-assets')
     <link rel="stylesheet" href="{{ asset('css/typography.css') }}">
         <link rel="stylesheet" href="{{ asset('css/sidebar-scroll.css') }}?v={{ filemtime(public_path('css/sidebar-scroll.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/citizen/page-layout.css') }}?v={{ filemtime(public_path('css/citizen/page-layout.css')) }}">
 </head>
 <body data-appearance-role="{{ auth()->user()->role }}" class="theme-{{ $currentTheme }} font-{{ $currentFontSize }}" data-font="{{ $currentFontSize }}">
 @include('partials.global-loader')

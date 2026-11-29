@@ -1,0 +1,205 @@
+/* Citizen screens provide their own gutters; the full-width header stays outside. */
+@media screen {
+    .main-content > .c-home {
+        box-sizing: border-box;
+        max-width: 1440px;
+        margin-inline: auto;
+        padding-inline: clamp(16px, 3vw, 40px);
+    }
+
+    .main-content > .citizen-ecard-page {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 1280px;
+        min-width: 0;
+        margin: 0 auto;
+        padding: clamp(24px, 3vw, 40px) clamp(16px, 3vw, 40px) 48px;
+        font-family: inherit;
+    }
+
+    .main-content > .citizen-ecard-page > .ecard-page-header,
+    .main-content > .citizen-ecard-page > .ecard-content-stack {
+        max-width: none;
+        margin-inline: 0;
+    }
+
+    .citizen-ecard-page .ecard-page-header {
+        align-items: flex-start;
+        gap: 20px;
+        margin-bottom: 28px;
+        flex-wrap: wrap;
+    }
+
+    .citizen-ecard-page .ecard-page-header > div {
+        flex: 1 1 320px;
+        min-width: 0;
+    }
+
+    .citizen-ecard-page .ecard-page-description {
+        margin: 8px 0 0;
+        color: var(--citizen-text-muted, #52627a);
+        font-size: 15px;
+        line-height: 1.65;
+    }
+
+    .citizen-ecard-page .ecard-content-stack {
+        gap: 20px;
+        min-width: 0;
+    }
+
+    .citizen-ecard-page .ecard-id-card-scroll {
+        min-width: 0;
+        padding-block: 8px;
+    }
+
+    .citizen-ecard-page .ecard-section-actions {
+        box-sizing: border-box;
+        width: 100%;
+        min-width: 0;
+        margin: 0 0 12px;
+        padding: 20px 24px;
+        gap: 12px;
+        border: 1px solid var(--citizen-border, #dce4ee);
+        border-radius: 14px;
+        background: var(--citizen-surface, #fff);
+        box-shadow: 0 3px 12px rgb(15 23 42 / 4%);
+    }
+
+    .citizen-ecard-page .ecard-action-label {
+        display: grid;
+        flex: 1 1 240px;
+        gap: 4px;
+        min-width: 0;
+        margin-right: auto;
+        color: var(--citizen-text, #172b4d);
+    }
+
+    .citizen-ecard-page .ecard-action-label strong { font-size: 16px; }
+    .citizen-ecard-page .ecard-action-label span {
+        color: var(--citizen-text-muted, #52627a);
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .citizen-ecard-page .ecard-print-button,
+    .citizen-ecard-page .ecard-button {
+        box-sizing: border-box;
+        max-width: 100%;
+        min-height: 44px !important; /* Keep citizen touch targets above the shared control minimum. */
+        padding: 11px 16px;
+        border-radius: 9px;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.5;
+        text-align: center;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        box-shadow: none;
+    }
+
+    .citizen-ecard-page .ecard-print-button:hover { filter: brightness(.93); }
+    .citizen-ecard-page .ecard-print-button:focus-visible,
+    .citizen-ecard-page .ecard-button:focus-visible {
+        outline: 3px solid #7ca7ef;
+        outline-offset: 3px;
+    }
+
+    .citizen-ecard-page .print-health-record {
+        padding: clamp(20px, 3vw, 32px);
+        border: 1px solid var(--citizen-border, #dce4ee);
+        border-radius: 16px;
+        box-shadow: 0 4px 18px rgb(15 23 42 / 5%);
+        font-family: inherit;
+        line-height: 1.6;
+    }
+
+    .citizen-ecard-page .ecard-record-heading {
+        margin-bottom: 24px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--citizen-border, #dce4ee);
+    }
+
+    .citizen-ecard-page .ecard-record-heading p {
+        color: var(--citizen-text-muted, #52627a);
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .citizen-ecard-page .print-health-record > div.grid {
+        column-gap: 32px;
+        row-gap: 20px;
+        margin-bottom: 28px;
+        padding-bottom: 24px;
+    }
+
+    .citizen-ecard-page .print-health-record > div.grid > div > span:first-child {
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .citizen-ecard-page .print-health-record > div.grid > div > span:nth-child(2) {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .citizen-ecard-page .print-health-record h3 {
+        margin-bottom: 12px;
+        padding: 12px 14px;
+        border-color: var(--citizen-border, #dce4ee);
+        border-radius: 8px;
+        background: #f1f5fa;
+        color: #234f80;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .citizen-ecard-page .print-health-record .mb-6 { margin-bottom: 28px; }
+    .citizen-ecard-page .print-health-record > .mb-6:last-child { margin-bottom: 0; }
+    .citizen-ecard-page .print-health-record table { font-size: 14px; }
+    .citizen-ecard-page .print-health-record th,
+    .citizen-ecard-page .print-health-record td {
+        padding: 12px 14px;
+        border-color: var(--citizen-border, #dce4ee);
+        line-height: 1.6;
+    }
+
+    .citizen-ecard-page .print-health-record th {
+        background: #f1f5fa;
+        color: #334155;
+        font-weight: 600;
+    }
+
+    .citizen-ecard-page .print-health-record .overflow-x-auto:focus-visible {
+        outline: 3px solid #7ca7ef;
+        outline-offset: 3px;
+    }
+}
+
+@media screen and (max-width: 860px) {
+    .citizen-ecard-page .ecard-section-actions { padding: 18px; }
+    .citizen-ecard-page .ecard-action-label { flex-basis: 100%; margin-bottom: 4px; }
+    .citizen-ecard-page .ecard-section-actions .ecard-print-button { flex: 1 1 160px; }
+    .citizen-ecard-page .print-health-record table.ecard-stack td {
+        padding: 12px;
+        grid-template-columns: minmax(96px, 38%) minmax(0, 1fr);
+    }
+    .citizen-ecard-page .print-health-record table.ecard-stack td::before {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.6;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .citizen-ecard-page .ecard-page-header { gap: 16px; }
+    .citizen-ecard-page .ecard-page-header > div { flex-basis: 100%; }
+    .citizen-ecard-page .ecard-page-header .ecard-button { width: 100%; }
+    .citizen-ecard-page .ecard-section-actions { padding: 16px; }
+    .citizen-ecard-page .ecard-section-actions .ecard-print-button { flex-basis: 100%; }
+    .citizen-ecard-page .print-health-record { padding: 18px 16px; }
+    .citizen-ecard-page .print-health-record table.ecard-stack td {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 4px;
+    }
+}
