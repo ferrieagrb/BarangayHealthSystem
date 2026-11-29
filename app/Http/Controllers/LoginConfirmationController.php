@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\LoginChallenge;
+use App\Models\User;
 use App\Services\LoginVerification;
 use App\Traits\LogsActivity;
 use Illuminate\Http\Request;
@@ -59,7 +60,42 @@ class LoginConfirmationController extends Controller
             return 'approved';
         });
 
-        return view('auth.login-review', ['challenge' => $challenge->fresh(), 'result' => $result]);
+        return view('auth.login-review', [
+            'challenge' => $challenge->fresh(), 'result' => $result,
+            'canComplete' => $result === 'approved' && $request->session()->get('login_challenge_id') === $challenge->id,
+        ]);
+    }
+
+    public function approved(Request $request)
+    {
+        $outcome = DB::transaction(function () use ($request) {
+            $challenge = LoginChallenge::whereKey($request->session()->get('login_challenge_id'))->lockForUpdate()->first();
+            if (! $challenge || ! $challenge->isPending() || ! $challenge->matchesAccount($challenge->user)) {
+                return 'This sign-in attempt expired or was blocked. Please sign in again.';
+            }
+            if (! $challenge->approved_at) {
+                return null;
+            }
+
+            $challenge->update(['consumed_at' => now()]);
+
+            return $challenge->user;
+        });
+
+        if (is_string($outcome)) {
+            if ($request->expectsJson()) {
+                return response()->json(['redirect' => route('login')], 422);
+            }
+
+            return redirect()->route('login')->with('error', $outcome);
+        }
+        if (! $outcome) {
+            return $request->expectsJson()
+                ? response()->json(['pending' => true])
+                : redirect()->route('login.confirmation');
+        }
+
+        return $this->complete($request, $outcome, 'email approval');
     }
 
     public function verify(Request $request)
@@ -70,7 +106,7 @@ class LoginConfirmationController extends Controller
             if (! $challenge || ! $challenge->isPending() || ! $challenge->matchesAccount($challenge->user)) {
                 return 'This sign-in attempt expired or was blocked. Please sign in again.';
             }
-            // Count wrong codes even before approval to prevent unlimited guessing.
+            // Either a correct code or explicit email approval is sufficient.
             if (! Hash::check($request->input('code'), $challenge->code_hash)) {
                 $challenge->increment('attempts');
 
@@ -78,10 +114,6 @@ class LoginConfirmationController extends Controller
                     ? 'Too many incorrect codes. Please sign in again.'
                     : 'Incorrect verification code. Please check your email.';
             }
-            if (! $challenge->approved_at) {
-                return 'Open the email link and choose "Yes, this is me" before submitting your code.';
-            }
-
             $challenge->update(['consumed_at' => now()]);
 
             return $challenge->user;
@@ -91,12 +123,19 @@ class LoginConfirmationController extends Controller
             throw ValidationException::withMessages(['code' => $outcome]);
         }
 
-        Auth::login($outcome);
+        return $this->complete($request, $outcome, 'verification code');
+    }
+
+    private function complete(Request $request, User $user, string $method)
+    {
+        Auth::login($user);
         $request->session()->regenerate();
         $request->session()->forget(['login_challenge_id', 'auth.password_confirmed_at']);
-        $this->logAuditEvent('login.success', 'Successful login after email confirmation and verification code.', $outcome->id);
+        $this->logAuditEvent('login.success', 'Successful login after '.$method.'.', $user->id);
 
-        return redirect()->route($outcome->must_change_password ? 'password.force-change' : 'dashboard');
+        $url = route($user->must_change_password ? 'password.force-change' : 'dashboard');
+
+        return $request->expectsJson() ? response()->json(['redirect' => $url]) : redirect($url);
     }
 
     public function resend(Request $request, LoginVerification $verification)
@@ -107,7 +146,7 @@ class LoginConfirmationController extends Controller
         }
         $verification->start($request, $challenge->user);
 
-        return redirect()->route('login.confirmation')->with('status', 'A new email was sent. Use its confirmation link and code; the previous ones no longer work.');
+        return redirect()->route('login.confirmation')->with('status', 'A new email was sent. Use its code OR approve its sign-in link; the previous ones no longer work.');
     }
 
     public function cancel(Request $request, LoginVerification $verification)

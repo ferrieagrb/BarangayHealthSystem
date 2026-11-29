@@ -1,12 +1,15 @@
 @extends(auth()->user()->isSuperAdmin() ? 'templates.superadmin' : (auth()->user()->role === 'admin' ? 'templates.admin' : 'templates.layout'))
 @section('CSSown')
+@if(auth()->user()->isBhw())
+<link rel="stylesheet" href="{{ asset('css/bhw/shared-ui.css') }}">
+@endif
 <link rel="stylesheet" href="{{ asset('css/account-settings.css') }}?v={{ filemtime(public_path('css/account-settings.css')) }}">
 @endsection
 @section('content')
 @php($account = auth()->user())
 <main class="account-settings" aria-labelledby="settingsTitle">
-    <header class="account-settings-heading">
-        <div><p class="settings-eyebrow">YOUR WORKSPACE</p><h1 id="settingsTitle">Account settings</h1><p>Make yourself at home. Manage your display, notifications, and account security.</p></div>
+    <header class="account-settings-heading page-top">
+        <div class="page-title-group"><h1 id="settingsTitle">Account settings</h1><p>Manage your display preferences, notifications, and account security.</p></div>
         <span class="settings-private">@include('partials.settings-icon', ['name' => 'user-circle']) Personal preferences</span>
     </header>
     <section class="settings-profile" aria-label="Your account">
@@ -64,8 +67,8 @@
                     @endif
                 </div>
                 <div class="settings-security-item">
-                    <div class="settings-security-label"><h3>Email sign-in confirmation</h3><span class="settings-badge {{ $account->email ? 'settings-badge-success' : 'settings-badge-warning' }}">{{ $account->email ? 'Required' : 'Email needed' }}</span></div>
-                    <p>Every sign-in requires your password, a Yes confirmation from your email, and a 6-digit code.</p>
+                    <div class="settings-security-label"><h3>Email sign-in confirmation</h3><span class="settings-badge {{ config('auth.login_email_verification') && $account->email ? 'settings-badge-success' : 'settings-badge-warning' }}">{{ config('auth.login_email_verification') ? ($account->email ? 'Required' : 'Email needed') : 'Temporarily off' }}</span></div>
+                    <p>{{ config('auth.login_email_verification') ? 'Every sign-in requires your password, then either a Yes confirmation from your email or a 6-digit code.' : 'Email approval and verification codes are temporarily disabled. Sign in with your username or email and password.' }}</p>
                 </div>
             </section>
             <p class="settings-footnote">@include('partials.settings-icon', ['name' => 'info-circle']) Changes here apply to your account. Contact an administrator to update your name or email.</p>

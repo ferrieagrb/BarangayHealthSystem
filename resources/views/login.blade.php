@@ -26,7 +26,7 @@
         <div class="welcome-header">
             <img src="{{ \App\Models\SystemSetting::logoUrl() }}" alt="Barangay Amuyong Logo" class="logo" height="100" width="100">
             <h2>Barangay Amuyong<br><span style="font-size: 1.1rem; font-weight: 500; color: #64748b;">Health Information System</span></h2>
-            <p>Sign in with your password, then confirm through your email and verification code.</p>
+            <p>{{ config('auth.login_email_verification') ? 'Sign in with your password, then use the email approval or verification code.' : 'Sign in with your username or email and password.' }}</p>
         </div>
 
         <form action="{{ route('login.submit') }}" method="POST" data-browser-autocomplete="allow">

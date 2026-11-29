@@ -122,6 +122,7 @@ Route::post('/login', [UserController::class, 'login'])->middleware(['guest', 't
 Route::middleware('guest')->controller(\App\Http\Controllers\LoginConfirmationController::class)->group(function () {
     Route::get('/login/confirmation', 'show')->name('login.confirmation');
     Route::post('/login/confirmation', 'verify')->middleware('throttle:10,1,login-code:')->name('login.confirmation.verify');
+    Route::post('/login/confirmation/approved', 'approved')->middleware('throttle:30,1,login-approval:')->name('login.confirmation.approved');
     Route::post('/login/confirmation/resend', 'resend')->middleware('throttle:5,1,login-resend:')->name('login.confirmation.resend');
     Route::post('/login/confirmation/cancel', 'cancel')->name('login.confirmation.cancel');
 });

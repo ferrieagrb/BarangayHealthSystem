@@ -94,7 +94,16 @@ class UserController extends Controller
             'is_locked' => false,
             'locked_until' => null,
         ]);
-        // Password verification alone never creates an authenticated session.
+        if (! config('auth.login_email_verification')) {
+            app(\App\Services\LoginVerification::class)->cancel($request);
+            Auth::login($user);
+            $request->session()->regenerate();
+            $request->session()->forget('auth.password_confirmed_at');
+            $this->logAuditEvent('login.success', 'Successful password login; email verification is temporarily disabled.', $user->id);
+
+            return redirect()->route($user->must_change_password ? 'password.force-change' : 'dashboard');
+        }
+
         app(\App\Services\LoginVerification::class)->start($request, $user);
         $this->logAuditEvent('login.confirmation_sent', 'Email sign-in confirmation requested.', $user->id);
 
