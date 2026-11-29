@@ -1,8 +1,9 @@
 
 @extends('templates.superadmin')
+@section('title', 'System Connections')
 
 @section('CSSown')
-<link rel="stylesheet" href="{{ asset('css/superadmin/system_connections.css') }}">
+<link rel="stylesheet" href="{{ asset('css/superadmin/system_connections.css') }}?v={{ filemtime(public_path('css/superadmin/system_connections.css')) }}">
 @endsection
 
 @section('content')
@@ -204,6 +205,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (isRefreshing) return;
 
         isRefreshing = true;
+        grid.setAttribute('aria-busy', 'true');
         refreshButton.disabled = true;
         refreshButton.classList.add('is-loading');
 
@@ -217,24 +219,7 @@ document.addEventListener('DOMContentLoaded', function () {
         summary.className = 'connections-summary-status is-loading';
 
         try {
-            const response = await fetch(
-                '{{ route('superadmin.system.connections.status') }}',
-                {
-                    headers: {
-                        'Accept': 'application/json',
-                        'X-Requested-With': 'XMLHttpRequest'
-                    },
-                    credentials: 'same-origin'
-                }
-            );
-
-            if (!response.ok) {
-                throw new Error(
-                    `Connection status request failed (${response.status}).`
-                );
-            }
-
-            const data = await response.json();
+            const data = await window.BheamsAdmin.request('{{ route('superadmin.system.connections.status') }}', { timeout: 30000 });
             render(data);
 
         } catch (error) {
@@ -255,6 +240,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         } finally {
             isRefreshing = false;
+            grid.setAttribute('aria-busy', 'false');
             refreshButton.disabled = false;
             refreshButton.classList.remove('is-loading');
 
@@ -268,7 +254,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     refresh();
 
-    window.setInterval(refresh, 30000);
+    window.setInterval(() => { if (!document.hidden) refresh(); }, 30000);
 });
 </script>
 @endsection

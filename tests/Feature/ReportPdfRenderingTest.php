@@ -103,7 +103,7 @@ class ReportPdfRenderingTest extends TestCase
         $content = $pdf->output();
 
         $this->assertStringStartsWith('%PDF-', $content);
-        $this->assertStringContainsString('/Width 1254', $content);
+        $this->assertStringContainsString('/Width 280', $content);
         $this->assertCount(2, $positions);
         $this->assertLessThan($positions[1]['x'], $positions[0]['x']);
         $this->assertGreaterThan($pdf->getDomPDF()->getCanvas()->get_width() / 2, $positions[1]['x']);

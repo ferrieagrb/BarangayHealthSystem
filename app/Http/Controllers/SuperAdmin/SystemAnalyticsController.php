@@ -3,17 +3,18 @@
 namespace App\Http\Controllers\SuperAdmin;
 
 use App\Http\Controllers\Controller;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
-use Carbon\Carbon;
 
 class SystemAnalyticsController extends Controller
 {
     public function index()
     {
         // 2. Hostinger Disk Usage
-        $hostingerPlanLimitGb = 100; 
-        $totalBytesLimit = $hostingerPlanLimitGb * 1024 * 1024 * 1024;
+        $configuredLimit = config('monitoring.storage_limit_gb');
+        $hostingerPlanLimitGb = is_numeric($configuredLimit) && $configuredLimit > 0 ? (float) $configuredLimit : null;
+        $totalBytesLimit = $hostingerPlanLimitGb ? $hostingerPlanLimitGb * 1024 * 1024 * 1024 : null;
 
         $usedBytes = 0;
         $storagePath = storage_path('app');
@@ -27,20 +28,24 @@ class SystemAnalyticsController extends Controller
         }
 
         // Database Size
-        $databaseSizeMb = 0;
+        $databaseSizeMb = null;
         try {
-            $dbSizeResult = DB::select("SELECT ROUND(SUM(data_length + index_length) / 1024 / 1024, 2) AS size_mb FROM information_schema.TABLES WHERE table_schema = DATABASE()");
-            $databaseSizeMb = $dbSizeResult[0]->size_mb ?? 0;
+            if (DB::getDriverName() === 'mysql') {
+                $dbSizeResult = DB::select('SELECT ROUND(SUM(data_length + index_length) / 1024 / 1024, 2) AS size_mb FROM information_schema.TABLES WHERE table_schema = DATABASE()');
+                $databaseSizeMb = $dbSizeResult[0]->size_mb ?? null;
+            } elseif (DB::getDriverName() === 'sqlite') {
+                $databaseSizeMb = round(DB::select('PRAGMA page_count')[0]->page_count * DB::select('PRAGMA page_size')[0]->page_size / 1024 / 1024, 2);
+            }
         } catch (\Exception $e) {
-            $databaseSizeMb = 0;
+            $databaseSizeMb = null;
         }
 
         $totalUsedBytes = $usedBytes + ($databaseSizeMb * 1024 * 1024);
-        $diskUsagePercent = min(100, round(($totalUsedBytes / $totalBytesLimit) * 100, 2));
+        $diskUsagePercent = $totalBytesLimit ? min(100, round(($totalUsedBytes / $totalBytesLimit) * 100, 2)) : null;
 
-        $usedFormatted = $totalUsedBytes >= 1073741824 
-            ? round($totalUsedBytes / 1024 / 1024 / 1024, 2) . ' GB' 
-            : round($totalUsedBytes / 1024 / 1024, 2) . ' MB';
+        $usedFormatted = $totalUsedBytes >= 1073741824
+            ? round($totalUsedBytes / 1024 / 1024 / 1024, 2).' GB'
+            : round($totalUsedBytes / 1024 / 1024, 2).' MB';
 
         // 3. Failed Jobs Count
         $failedJobsCount = Schema::hasTable('failed_jobs') ? DB::table('failed_jobs')->count() : 0;
@@ -55,14 +60,16 @@ class SystemAnalyticsController extends Controller
         }
 
         // 5. Core Record Counts
-        $totalUsers = Schema::hasTable('users') ? DB::table('users')->count() : 0;
+        $totalUsers = Schema::hasTable('users') ? DB::table('users')->whereNull('deleted_at')->count() : 0;
         $totalPageViews = Schema::hasTable('page_views') ? DB::table('page_views')->count() : 0;
-        
+
         // Active sessions in the last 15 minutes
         $activeSessions = 0;
-        if (Schema::hasTable('sessions')) {
+        if (Schema::hasTable('sessions') && Schema::hasTable('users')) {
             $fifteenMinsAgo = Carbon::now()->subMinutes(15)->timestamp;
-            $activeSessions = DB::table('sessions')->where('last_activity', '>=', $fifteenMinsAgo)->count();
+            $activeSessions = DB::table('sessions')->join('users', 'sessions.user_id', '=', 'users.id')
+                ->whereNull('users.deleted_at')->where('last_activity', '>=', $fifteenMinsAgo)
+                ->distinct()->count('sessions.user_id');
         }
 
         // 6. Top 5 Visited Pages
@@ -90,7 +97,7 @@ class SystemAnalyticsController extends Controller
             'server' => [
                 'disk_usage_percent' => $diskUsagePercent,
                 'disk_used_text' => $usedFormatted,
-                'disk_total_text' => $hostingerPlanLimitGb . ' GB',
+                'disk_total_text' => $hostingerPlanLimitGb ? $hostingerPlanLimitGb.' GB' : null,
                 'db_size_mb' => $databaseSizeMb,
             ],
             'records' => [
@@ -103,7 +110,7 @@ class SystemAnalyticsController extends Controller
                 'failed_jobs' => $failedJobsCount,
             ],
             'demographics' => $browsers,
-            'audit_logs' => $auditLogs
+            'audit_logs' => $auditLogs,
         ]);
     }
 }

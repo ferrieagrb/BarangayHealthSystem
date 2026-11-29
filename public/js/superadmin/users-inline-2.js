@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', function () {
     const addModal = document.getElementById('addModal');
     const editModal = document.getElementById('editModal');
+    const resetModal = document.getElementById('resetModal');
 
     /*
      * IMPORTANT FIX:
@@ -15,6 +16,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (addModal) {
         document.body.appendChild(addModal);
     }
+    if (resetModal) document.body.appendChild(resetModal);
 
     const editForm = document.getElementById('editUserForm');
     const addForm = document.getElementById('addUserForm');
@@ -119,6 +121,15 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
+    document.querySelectorAll('.js-reset-user').forEach(function (button) {
+        button.addEventListener('click', function () {
+            document.getElementById('resetPasswordForm').action = `/superadmin/users/${encodeURIComponent(button.dataset.id)}/reset-password`;
+            document.getElementById('reset_user_name').textContent = button.dataset.name || '';
+            document.getElementById('reset_confirm_password').value = '';
+            openModal(resetModal);
+        });
+    });
+
     // Close modal using its Close or Cancel button.
     document.querySelectorAll('[data-close-modal]').forEach(function (button) {
         button.addEventListener('click', function () {
@@ -128,7 +139,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     // Close modal by clicking the backdrop.
-    [addModal, editModal].forEach(function (modal) {
+    [addModal, editModal, resetModal].forEach(function (modal) {
         if (!modal) {
             return;
         }
@@ -142,11 +153,20 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Close the active modal with Escape.
     document.addEventListener('keydown', function (event) {
+        const activeModal = [addModal, editModal, resetModal].find(modal => modal?.classList.contains('is-open'));
+        if (event.key === 'Tab' && activeModal) {
+            const controls = [...activeModal.querySelectorAll('button:not([disabled]), input:not([type="hidden"]):not([disabled]), select:not([disabled]), a[href]')].filter(element => element.getClientRects().length);
+            const first = controls[0], last = controls[controls.length - 1];
+            if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+            else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+        }
         if (event.key !== 'Escape') {
             return;
         }
 
-        if (editModal && editModal.classList.contains('is-open')) {
+        if (resetModal && resetModal.classList.contains('is-open')) {
+            closeModal(resetModal);
+        } else if (editModal && editModal.classList.contains('is-open')) {
             closeModal(editModal);
         } else if (addModal && addModal.classList.contains('is-open')) {
             closeModal(addModal);
@@ -160,8 +180,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             if (button && addForm.checkValidity()) {
                 button.disabled = true;
-                button.innerHTML =
-                    '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Creating...';
+                button.textContent = 'Creating...';
             }
         });
     }
@@ -173,8 +192,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             if (button && editForm.checkValidity()) {
                 button.disabled = true;
-                button.innerHTML =
-                    '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Saving...';
+                button.textContent = 'Saving...';
             }
         });
     }

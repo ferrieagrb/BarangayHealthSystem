@@ -1,8 +1,9 @@
 
 @extends('templates.superadmin')
+@section('title', 'System Settings')
 
 @section('CSSown')
-<link rel="stylesheet" href="{{ asset('css/superadmin/superadmin_settings.css') }}">
+<link rel="stylesheet" href="{{ asset('css/superadmin/superadmin_settings.css') }}?v={{ filemtime(public_path('css/superadmin/superadmin_settings.css')) }}">
 @endsection
 
 @section('content')
@@ -27,6 +28,10 @@
         </div>
     @endif
 
+    @if($errors->any())
+        <div class="settings-alert settings-alert-error" role="alert"><strong>Please check your settings.</strong><ul>@foreach($errors->all() as $message)<li>{{ $message }}</li>@endforeach</ul></div>
+    @endif
+
     <form
         method="POST"
         action="{{ route('superadmin.system.settings.update') }}"
@@ -41,7 +46,7 @@
         <section class="settings-card">
             <div class="settings-card-header">
                 <h2>Universal Website Logo</h2>
-                <p>This logo is used on the public landing page and login screen.</p>
+                <p>Used on the public site, account screens, and report letterheads.</p>
             </div>
 
             <div class="settings-logo-content">
@@ -91,7 +96,7 @@
                     type="checkbox"
                     name="allow_dark_mode"
                     value="1"
-                    {{ $allowDarkMode ? 'checked' : '' }}
+                    @checked(session()->hasOldInput() ? old('allow_dark_mode', false) : $allowDarkMode)
                     class="settings-toggle-input"
                 >
             </label>
@@ -114,7 +119,7 @@
                     type="checkbox"
                     name="maintenance_mode"
                     value="1"
-                    {{ $maintenanceMode ? 'checked' : '' }}
+                    @checked(session()->hasOldInput() ? old('maintenance_mode', false) : $maintenanceMode)
                     class="settings-toggle-input"
                 >
             </label>
@@ -137,7 +142,7 @@
                     type="checkbox"
                     name="vaccination_scheduling_enabled"
                     value="1"
-                    {{ $vaccinationSchedulingEnabled ? 'checked' : '' }}
+                    @checked(session()->hasOldInput() ? old('vaccination_scheduling_enabled', false) : $vaccinationSchedulingEnabled)
                     class="settings-toggle-input"
                 >
             </label>
@@ -161,7 +166,7 @@
                     type="checkbox"
                     name="password_reentry_required"
                     value="1"
-                    {{ $passwordReentryRequired ? 'checked' : '' }}
+                    @checked(session()->hasOldInput() ? old('password_reentry_required', false) : $passwordReentryRequired)
                     class="settings-toggle-input"
                 >
             </label>
@@ -213,16 +218,16 @@
                     name="backup_frequency"
                     class="settings-form-control"
                 >
-                    <option value="disabled" {{ $backupFrequency === 'disabled' ? 'selected' : '' }}>
+                    <option value="disabled" @selected(old('backup_frequency', $backupFrequency) === 'disabled')>
                         Disabled
                     </option>
-                    <option value="daily" {{ $backupFrequency === 'daily' ? 'selected' : '' }}>
+                    <option value="daily" @selected(old('backup_frequency', $backupFrequency) === 'daily')>
                         Daily
                     </option>
-                    <option value="weekly" {{ $backupFrequency === 'weekly' ? 'selected' : '' }}>
+                    <option value="weekly" @selected(old('backup_frequency', $backupFrequency) === 'weekly')>
                         Weekly
                     </option>
-                    <option value="monthly" {{ $backupFrequency === 'monthly' ? 'selected' : '' }}>
+                    <option value="monthly" @selected(old('backup_frequency', $backupFrequency) === 'monthly')>
                         Monthly
                     </option>
                 </select>
@@ -238,10 +243,10 @@
                     name="backup_destination"
                     class="settings-form-control"
                 >
-                    <option value="hostinger" {{ $backupDestination === 'hostinger' ? 'selected' : '' }}>
+                    <option value="hostinger" @selected(old('backup_destination', $backupDestination) === 'hostinger')>
                         Remote SFTP storage
                     </option>
-                    <option value="local" {{ $backupDestination === 'local' ? 'selected' : '' }}>
+                    <option value="local" @selected(old('backup_destination', $backupDestination) === 'local')>
                         Application storage
                     </option>
                 </select>
@@ -257,7 +262,7 @@
                     type="checkbox"
                     name="backup_encryption"
                     value="1"
-                    {{ $backupEncryption ? 'checked' : '' }}
+                    @checked(session()->hasOldInput() ? old('backup_encryption', false) : $backupEncryption)
                     class="settings-toggle-input"
                 >
             </label>

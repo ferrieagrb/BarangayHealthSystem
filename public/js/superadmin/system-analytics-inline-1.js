@@ -1,5 +1,7 @@
 document.addEventListener('DOMContentLoaded', async function () {
     const numberFormat = new Intl.NumberFormat();
+    const refreshButton = document.getElementById('refreshAnalytics');
+    let loading = false;
 
     function setText(id, value) {
         const element = document.getElementById(id);
@@ -21,14 +23,12 @@ document.addEventListener('DOMContentLoaded', async function () {
         return element;
     }
 
+    async function load() {
+    if (loading) return;
+    loading = true;
+    if (refreshButton) { refreshButton.disabled = true; refreshButton.textContent = 'Refreshing...'; }
     try {
-        const response = await fetch('/superadmin/system-analytics-data');
-
-        if (!response.ok) {
-            throw new Error('Unable to fetch system analytics data.');
-        }
-
-        const data = await response.json();
+        const data = await window.BheamsAdmin.request('/superadmin/system-analytics-data', { timeout: 30000 });
 
         // Section 1: Core System Overview
         const records = data.records ?? {};
@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 
         setText(
             'disk-usage-text',
-            `${server.disk_used_text ?? 'N/A'} / ${server.disk_total_text ?? 'N/A'}`
+            server.disk_total_text ? `${server.disk_used_text ?? 'N/A'} / ${server.disk_total_text}` : server.disk_used_text ?? 'Unavailable'
         );
 
         const usagePercent = Math.min(
@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 
         setText(
             'disk-subtext',
-            `${usagePercent}% of total capacity used`
+            server.disk_usage_percent == null ? 'Measured application files and database; hosting quota not configured.' : `${usagePercent}% of configured capacity used`
         );
 
         const progressBar = document.getElementById('disk-progress-bar');
@@ -75,11 +75,12 @@ document.addEventListener('DOMContentLoaded', async function () {
 
         if (progressTrack) {
             progressTrack.setAttribute('aria-valuenow', usagePercent);
+            progressTrack.hidden = server.disk_usage_percent == null;
         }
 
         setText(
             'db-size-text',
-            `${server.db_size_mb ?? 'N/A'} MB`
+            server.db_size_mb == null ? 'Unavailable' : `${server.db_size_mb} MB`
         );
 
         // Section 3: Top Visited Pages
@@ -207,6 +208,8 @@ document.addEventListener('DOMContentLoaded', async function () {
         setText('total-views-text', 'Unavailable');
         setText('disk-usage-text', 'Unavailable');
         setText('db-size-text', 'Unavailable');
+        setText('disk-subtext', error.message);
+        setText('failed-jobs-badge', 'Unavailable');
 
         const topPagesContainer = document.getElementById('top-pages-list');
         const browserContainer = document.getElementById(
@@ -232,5 +235,11 @@ document.addEventListener('DOMContentLoaded', async function () {
                 )
             );
         }
+    } finally {
+        loading = false;
+        if (refreshButton) { refreshButton.disabled = false; refreshButton.textContent = 'Refresh analytics'; }
     }
+    }
+    refreshButton?.addEventListener('click', load);
+    load();
 });

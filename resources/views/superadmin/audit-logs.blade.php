@@ -1,5 +1,6 @@
 
 @extends('templates.superadmin')
+@section('title', 'System Logs')
 
 @section('CSSown')
 <link rel="stylesheet" href="{{ asset('css/audit-action-levels.css') }}?v={{ filemtime(public_path('css/audit-action-levels.css')) }}">

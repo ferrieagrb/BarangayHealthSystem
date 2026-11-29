@@ -28,6 +28,7 @@ class ReportPdfDocument
         }
 
         $xpath = new DOMXPath($document);
+        $this->optimizeLetterheadImages($xpath);
         $maxColumns = 0;
         foreach ($xpath->query('//table/thead/tr') as $row) {
             $columns = 0;
@@ -56,5 +57,55 @@ class ReportPdfDocument
         $document->getElementsByTagName('head')->item(0)->appendChild($style);
 
         return ['html' => $document->saveHTML(), 'orientation' => $orientation];
+    }
+
+    private function optimizeLetterheadImages(DOMXPath $xpath): void
+    {
+        if (! function_exists('imagecreatefromstring') || ! function_exists('imagepng')) {
+            return;
+        }
+
+        $prepared = [];
+        foreach ($xpath->query('//table[contains(concat(" ", normalize-space(@class), " "), " report-letterhead ")]//img') as $image) {
+            $uri = $image->getAttribute('src');
+            if (isset($prepared[$uri])) {
+                $image->setAttribute('src', $prepared[$uri]);
+
+                continue;
+            }
+            if (! preg_match('~^data:image/(?:png|jpeg|gif|webp);base64,(.+)$~sD', $uri, $matches)) {
+                continue;
+            }
+            $bytes = base64_decode($matches[1], true);
+            $size = $bytes !== false ? @getimagesizefromstring($bytes) : false;
+            if (! $size) {
+                continue;
+            }
+            $source = @imagecreatefromstring($bytes);
+            if ($source === false) {
+                continue;
+            }
+
+            // The logos display at 70 CSS pixels. A 280px copy preserves print
+            // detail without making Dompdf process million-pixel alpha masks.
+            $scale = min(1, 280 / max($size[0], $size[1]));
+            $width = max(1, (int) round($size[0] * $scale));
+            $height = max(1, (int) round($size[1] * $scale));
+            $thumbnail = imagecreatetruecolor($width, $height);
+            // Letterhead paper is white; flatten transparency only in this PDF copy.
+            imagefill($thumbnail, 0, 0, imagecolorallocate($thumbnail, 255, 255, 255));
+            imagecopyresampled($thumbnail, $source, 0, 0, 0, 0, $width, $height, $size[0], $size[1]);
+            ob_start();
+            try {
+                if (imagepng($thumbnail)) {
+                    $prepared[$uri] = 'data:image/png;base64,'.base64_encode(ob_get_contents());
+                    $image->setAttribute('src', $prepared[$uri]);
+                }
+            } finally {
+                ob_end_clean();
+                imagedestroy($thumbnail);
+                imagedestroy($source);
+            }
+        }
     }
 }

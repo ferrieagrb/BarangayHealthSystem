@@ -52,6 +52,39 @@ class ReportPdfDocumentTest extends TestCase
         $this->assertStringContainsString('@page { size: A4 landscape; }', $result['html']);
     }
 
+    public function test_only_letterhead_images_are_resized_and_flattened_without_changing_the_source(): void
+    {
+        if (! function_exists('imagecreatetruecolor')) {
+            $this->markTestSkipped('GD is required for PDF image optimization.');
+        }
+        $source = imagecreatetruecolor(1200, 600);
+        imagealphablending($source, false);
+        imagesavealpha($source, true);
+        imagefill($source, 0, 0, imagecolorallocatealpha($source, 0, 0, 0, 127));
+        imagefilledrectangle($source, 100, 100, 1100, 500, imagecolorallocate($source, 255, 0, 0));
+        ob_start();
+        imagepng($source);
+        $original = ob_get_clean();
+        imagedestroy($source);
+        $uri = 'data:image/png;base64,'.base64_encode($original);
+
+        $html = '<html><head></head><body><table class="report-letterhead"><tr><td><img width="70" height="35" src="'.$uri.'"></td></tr></table><img id="other-image" src="'.$uri.'"></body></html>';
+        $document = (new ReportPdfDocument)->prepare($html);
+        $xpath = $this->xpath($document['html']);
+        $header = $xpath->query('//table//img')->item(0);
+        $bytes = base64_decode(explode(',', $header->getAttribute('src'), 2)[1], true);
+        $size = getimagesizefromstring($bytes);
+        $this->assertSame([280, 140], [$size[0], $size[1]]);
+        $this->assertSame('70', $header->getAttribute('width'));
+        $this->assertSame('35', $header->getAttribute('height'));
+        $this->assertSame($uri, $xpath->query('//img[@id="other-image"]')->item(0)->getAttribute('src'));
+        $decoded = imagecreatefromstring($bytes);
+        $this->assertSame(0xFFFFFF, imagecolorat($decoded, 0, 0));
+        $this->assertSame(0xFF0000, imagecolorat($decoded, 140, 70));
+        imagedestroy($decoded);
+        $this->assertStringContainsString($uri, $html, 'The original HTML image must remain available unchanged.');
+    }
+
     private function xpath(string $html): DOMXPath
     {
         $document = new DOMDocument;
