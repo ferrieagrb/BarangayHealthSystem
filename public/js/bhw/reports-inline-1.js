@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const exportFeedback = document.getElementById('reportExportFeedback');
     const exportTypes = {
         xlsx: { label: 'Excel', mime: 'spreadsheetml', fallback: 'custom-report.xlsx' },
-        pdf: { label: 'PDF', mime: 'pdf', fallback: 'custom-report.pdf' }
+        pdf: { label: 'PDF', mime: 'pdf', fallback: 'custom-report.pdf', timeout: 300000 }
     };
     let exportInProgress = false;
 
@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (window.showLoader) window.showLoader();
 
         const controller = new AbortController();
-        const timeout = window.setTimeout(() => controller.abort(), 90000);
+        const timeout = window.setTimeout(() => controller.abort(), type.timeout || 90000);
         try {
             const requestUrl = new URL(reportForm.action, window.location.href);
             const query = new URLSearchParams(new FormData(reportForm));
@@ -40,6 +40,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 headers: { Accept: '*/*' }
             });
             const contentType = response.headers.get('Content-Type') || '';
+            if ([502, 503, 504, 524].includes(response.status)) {
+                throw new Error('The hosting server could not finish this export. For totals only, enable Count mode only; for a detailed list, select a specific Purok or subgroup and try again.');
+            }
             if (!response.ok || !contentType.includes(type.mime)) {
                 const responseText = await response.text();
                 const errorDocument = new DOMParser().parseFromString(responseText, 'text/html');
@@ -63,7 +66,7 @@ document.addEventListener('DOMContentLoaded', function () {
             window.setTimeout(() => URL.revokeObjectURL(fileUrl), 60000);
         } catch (error) {
             exportFeedback.textContent = controller.signal.aborted
-                ? 'The export took too long. Select a smaller date range or a specific Purok or subgroup, then try again.'
+                ? 'The export took too long. For totals only, enable Count mode only. For a detailed list, select a specific Purok or subgroup, then try again.'
                 : error instanceof Error ? error.message : type.label + ' export failed. Please try again.';
             exportFeedback.hidden = false;
         } finally {

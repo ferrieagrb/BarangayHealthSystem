@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 
 class ReportPdfDocumentTest extends TestCase
 {
-    public function test_long_tables_preserve_rows_and_start_continuations_on_new_pages(): void
+    public function test_long_tables_preserve_rows_without_artificial_page_breaks(): void
     {
         $rows = '';
         for ($i = 1; $i <= 125; $i++) {
@@ -20,14 +20,14 @@ class ReportPdfDocumentTest extends TestCase
         $result = (new ReportPdfDocument)->prepare($html);
         $xpath = $this->xpath($result['html']);
         $this->assertSame('portrait', $result['orientation']);
-        $this->assertSame(4, $xpath->query('//table')->length);
-        $this->assertSame(4, $xpath->query('//table/thead')->length);
+        $this->assertSame(1, $xpath->query('//table')->length);
+        $this->assertSame(1, $xpath->query('//table/thead')->length);
         $this->assertSame(125, $xpath->query('//table/tbody/tr')->length);
         $this->assertSame(1, $xpath->query('//table/tfoot')->length);
-        $this->assertSame(4, $xpath->query('//table[@class="report-table"]')->length);
+        $this->assertSame(1, $xpath->query('//table[@class="report-table"]')->length);
         foreach ($xpath->query('//table') as $index => $table) {
             $this->assertStringContainsString('table-layout: fixed;', $table->getAttribute('style'));
-            $this->assertSame($index > 0, str_contains($table->getAttribute('style'), 'page-break-before: always;'));
+            $this->assertStringNotContainsString('page-break-before: always;', $table->getAttribute('style'));
         }
         $this->assertSame('Peña 125', $xpath->query('(//tbody/tr)[last()]/td[1]')->item(0)->textContent);
         $this->assertStringNotContainsString('<?xml', $result['html']);
@@ -37,7 +37,7 @@ class ReportPdfDocumentTest extends TestCase
         ));
     }
 
-    public function test_household_rowspans_stay_together_at_chunk_boundaries(): void
+    public function test_household_rowspans_are_preserved_in_one_continuous_table(): void
     {
         $rows = str_repeat('<tr><td>Single member</td></tr>', 39);
         $rows .= '<tr><td rowspan="3">Family</td><td>Head</td></tr><tr><td>Member 2</td></tr><tr><td>Member 3</td></tr>';
@@ -46,8 +46,9 @@ class ReportPdfDocumentTest extends TestCase
         $xpath = $this->xpath($result['html']);
 
         $this->assertSame('landscape', $result['orientation']);
-        $this->assertSame(42, $xpath->query('(//table)[1]/tbody/tr')->length);
-        $this->assertSame(5, $xpath->query('(//table)[2]/tbody/tr')->length);
+        $this->assertSame(1, $xpath->query('//table')->length);
+        $this->assertSame(47, $xpath->query('//table/tbody/tr')->length);
+        $this->assertSame(1, $xpath->query('//td[@rowspan="3"]')->length);
         $this->assertStringContainsString('@page { size: A4 landscape; }', $result['html']);
     }
 

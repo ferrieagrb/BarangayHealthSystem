@@ -111,6 +111,10 @@ class BhwReportController extends Controller
         }
 
         $countOnly = $request->boolean('count_mode_only');
+        $isFileExport = in_array($request->input('export_format'), ['pdf', 'xlsx'], true);
+        if ($request->input('export_format') === 'pdf' && function_exists('set_time_limit')) {
+            set_time_limit(240);
+        }
         $includeGraphics = $request->boolean('include_graphics') && ! $countOnly;
         $includeSummary = $request->boolean('include_summary') || $countOnly;
         $includeSexList = in_array('sex_by_purok', $selectedSections, true) && ! $countOnly;
@@ -257,22 +261,26 @@ class BhwReportController extends Controller
         }
         $citizenIds = $citizensReport->pluck('id');
 
-        $ageByPurok = $citizensReport->groupBy(fn ($citizen) => $this->purokNameForCitizen($citizen))->map(function ($group) {
-            $validAge = fn ($age) => $age !== null && $age >= 0 && $age <= 120;
-            $ageInRange = fn ($citizen, $minimum, $maximum) => ($age = $citizen->ageForEligibility()) !== null
-                && $age >= $minimum
-                && $age <= $maximum;
+        $ageByPurok = in_array('age_by_purok', $selectedSections, true)
+            ? $citizensReport->groupBy(fn ($citizen) => $this->purokNameForCitizen($citizen))->map(function ($group) {
+                $counts = array_fill_keys(['infants', 'toddlers', 'children', 'teenagers', 'working_adults', 'seniors', 'unknown_age'], 0);
+                foreach ($group as $citizen) {
+                    $age = $citizen->ageForEligibility();
+                    $category = match (true) {
+                        $age === null || $age < 0 || $age > 120 => 'unknown_age',
+                        $age <= 1 => 'infants',
+                        $age <= 4 => 'toddlers',
+                        $age <= 12 => 'children',
+                        $age <= 17 => 'teenagers',
+                        $age <= 59 => 'working_adults',
+                        default => 'seniors',
+                    };
+                    $counts[$category]++;
+                }
 
-            return [
-                'infants' => $group->filter(fn ($citizen) => $ageInRange($citizen, 0, 1))->count(),
-                'toddlers' => $group->filter(fn ($citizen) => $ageInRange($citizen, 2, 4))->count(),
-                'children' => $group->filter(fn ($citizen) => $ageInRange($citizen, 5, 12))->count(),
-                'teenagers' => $group->filter(fn ($citizen) => $ageInRange($citizen, 13, 17))->count(),
-                'working_adults' => $group->filter(fn ($citizen) => $ageInRange($citizen, 18, 59))->count(),
-                'seniors' => $group->filter(fn ($citizen) => $ageInRange($citizen, 60, 120))->count(),
-                'unknown_age' => $group->filter(fn ($citizen) => ! $validAge($citizen->ageForEligibility()))->count(),
-            ];
-        });
+                return $counts;
+            })
+            : collect();
         $ageByPurok = $ageByPurok->sortKeys(SORT_NATURAL | SORT_FLAG_CASE);
         $ageTotals = collect($ageByPurok->first() ? array_fill_keys(array_keys($ageByPurok->first()), 0) : [
             'infants' => 0, 'toddlers' => 0, 'children' => 0, 'teenagers' => 0,
@@ -721,9 +729,10 @@ class BhwReportController extends Controller
                 });
         }
 
-        $puroks = Purok::orderedWithSubgroups();
-        $categories = Supply::query()->select('category')->whereNotNull('category')->distinct()->orderBy('category')->pluck('category');
-        $diagnoses = HealthRecord::query()
+        // These choices belong to the interactive filter form, not downloaded files.
+        $puroks = $isFileExport ? collect() : Purok::orderedWithSubgroups();
+        $categories = $isFileExport ? collect() : Supply::query()->select('category')->whereNotNull('category')->distinct()->orderBy('category')->pluck('category');
+        $diagnoses = $isFileExport ? collect() : HealthRecord::query()
             ->whereIn('citizen_id', $citizenIds)
             ->select('diagnosis')
             ->whereNotNull('diagnosis')
@@ -731,7 +740,7 @@ class BhwReportController extends Controller
             ->orderBy('diagnosis')
             ->pluck('diagnosis');
         $vaccineTypes = collect();
-        if ($citizenIds->isNotEmpty()) {
+        if (! $isFileExport && $citizenIds->isNotEmpty()) {
             $vaccineTypes = VaccinationRecord::query()
                 ->whereIn('citizen_id', $citizenIds)
                 ->whereNotNull('vaccine_name')
