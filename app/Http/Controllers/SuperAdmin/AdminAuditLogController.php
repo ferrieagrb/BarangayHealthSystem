@@ -4,10 +4,11 @@ namespace App\Http\Controllers\SuperAdmin;
 
 use App\Http\Controllers\Controller;
 use App\Support\AuditActionLevel;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Validation\Rule;
 
 class AdminAuditLogController extends Controller
 {
@@ -26,11 +27,17 @@ class AdminAuditLogController extends Controller
             'locked_accounts' => ['account.locked'],
             'blocked_logins' => ['login.blocked'],
             'logout_events' => ['logout'],
-            'user_management' => ['user.created', 'user.deleted'],
+            'user_management' => ['user.created', 'user.updated', 'user.deleted', 'user.archived', 'user.restored', 'user.password_reset'],
             'account_unlocks' => ['account.unlocked'],
             'permission_changes' => ['permissions.updated'],
-            'import_export_events' => ['citizens.imported', 'citizens.exported'],
+            'import_export_events' => ['citizens.imported', 'citizens.exported', 'citizens.exported_pdf'],
         ];
+        $request->validate([
+            'source' => ['nullable', 'in:all,authentication,administrative'],
+            'category' => ['nullable', Rule::in(array_merge(['all'], array_keys($categoryActions)))],
+            'date_from' => ['nullable', 'date'],
+            'date_to' => array_merge(['nullable', 'date'], $request->filled('date_from') ? ['after_or_equal:date_from'] : []),
+        ]);
         $actions = $categoryActions[$category] ?? null;
         if ($category === 'administrative_changes' && $source === 'all') {
             $source = 'administrative';
@@ -44,6 +51,7 @@ class AdminAuditLogController extends Controller
             $auditLogs = $auditLogs->merge($adminQuery->get()
                 ->map(function ($log) {
                     $log->source = 'Administrative';
+
                     return $log;
                 }));
         }
@@ -64,6 +72,7 @@ class AdminAuditLogController extends Controller
             $auditLogs = $auditLogs->merge($authQuery->get()
                 ->map(function ($log) {
                     $log->source = 'Authentication / Security';
+
                     return $log;
                 }));
         }
@@ -85,14 +94,14 @@ class AdminAuditLogController extends Controller
     private function applyFilters($query, ?array $actions, ?string $dateFrom, ?string $dateTo, string $table): void
     {
         if ($actions) {
-            $query->whereIn($table . '.action', $actions);
+            $query->whereIn($table.'.action', $actions);
         }
         if ($dateFrom) {
-            $query->whereDate($table . '.created_at', '>=', $dateFrom);
+            $query->whereDate($table.'.created_at', '>=', $dateFrom);
         }
         if ($dateTo) {
-            $query->whereDate($table . '.created_at', '<=', $dateTo);
+            $query->whereDate($table.'.created_at', '<=', $dateTo);
         }
-        AuditActionLevel::applyFilter($query, $table . '.action');
+        AuditActionLevel::applyFilter($query, $table.'.action');
     }
 }

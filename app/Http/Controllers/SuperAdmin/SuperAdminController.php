@@ -3,24 +3,24 @@
 namespace App\Http\Controllers\SuperAdmin;
 
 use App\Http\Controllers\Controller;
+use App\Models\SystemSetting;
+use App\Models\User;
+use Carbon\Carbon;
+use Ifsnop\Mysqldump\Mysqldump;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Crypt;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
-use App\Models\SystemSetting;
-use Ifsnop\Mysqldump\Mysqldump;
-use Carbon\Carbon;
+use Illuminate\Support\Facades\Storage;
 
 class SuperAdminController extends Controller
 {
     public function index()
     {
         // 1. Active Sessions / Concurrent Logins
-        $activeSessions = DB::table('sessions')
-            ->whereNotNull('user_id')
-            ->join('users', 'sessions.user_id', '=', 'users.id')
+        $activeSessions = $this->recentSessions()
             ->select('users.name', 'users.email', 'sessions.ip_address', 'sessions.user_agent', 'sessions.last_activity')
             ->orderBy('sessions.last_activity', 'desc')
             ->take(5)
@@ -30,7 +30,9 @@ class SuperAdminController extends Controller
             $session->location = $this->resolveIpLocation($session->ip_address);
         });
 
-        $activeUserCount = DB::table('sessions')->whereNotNull('user_id')->distinct('user_id')->count();
+        $activeUserCount = $this->recentSessions()->distinct()->count('sessions.user_id');
+        $totalUsers = User::count();
+        $lockedAccountCount = User::where(fn ($query) => $query->where('is_locked', true)->orWhere('locked_until', '>', now()))->count();
 
         // 2. Audit Trail / Activity Logs
         $auditLogs = DB::table('audit_logs')
@@ -41,44 +43,55 @@ class SuperAdminController extends Controller
             ->get();
 
         // 3. Failed Login Spikes Tracker
-        $failedLoginCount = Cache::get('failed_login_spikes_count', 3);
+        $failedLoginCount = DB::table('audit_logs')
+            ->whereIn('action', ['login.failed', 'login.blocked', 'login.rate_limited', 'account.locked'])
+            ->where('created_at', '>=', now()->subDay())
+            ->count();
 
-        return view('superadmin.dashboard', compact('activeSessions', 'activeUserCount', 'auditLogs', 'failedLoginCount'));
+        return view('superadmin.dashboard', compact('activeSessions', 'activeUserCount', 'auditLogs', 'failedLoginCount', 'totalUsers', 'lockedAccountCount'));
     }
 
     public function getActiveSessionsData()
-{
-    $activeSessions = DB::table('sessions')
-        ->whereNotNull('user_id')
-        ->join('users', 'sessions.user_id', '=', 'users.id')
-        ->select('users.name', 'users.email', 'sessions.ip_address', 'sessions.last_activity')
-        ->orderBy('sessions.last_activity', 'desc')
-        ->take(5)
-        ->get()
-        ->map(function ($session) {
-            $session->time_ago = Carbon::createFromTimestamp($session->last_activity)->diffForHumans();
-            $session->location = $this->resolveIpLocation($session->ip_address);
-            return $session;
-        });
+    {
+        $activeSessions = $this->recentSessions()
+            ->select('users.name', 'users.email', 'sessions.ip_address', 'sessions.last_activity')
+            ->orderBy('sessions.last_activity', 'desc')
+            ->take(5)
+            ->get()
+            ->map(function ($session) {
+                $session->time_ago = Carbon::createFromTimestamp($session->last_activity)->diffForHumans();
+                $session->location = $this->resolveIpLocation($session->ip_address);
 
-    $activeUserCount = DB::table('sessions')->whereNotNull('user_id')->distinct('user_id')->count();
+                return $session;
+            });
 
-    return response()->json([
-        'count' => $activeUserCount,
-        'sessions' => $activeSessions
-    ]);
-}
+        $activeUserCount = $this->recentSessions()->distinct()->count('sessions.user_id');
+
+        return response()->json([
+            'count' => $activeUserCount,
+            'sessions' => $activeSessions,
+        ]);
+    }
+
+    private function recentSessions(): Builder
+    {
+        return DB::table('sessions')
+            ->join('users', 'sessions.user_id', '=', 'users.id')
+            ->whereNotNull('sessions.user_id')
+            ->whereNull('users.deleted_at')
+            ->where('sessions.last_activity', '>=', now()->subMinutes(15)->timestamp);
+    }
 
     private function resolveIpLocation(?string $ip): string
     {
-        if (!$ip || !filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+        if (! $ip || ! filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
             return 'Local or private network';
         }
 
-        return Cache::remember('ip_location_' . $ip, now()->addDay(), function () use ($ip) {
+        return Cache::remember('ip_location_'.$ip, now()->addDay(), function () use ($ip) {
             try {
-                $response = Http::timeout(3)->get('https://ipwho.is/' . $ip);
-                if (!$response->successful() || !$response->json('success')) {
+                $response = Http::timeout(3)->get('https://ipwho.is/'.$ip);
+                if (! $response->successful() || ! $response->json('success')) {
                     return 'Location unavailable';
                 }
 
@@ -90,11 +103,13 @@ class SuperAdminController extends Controller
                     ?: 'Location unavailable';
             } catch (\Throwable $exception) {
                 report($exception);
+
                 return 'Location unavailable';
             }
         });
     }
-public function systemSettings()
+
+    public function systemSettings()
     {
         return view('superadmin.settings', [
             'allowDarkMode' => SystemSetting::boolean('allow_dark_mode', true),
@@ -149,7 +164,7 @@ public function systemSettings()
     public function downloadBackup()
     {
         $config = config('database.connections.mysql');
-        $filename = 'barangay_health_backup_' . now()->format('Y-m-d_H-i-s') . '.sql';
+        $filename = 'barangay_health_backup_'.now()->format('Y-m-d_H-i-s').'.sql';
         $temporaryFile = tempnam(sys_get_temp_dir(), 'barangay_backup_');
 
         if ($temporaryFile === false) {
@@ -195,7 +210,7 @@ public function systemSettings()
         $destination = SystemSetting::value('backup_destination', 'hostinger');
         $backupPath = $destination === 'hostinger'
             ? $downloadFilename
-            : 'backups/' . $downloadFilename;
+            : 'backups/'.$downloadFilename;
 
         try {
             $disk = $destination === 'hostinger' ? 'sftp' : 'local';
@@ -208,7 +223,7 @@ public function systemSettings()
 
         return response($backupContent, 200, [
             'Content-Type' => $encrypted ? 'application/octet-stream' : 'application/sql',
-            'Content-Disposition' => 'attachment; filename="' . $downloadFilename . '"',
+            'Content-Disposition' => 'attachment; filename="'.$downloadFilename.'"',
         ]);
     }
 }

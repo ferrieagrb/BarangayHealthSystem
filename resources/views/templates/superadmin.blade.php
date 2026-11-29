@@ -10,16 +10,15 @@
 <html lang="en" class="theme-{{ $currentTheme }}" data-theme="{{ $currentTheme }}" data-font="{{ $currentFontSize }}">
 <head>
     <meta charset="UTF-8">
-    <title>Dashboard</title>
+    <title>@yield('title', 'Super Admin') | BHEAMS</title>
 
     <link rel="stylesheet" href="{{ asset('css/layout.css') }}?v={{ filemtime(public_path('css/layout.css')) }}">
     <script src="{{ asset('js/ui-motion.js') }}" defer></script>
+    <script src="{{ asset('js/superadmin/request.js') }}?v={{ filemtime(public_path('js/superadmin/request.js')) }}" defer></script>
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     @include('partials.favicon')
     @include('partials.pwa-meta')
-    <script src="{{ asset('js/templates/superadmin-inline-1.js') }}?v={{ filemtime(public_path('js/templates/superadmin-inline-1.js')) }}"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
     <style>
         .main-content .page-top {
             display: flex;
@@ -47,6 +46,7 @@
     @include('partials.appearance-assets')
     <link rel="stylesheet" href="{{ asset('css/typography.css') }}">
     <link rel="stylesheet" href="{{ asset('css/sidebar-scroll.css') }}?v={{ filemtime(public_path('css/sidebar-scroll.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/superadmin/shared-ui.css') }}?v={{ filemtime(public_path('css/superadmin/shared-ui.css')) }}">
 </head>
 
 
@@ -61,7 +61,7 @@
 
         <div class="top sidebar-header">
             <a class="sidebar-brand" href="{{ auth()->user()->isSuperAdmin() ? route('superadmin.dashboard') : route('admin.home') }}" aria-label="BHEAMS home">
-                <img src="{{ asset('images/barangay-amuyong.png') }}" alt="">
+                <img src="{{ \App\Models\SystemSetting::logoUrl() }}" alt="Barangay Amuyong logo">
                 <span>BHEAMS</span>
             </a>
             <button type="button" class="topbutton sidebar-toggle" aria-label="Collapse sidebar" aria-controls="adminSidebar" aria-expanded="true">
@@ -72,42 +72,42 @@
         <div class="sidebar-nav" tabindex="0" aria-label="Navigation links">
         <ul>
             <li>
-                <a href="{{ auth()->user()->isSuperAdmin() ? route('superadmin.dashboard') : route('admin.home') }}">
+                <a href="{{ auth()->user()->isSuperAdmin() ? route('superadmin.dashboard') : route('admin.home') }}" aria-label="Dashboard" @if(request()->routeIs('superadmin.dashboard')) aria-current="page" @endif>
                     <i class="bx bx-home"></i>
                     <span class="nav-item">Home</span>
                 </a>
             </li>
 
             <li class="{{ request()->routeIs('superadmin.users') || request()->routeIs('admin.users') ? 'active' : '' }}">
-                <a href="{{ auth()->user()->isSuperAdmin() ? route('superadmin.users') : route('admin.users') }}">
+                <a href="{{ auth()->user()->isSuperAdmin() ? route('superadmin.users') : route('admin.users') }}" aria-label="User Management" @if(request()->routeIs('superadmin.users*')) aria-current="page" @endif>
                     <i class="bx bx-user"></i>
                     <span class="nav-item">Users</span>
                 </a>
             </li>
 
             <li>
-                <a href="{{ route('superadmin.system.analytics.page') }}">
+                <a href="{{ route('superadmin.system.analytics.page') }}" aria-label="System Analytics" @if(request()->routeIs('superadmin.system.analytics.page')) aria-current="page" @endif>
                     <i class="bx bx-network-chart"></i>
                     <span class="nav-item">System Analytics</span>
                 </a>
             </li>
 
             <li>
-                <a href="{{ route('superadmin.system.connections.page') }}">
+                <a href="{{ route('superadmin.system.connections.page') }}" aria-label="System Connections" @if(request()->routeIs('superadmin.system.connections.page')) aria-current="page" @endif>
                     <i class="bx bx-link-alt"></i>
                     <span class="nav-item">Connections</span>
                 </a>
             </li>
 
             <li>
-                <a href="{{ route('superadmin.audit-logs') }}">
+                <a href="{{ route('superadmin.audit-logs') }}" aria-label="System Logs" @if(request()->routeIs('superadmin.audit-logs')) aria-current="page" @endif>
                     <i class="bx bx-folder"></i>
                     <span class="nav-item">System Logs</span>
                 </a>
             </li>
 
             <li>
-                <a href="{{ route('superadmin.system.settings') }}">
+                <a href="{{ route('superadmin.system.settings') }}" aria-label="System Settings" @if(request()->routeIs('superadmin.system.settings*')) aria-current="page" @endif>
                     <i class="bx bx-cog"></i>
                     <span class="nav-item">System Settings</span>
                 </a>
@@ -119,9 +119,9 @@
         <div class="sidebar-bottom" style="margin-top: auto; border-top: 1px solid rgba(255,255,255,0.1);">
             <ul style="list-style: none; padding: 0; margin: 0;">
                 <li>
-                    <a href="{{ route('settings') }}">
+                    <a href="{{ route('settings') }}" aria-label="Account Settings" @if(request()->routeIs('settings')) aria-current="page" @endif>
                         <i class="bx bx-cog"></i>
-                        <span class="nav-item">Settings</span>
+                        <span class="nav-item">Account Settings</span>
                     </a>
                 </li>
             </ul>
@@ -132,9 +132,13 @@
 
     <!-- MAIN -->
     <div class="main-content">
-        <div class="top-bar">
-    <div class="header-user" style="margin-left:auto; font-weight:500; color:#334155;">{{ auth()->user()->name }}</div>
-    </div>
+        <header class="sa-topbar">
+            <div class="sa-context"><i class="bx bx-shield-quarter" aria-hidden="true"></i><span>Administration workspace</span></div>
+            <div class="sa-account">
+                <span class="sa-avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
+                <div><strong>{{ auth()->user()->name }}</strong><small>Super Administrator</small></div>
+            </div>
+        </header>
         @yield('content')
     </div>
 

@@ -1,8 +1,9 @@
 
 @extends('templates.superadmin')
+@section('title', 'User Management')
 
 @section('CSSown')
-<link rel="stylesheet" href="{{ asset('css/superadmin/users.css') }}">
+<link rel="stylesheet" href="{{ asset('css/superadmin/users.css') }}?v={{ filemtime(public_path('css/superadmin/users.css')) }}">
 @endsection
 
 @section('content')
@@ -13,16 +14,13 @@
             <p>Manage system users, update profiles, and control role permissions.</p>
         </div>
 
-        <div class="header-user">
-            <span>Super Admin</span>
-            <i class="fa-solid fa-circle-user" aria-hidden="true"></i>
-        </div>
+        <span class="sa-subtle-label">{{ $showArchived ? 'Archived accounts' : number_format($totalUsers ?? $users->total()).' active accounts' }}</span>
     </div>
 
     {{-- Success Message --}}
     @if (session('success'))
         <div class="alert-success" role="alert">
-            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <i class="bx bx-check-circle" aria-hidden="true"></i>
             <span>{{ session('success') }}</span>
         </div>
     @endif
@@ -30,7 +28,7 @@
     {{-- Error Message --}}
     @if (session('error'))
         <div class="alert-error" role="alert">
-            <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+            <i class="bx bx-error-circle" aria-hidden="true"></i>
             <span>{{ session('error') }}</span>
         </div>
     @endif
@@ -38,7 +36,7 @@
     {{-- Validation Errors --}}
     @if ($errors->any())
         <div class="alert-error" role="alert">
-            <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+            <i class="bx bx-error-circle" aria-hidden="true"></i>
 
             <div>
                 <strong>Please check the following:</strong>
@@ -66,12 +64,12 @@
             <div style="display:flex; gap:10px; align-items:center;">
             @if($showArchived)
                 <a href="{{ route('superadmin.users') }}" class="primary-btn" style="text-decoration:none;" data-ui-action="secondary">
-                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    <i class="bx bx-arrow-back" aria-hidden="true"></i>
                     Active Users
                 </a>
             @else
                 <a href="{{ route('superadmin.users', ['archived' => 1]) }}" class="primary-btn" style="text-decoration:none;" data-ui-action="secondary">
-                    <i class="fa-solid fa-box-archive" aria-hidden="true"></i>
+                    <i class="bx bx-archive" aria-hidden="true"></i>
                     Archive ({{ $archivedCount }})
                 </a>
             @endif
@@ -80,7 +78,7 @@
                 class="primary-btn"
                 id="openAddUserModal"
              data-ui-action="primary">
-                <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+                <i class="bx bx-user-plus" aria-hidden="true"></i>
                 Add New User
             </button>
             </div>
@@ -97,7 +95,7 @@
                 @endforeach
             </select>
             <button type="submit" class="primary-btn" data-ui-action="primary">
-                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <i class="bx bx-search" aria-hidden="true"></i>
                 Search
             </button>
             @if(request()->filled('search') || (request()->filled('role') && request('role') !== 'all'))
@@ -138,7 +136,7 @@
 
                             <td>
                                 <span class="badge badge-{{ strtolower($user->role) }}">
-                                    {{ $user->role === 'bhw' ? 'Barangay Health Worker' : ucfirst($user->role) }}
+                                    {{ match($user->role) { 'bhw' => 'Barangay Health Worker', 'superadmin' => 'Super Admin', default => ucfirst($user->role) } }}
                                 </span>
                             </td>
 
@@ -151,7 +149,7 @@
                                         @csrf
                                         @method('PATCH')
                                         <button type="submit" class="btn-action btn-edit" title="Unlock Account" aria-label="Unlock Account">
-                                            <i class="fa-solid fa-lock-open" aria-hidden="true"></i>
+                                            <i class="bx bx-lock-open" aria-hidden="true"></i>
                                             <span>Unlock</span>
                                         </button>
                                     </form>
@@ -171,7 +169,7 @@
                                             @csrf
                                             @method('PATCH')
                                             <button type="submit" class="btn-action btn-edit" title="Set Active" aria-label="Set Active" data-ui-action="primary">
-                                                <i class="fa-solid fa-user-check" aria-hidden="true"></i>
+                                                <i class="bx bx-user-check" aria-hidden="true"></i>
                                                 <span>Set Active</span>
                                             </button>
                                         </form>
@@ -187,7 +185,7 @@
                                             data-username="{{ $user->username }}"
                                             data-role="{{ $user->role }}"
                                          data-ui-action="secondary">
-                                            <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+                                            <i class="bx bx-edit" aria-hidden="true"></i>
                                             <span>Edit</span>
                                         </button>
 
@@ -199,7 +197,7 @@
                                             data-id="{{ $user->id }}"
                                             data-name="{{ $user->name }}"
                                         >
-                                            <i class="fa-solid fa-key" aria-hidden="true"></i>
+                                            <i class="bx bx-key" aria-hidden="true"></i>
                                             <span>Reset Password</span>
                                         </button>
 
@@ -218,7 +216,7 @@
                                                 title="Set Inactive"
                                                 aria-label="Set Inactive"
                                              data-ui-action="danger">
-                                                <i class="fa-solid fa-user-slash" aria-hidden="true"></i>
+                                                <i class="bx bx-user-x" aria-hidden="true"></i>
                                                 <span>Set Inactive</span>
                                             </button>
                                         </form>
@@ -231,7 +229,7 @@
                         <tr>
                             <td colspan="5" style="padding: 32px 14px; text-align: center;">
                                 <i
-                                    class="fa-solid fa-users"
+                                    class="bx bx-group"
                                     aria-hidden="true"
                                     style="display: block; margin-bottom: 10px; color: #94a3b8; font-size: 26px;"
                                 ></i>
@@ -321,9 +319,9 @@
                         type="text"
                         id="edit_username"
                         name="username"
-                        maxlength="255"
+                        maxlength="50"
+                        pattern="[A-Za-z0-9._-]+"
                         autocomplete="off"
-                        required
                     >
                 </div>
 
@@ -364,7 +362,7 @@
                     class="primary-btn"
                     id="saveEditUserButton"
                  data-ui-action="primary">
-                    <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>
+                    <i class="bx bx-save" aria-hidden="true"></i>
                     Save Changes
                 </button>
             </div>
@@ -413,7 +411,6 @@
     </div>
 </div>
 
-<script src="{{ asset('js/superadmin/users-inline-1.js') }}?v={{ filemtime(public_path('js/superadmin/users-inline-1.js')) }}"></script>
 
 {{-- =====================================================
      ADD USER MODAL
@@ -481,9 +478,9 @@
                         type="text"
                         id="add_username"
                         name="username"
-                        maxlength="255"
+                        maxlength="50"
+                        pattern="[A-Za-z0-9._-]+"
                         autocomplete="off"
-                        required
                     >
                 </div>
 
@@ -525,7 +522,7 @@
                     class="primary-btn"
                     id="createUserButton"
                  data-ui-action="primary">
-                    <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+                    <i class="bx bx-user-plus" aria-hidden="true"></i>
                     Create User
                 </button>
             </div>

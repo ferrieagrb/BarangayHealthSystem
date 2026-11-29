@@ -70,6 +70,12 @@ document.addEventListener('DOMContentLoaded', function () {
             closePreview();
             return;
         }
+        if (!form.checkValidity()) {
+            modal.classList.remove('is-visible');
+            modal.setAttribute('aria-hidden', 'true');
+            form.reportValidity();
+            return;
+        }
 
         confirm.disabled = true;
         confirm.textContent = 'Saving...';
@@ -88,6 +94,10 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     document.addEventListener('keydown', function (event) {
+        if (event.key === 'Tab' && modal.classList.contains('is-visible')) {
+            if (event.shiftKey && document.activeElement === cancel) { event.preventDefault(); confirm.focus(); }
+            else if (!event.shiftKey && document.activeElement === confirm) { event.preventDefault(); cancel.focus(); }
+        }
         if (event.key === 'Escape' && modal.classList.contains('is-visible')) {
             closePreview();
         }

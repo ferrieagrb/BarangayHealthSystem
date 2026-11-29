@@ -1,0 +1,125 @@
+/* Shared Super Admin layout. Component colors follow the saved account theme. */
+body[data-appearance-role="superadmin"] {
+    --sa-radius: 14px;
+    --sa-shadow: 0 2px 8px rgb(15 35 65 / 3%);
+}
+body[data-appearance-role="superadmin"] .main-content {
+    padding: 26px 32px 40px;
+    background: var(--theme-bg);
+    color: var(--theme-text);
+}
+.sa-topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 18px; margin-bottom: 26px; border-bottom: 1px solid var(--theme-border); }
+.sa-context { display: flex; align-items: center; gap: 10px; color: var(--theme-muted); font-size: 12px; }
+.sa-context i { font-size: 17px; color: var(--theme-brand); }
+.sa-account { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.sa-account > div:last-child { min-width: 0; }
+.sa-account strong { display: block; font-size: 12px; font-weight: 600; overflow-wrap: anywhere; }
+.sa-account small { display: block; font-size: 10px; color: var(--theme-muted); }
+.sa-avatar { display: grid; place-items: center; flex-shrink: 0; width: 34px; height: 34px; border: 1px solid var(--theme-border); border-radius: 10px; background: var(--theme-raised); color: var(--theme-brand); font-size: 14px; font-weight: 600; }
+body[data-appearance-role="superadmin"] .sidebar-nav a[aria-current="page"],
+body[data-appearance-role="superadmin"] .sidebar-bottom a[aria-current="page"] { background: #ffffff18; box-shadow: inset 3px 0 #a9cef6; }
+body[data-appearance-role="superadmin"] .main-content :is(.page-top, .audit-page-header, .settings-page-header) { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; margin: 0 0 24px; }
+body[data-appearance-role="superadmin"] .main-content :is(.page-title-group, .audit-page-title-group, .settings-page-title-group) { min-width: 0; }
+body[data-appearance-role="superadmin"] .main-content h1 { margin: 0; color: var(--theme-text); font-size: var(--bheams-font-page-title); font-weight: 600; line-height: 1.3; letter-spacing: -.025em; }
+body[data-appearance-role="superadmin"] .main-content :is(.page-title-group, .audit-page-title-group, .settings-page-title-group) > p { margin: 7px 0 0; color: var(--theme-muted); font-size: 13px; line-height: 1.65; }
+body[data-appearance-role="superadmin"] :is(.dashboard-container, .system-analytics-container, .system-connections-container, .user-management-page, .audit-trail-container, .superadmin-settings) { width: 100%; min-width: 0; margin: 0; color: var(--theme-text); }
+body[data-appearance-role="superadmin"] .main-content :is(.dashboard-card, .analytics-card, .connection-card, .card, .audit-main-card, .settings-card, .form-container) { min-width: 0; border: 1px solid var(--theme-border); border-radius: var(--sa-radius); background: var(--theme-surface); box-shadow: var(--sa-shadow); }
+body[data-appearance-role="superadmin"] .main-content :is(.dashboard-card, .analytics-card, .connection-card, .form-container) { padding: 22px; }
+body[data-appearance-role="superadmin"] .main-content :is(.dashboard-card-title, .dashboard-widget-title, .analytics-card-title, .connection-card-title, .settings-card-header h2, .audit-card-heading h2, .card-header h3) { margin-top: 0; color: var(--theme-text); font-size: 16px; font-weight: 600; line-height: 1.5; }
+body[data-appearance-role="superadmin"] .main-content :is(.dashboard-card-subtitle, .analytics-muted-text, .connection-card-detail, .settings-card-header p, .audit-card-heading p, .table-user-email, .user-email) { color: var(--theme-muted); font-size: 12px; line-height: 1.65; }
+body[data-appearance-role="superadmin"] .dashboard-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 24px; }
+body[data-appearance-role="superadmin"] .dashboard-stack { gap: 20px; }
+body[data-appearance-role="superadmin"] .dashboard-stack > .dashboard-grid-2 { margin-bottom: 0; }
+body[data-appearance-role="superadmin"] .chart-container { height: 270px; min-height: 0; }
+.sa-stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
+.sa-stat { display: flex; align-items: center; gap: 14px; padding: 18px; background: var(--theme-surface); border: 1px solid var(--theme-border); border-radius: var(--sa-radius); }
+.sa-stat-icon { display: grid; place-items: center; width: 42px; height: 42px; flex-shrink: 0; background: var(--theme-raised); border-radius: 12px; color: var(--theme-brand); font-size: 22px; }
+.sa-stat p { margin: 0; color: var(--theme-muted); font-size: 11px; }
+.sa-stat strong { display: block; margin-top: 3px; color: var(--theme-text); font-size: 26px; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.sa-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sa-subtle-label { display: inline-flex; align-items: center; gap: 6px; color: var(--theme-muted); font-size: 11px; white-space: nowrap; }
+.sa-status-note { margin-top: 12px; color: var(--theme-muted); font-size: 12px; line-height: 1.6; }
+.sa-inline-link { display: inline-flex; align-items: center; gap: 6px; color: var(--theme-link); font-size: 12px; font-weight: 600; text-decoration: none; }
+.sa-inline-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.sa-message { display: grid; place-content: center; min-height: 130px; padding: 20px; color: var(--theme-muted); text-align: center; font-size: 13px; }
+.sa-refresh { min-height: 40px; padding: 9px 14px; border: 1px solid var(--theme-border); border-radius: 8px; background: var(--theme-surface); color: var(--theme-link); font-family: var(--bheams-font-family, "Segoe UI", sans-serif); font-size: 12px; font-weight: 600; cursor: pointer; }
+.sa-refresh:disabled { opacity: .6; cursor: wait; }
+body[data-appearance-role="superadmin"] .main-content :is(.infrastructure-grid, .analytics-details-grid) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+body[data-appearance-role="superadmin"] .top-pages-card { grid-column: auto; }
+body[data-appearance-role="superadmin"] .analytics-overview-grid { gap: 20px; }
+body[data-appearance-role="superadmin"] .analytics-section { margin-bottom: 20px; }
+body[data-appearance-role="superadmin"] .analytics-stat-value { color: var(--theme-text); font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+body[data-appearance-role="superadmin"] .main-content :is(.connections-summary, .failed-jobs-panel, .security-alert-box) { background: var(--theme-raised); border: 1px solid var(--theme-border); border-radius: 10px; color: var(--theme-text); }
+body[data-appearance-role="superadmin"] .security-alert-box { padding: 16px; }
+body[data-appearance-role="superadmin"] .main-content :is(.security-alert-title, .table-user-name, .user-name) { color: var(--theme-text); font-weight: 600; }
+body[data-appearance-role="superadmin"] .security-alert-desc { color: var(--theme-muted); line-height: 1.7; }
+body[data-appearance-role="superadmin"] .connections-grid { gap: 20px; }
+body[data-appearance-role="superadmin"] .main-content :is(.table-responsive, .audit-table-responsive) { max-width: 100%; overflow: auto; overscroll-behavior-x: contain; }
+body[data-appearance-role="superadmin"] .main-content table { width: 100%; border-collapse: collapse; }
+body[data-appearance-role="superadmin"] .main-content th { padding: 13px 16px; background: var(--theme-raised); color: var(--theme-muted); font-size: 10px; font-weight: 600; letter-spacing: .045em; white-space: nowrap; }
+body[data-appearance-role="superadmin"] .main-content td { padding: 15px 16px; color: var(--theme-text); font-size: 12px; line-height: 1.6; border-bottom: 1px solid var(--theme-border); }
+body[data-appearance-role="superadmin"] .main-content tbody tr:hover { background: var(--theme-hover); }
+body[data-appearance-role="superadmin"] .main-content tbody tr:last-child td { border-bottom: 0; }
+body[data-appearance-role="superadmin"] .main-content :is(.card-header, .audit-card-header) { padding: 20px 22px; background: var(--theme-surface); border-bottom: 1px solid var(--theme-border); }
+body[data-appearance-role="superadmin"] .user-management-page .card-header { flex-wrap: wrap; gap: 16px; }
+body[data-appearance-role="superadmin"] .user-management-page .card-header > div:last-child { flex-wrap: wrap; }
+body[data-appearance-role="superadmin"] .users-search-form { display: flex; flex-wrap: wrap; gap: 10px; padding: 16px 22px; background: var(--theme-surface); border-bottom: 1px solid var(--theme-border); }
+body[data-appearance-role="superadmin"] .users-search-form input { flex: 1 1 220px; }
+body[data-appearance-role="superadmin"] .users-search-form select { flex: 0 1 200px; }
+body[data-appearance-role="superadmin"] .main-content :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]), select, textarea) { min-height: 42px; max-width: 100%; border: 1px solid var(--theme-border); border-radius: 8px; background-color: var(--theme-surface); color: var(--theme-text); }
+body[data-appearance-role="superadmin"] :is(button, a, input, select, textarea):focus-visible { outline: 3px solid #79a9e6; outline-offset: 3px; }
+body[data-appearance-role="superadmin"] .main-content :is(.primary-btn, .secondary-btn, .connections-refresh-button, .settings-button, .audit-back-button, .audit-filter-button, .audit-clear-button) { min-height: 40px; border-radius: 8px; font-size: 12px; font-weight: 600; box-shadow: none; }
+body[data-appearance-role="superadmin"] .main-content :is(.primary-btn, .settings-button-primary, .audit-filter-button) { background: var(--theme-brand); border-color: var(--theme-brand); color: #fff; }
+body[data-appearance-role="superadmin"] .main-content :is(.secondary-btn, .audit-clear-button, .audit-back-button, .settings-button-secondary, a.primary-btn[data-ui-action="secondary"]) { background: var(--theme-surface); border: 1px solid var(--theme-border); color: var(--theme-link); }
+body[data-appearance-role="superadmin"] .main-content .action-buttons { flex-wrap: wrap; gap: 7px; }
+body[data-appearance-role="superadmin"] .main-content .action-buttons form { margin: 0; }
+body[data-appearance-role="superadmin"] .main-content .btn-action { min-height: 34px; padding: 7px 10px; border-radius: 7px; font-size: 11px; }
+body[data-appearance-role="superadmin"] .audit-main-card > .audit-level-legend { margin: 0; padding: 16px 22px; gap: 12px; border-bottom: 1px solid var(--theme-border); }
+body[data-appearance-role="superadmin"] .audit-level-legend label { margin: 0; white-space: nowrap; }
+body[data-appearance-role="superadmin"] .audit-source-badge { white-space: nowrap; overflow-wrap: normal; }
+body[data-appearance-role="superadmin"] .audit-description { min-width: 240px; }
+body[data-appearance-role="superadmin"] .settings-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+body[data-appearance-role="superadmin"] .superadmin-settings .settings-card { height: 100%; margin: 0; padding: 22px; }
+body[data-appearance-role="superadmin"] .settings-form-footer { grid-column: 1 / -1; display: flex; justify-content: flex-end; margin: 0; padding: 16px 0 0; border-top: 1px solid var(--theme-border); }
+body[data-appearance-role="superadmin"] .settings-toggle-row { align-items: center; gap: 20px; }
+body[data-appearance-role="superadmin"] .settings-toggle-input { flex-shrink: 0; }
+body[data-appearance-role="superadmin"] .settings-toggle-description small { color: var(--theme-muted); }
+body[data-appearance-role="superadmin"] .settings-logo-preview-box { border: 1px solid var(--theme-border); background: #fff; }
+body[data-appearance-role="superadmin"] .user-management-modals .modal-card,
+body[data-appearance-role="superadmin"] .settings-modal-content { max-height: calc(100dvh - 40px); overflow-y: auto; background: var(--theme-surface); border: 1px solid var(--theme-border); border-radius: 16px; color: var(--theme-text); }
+body[data-appearance-role="superadmin"] .user-management-modals :is(input, select) { min-height: 44px; background: var(--theme-surface); border-color: var(--theme-border); color: var(--theme-text); }
+body[data-appearance-role="superadmin"] .user-management-modals :is(.modal-header, .modal-footer) { background: var(--theme-surface); border-color: var(--theme-border); }
+body[data-appearance-role="superadmin"] .user-management-modals :is(h3, label) { color: var(--theme-text); }
+@media (max-width: 1150px) {
+    .sa-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    body[data-appearance-role="superadmin"] .dashboard-grid-2 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+    body[data-appearance-role="superadmin"] .settings-form { grid-template-columns: minmax(0, 1fr); }
+    body[data-appearance-role="superadmin"] .main-content { padding: 22px; }
+}
+@media (max-width: 768px) {
+    body[data-appearance-role="superadmin"] .main-content { padding: 16px 14px 28px; }
+    .sa-topbar { padding-bottom: 14px; margin-bottom: 20px; gap: 10px; }
+    .sa-context { font-size: 11px; }
+    .sa-account { gap: 7px; }
+    .sa-account strong { font-size: 11px; }
+    .sa-account small { display: none; }
+    body[data-appearance-role="superadmin"] .main-content :is(.page-top, .audit-page-header, .settings-page-header) { margin-bottom: 20px; }
+    body[data-appearance-role="superadmin"] .main-content :is(.infrastructure-grid, .analytics-details-grid, .analytics-overview-grid) { grid-template-columns: minmax(0, 1fr); }
+    body[data-appearance-role="superadmin"] .main-content :is(.dashboard-card, .analytics-card, .connection-card, .superadmin-settings .settings-card, .form-container) { padding: 18px; }
+    body[data-appearance-role="superadmin"] .main-content :is(.card-header, .audit-card-header, .audit-filter-form, .users-search-form, .audit-level-legend) { padding: 16px; }
+    body[data-appearance-role="superadmin"] .users-search-form select { flex: 1 1 160px; }
+    body[data-appearance-role="superadmin"] .users-search-form button { flex: 1 1 90px; }
+    body[data-appearance-role="superadmin"] .audit-level-legend select { flex: 1 1 150px; min-width: 0; }
+    body[data-appearance-role="superadmin"] .main-content :is(.dashboard-table, .user-management-page table) { min-width: 620px; }
+    .sa-stat { gap: 9px; padding: 14px 12px; }
+    .sa-stat-icon { width: 32px; height: 32px; font-size: 18px; border-radius: 9px; }
+    .sa-stat strong { font-size: 22px; }
+    .sa-stat-grid { gap: 10px; margin-bottom: 20px; }
+}
+@media (max-width: 420px) {
+    .sa-context { display: none; }
+    .sa-account { margin-left: auto; }
+    .sa-stat-grid { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,8 +1,9 @@
 
 @extends('templates.superadmin')
+@section('title', 'System Analytics')
 
 @section('CSSown')
-<link rel="stylesheet" href="{{ asset('css/superadmin/system_analytics.css') }}">
+<link rel="stylesheet" href="{{ asset('css/superadmin/system_analytics.css') }}?v={{ filemtime(public_path('css/superadmin/system_analytics.css')) }}">
 @endsection
 
 @section('content')
@@ -14,6 +15,7 @@
             <h1>System Analytics &amp; Infrastructure</h1>
             <p>Monitor platform usage, active sessions, and infrastructure health.</p>
         </div>
+        <button type="button" class="sa-refresh" id="refreshAnalytics">Refresh analytics</button>
     </div>
 
     {{-- Section 1: Core System Overview --}}
@@ -84,7 +86,7 @@
         <div class="infrastructure-grid">
 
             <div class="analytics-card infrastructure-card">
-                <h3 class="analytics-label">Disk Storage</h3>
+                <h3 class="analytics-label">Application Storage</h3>
 
                 <div class="analytics-stat-value" id="disk-usage-text">
                     Loading...
@@ -168,7 +170,7 @@
                     </p>
                 </div>
 
-                <span class="failed-jobs-badge" id="failed-jobs-badge">0</span>
+                <span class="failed-jobs-badge" id="failed-jobs-badge">—</span>
             </div>
         </div>
     </section>
