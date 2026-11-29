@@ -3,7 +3,7 @@
 
 @section('CSSown')
 <link rel="stylesheet" href="{{ asset('css/audit-action-levels.css') }}?v={{ filemtime(public_path('css/audit-action-levels.css')) }}">
-<link rel="stylesheet" href="{{ asset('css/superadmin/superadmin_audit_trail.css') }}">
+<link rel="stylesheet" href="{{ asset('css/superadmin/superadmin_audit_trail.css') }}?v={{ filemtime(public_path('css/superadmin/superadmin_audit_trail.css')) }}">
 @endsection
 
 @section('content')
