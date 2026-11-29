@@ -17,7 +17,6 @@
         <button class="tab" data-tab="citizens">Citizens</button>
         <button class="tab" data-tab="supplies">Supplies</button>
         <button class="tab" data-tab="health">Health</button>
-        <button class="tab" data-tab="vehicle">Vehicles</button>
         <button class="tab" data-tab="announcements">Announcements</button>
         <button class="tab" data-tab="events">Calendar</button>
         <button class="tab" data-tab="referrals">Referrals</button>
@@ -55,12 +54,6 @@
         <table class="admin-log-table"><thead><tr><th>Date</th><th>Actor</th><th>Action</th><th>Citizen ID</th><th>Description</th></tr></thead><tbody>
             @forelse($healthRecordLogs as $log)<tr><td>{{ $log->created_at }}</td><td>{{ $log->user->name ?? 'Legacy / System' }}</td><td><x-audit-action :action="ucfirst($log->action)" /></td><td>{{ $log->citizen_id ?? 'N/A' }}</td><td>{{ $log->description }}</td></tr>@empty<tr><td colspan="5" class="empty-log">No health logs.</td></tr>@endforelse
         </tbody></table><div class="pagination-container">{{ $healthRecordLogs->appends(array_merge(request()->query(), ['tab' => 'health']))->links('partials.pagination') }}</div>
-    </div>
-
-    <div id="vehicle" class="tab-content">
-        <table class="admin-log-table"><thead><tr><th>Date</th><th>Actor</th><th>Vehicle</th><th>Borrower</th><th>Borrowed At</th></tr></thead><tbody>
-            @forelse($vehicleLogs as $log)<tr><td>{{ $log->created_at }}</td><td>{{ $log->user->name ?? 'Legacy / System' }}</td><td>{{ $log->vehicle_name }}</td><td>{{ $log->borrower }}</td><td>{{ $log->borrowed_at }}</td></tr>@empty<tr><td colspan="5" class="empty-log">No vehicle logs.</td></tr>@endforelse
-        </tbody></table><div class="pagination-container">{{ $vehicleLogs->appends(array_merge(request()->query(), ['tab' => 'vehicle']))->links('partials.pagination') }}</div>
     </div>
 
     <div id="announcements" class="tab-content">

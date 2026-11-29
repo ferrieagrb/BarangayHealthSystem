@@ -7,7 +7,6 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\CitizenController;
 use App\Http\Controllers\HealthRecordController;
 use App\Http\Controllers\SupplyController;
-use App\Http\Controllers\CitizenSupplyController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\LogController;
 use App\Http\Controllers\EventController;
@@ -17,7 +16,6 @@ use App\Http\Controllers\CitizenHealthShareController;
 use App\Http\Controllers\AdminAnalytics;
 use App\Http\Controllers\AdminLogController;
 use App\Http\Controllers\AdminSettings;
-use App\Http\Controllers\VehicleLogController;
 use App\Http\Controllers\AdminUserManagementController;
 use App\Http\Controllers\ReferralController;
 use App\Http\Controllers\SuperAdmin\SuperAdminController;
@@ -214,9 +212,6 @@ Route::middleware(['auth', 'password.changed'])->prefix('citizen')->name('citize
     Route::delete('/health-sharing', [CitizenHealthShareController::class, 'revoke'])
         ->name('health-sharing.revoke');
 
-    // Citizen Supplies Overview
-    Route::get('/supplies', [CitizenSupplyController::class, 'index'])->name('supplies');
-
     // Citizen Calendar
     Route::get('/calendar', function () {
         $user = auth()->user();
@@ -373,8 +368,6 @@ Route::middleware(['auth', 'role:bhw', 'password.changed'])->group(function () {
     Route::put('/events/{id}', [EventController::class, 'updateEvent']);
     Route::delete('/events/{id}', fn ($id) => app(EventController::class)->destroy($id));
 
-    Route::post('/vehicle-logs', [VehicleLogController::class, 'store'])->name('vehicle.logs.store');
-
     // QR Scanner (BHW-only routes; protected by this group's auth + role middleware).
     Route::get('/qr-scanner', [QRScannerController::class, 'index'])->name('qr.scanner');
     Route::get('/qr-scanner/lookup/{token}', [QRScannerController::class, 'lookup'])
@@ -515,7 +508,7 @@ Route::middleware(['auth', 'role:superadmin', 'password.changed'])->prefix('supe
 });
 
 
-Route::middleware(['auth', 'feature.write:supplies', 'password.changed'])->group(function () {
+Route::middleware(['auth', 'role:bhw,admin', 'feature.write:supplies', 'password.changed'])->group(function () {
     Route::delete('/supplies/catalog/{id}', [SupplyController::class, 'archiveItem'])->name('supplies.archive-item');
     Route::post('/supplies', [SupplyController::class, 'store']);
     Route::put('/supplies/{id}', [SupplyController::class, 'update']);

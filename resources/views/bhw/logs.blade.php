@@ -43,7 +43,6 @@
         <button class="tab active" data-tab="citizens">Citizens</button>
         <button class="tab" data-tab="supplies">Supplies</button>
         <button class="tab" data-tab="health">Health</button>
-        <button class="tab" data-tab="vehicle">Vehicles</button>
         <button class="tab" data-tab="announcements">Announcements</button>
         <button class="tab" data-tab="events">Calendar</button>
         <button class="tab" data-tab="referrals">Referrals</button>
@@ -70,13 +69,6 @@
             @forelse($healthRecordLogs as $log)<tr role="row"><td role="cell" data-label="Date">{{ $log->created_at }}</td><td role="cell" data-label="Actor">{{ $log->user->name ?? 'Legacy / System' }}</td><td role="cell" data-label="Action"><x-audit-action :action="ucfirst($log->action)" /></td><td role="cell" data-label="Citizen ID">{{ $log->citizen_id ?? 'N/A' }}</td><td role="cell" data-label="Description">{{ $log->description }}</td></tr>@empty<tr role="row"><td role="cell" colspan="5" class="empty-log">No health-record logs.</td></tr>@endforelse
         </tbody></table>
         <div class="pagination-container">{{ $healthRecordLogs->appends(array_merge(request()->query(), ['tab' => 'health']))->links('partials.pagination') }}</div>
-    </div>
-
-    <div id="vehicle" class="tab-content">
-        <table class="log-table" role="table"><thead role="rowgroup"><tr role="row"><th scope="col">Date</th><th scope="col">Actor</th><th scope="col">Vehicle</th><th scope="col">Borrower</th><th scope="col">Borrowed At</th></tr></thead><tbody role="rowgroup">
-            @forelse($vehicleLogs as $log)<tr role="row"><td role="cell" data-label="Date">{{ $log->created_at }}</td><td role="cell" data-label="Actor">{{ $log->user->name ?? 'Legacy / System' }}</td><td role="cell" data-label="Vehicle">{{ $log->vehicle_name }}</td><td role="cell" data-label="Borrower">{{ $log->borrower }}</td><td role="cell" data-label="Borrowed At">{{ $log->borrowed_at }}</td></tr>@empty<tr role="row"><td role="cell" colspan="5" class="empty-log">No vehicle logs.</td></tr>@endforelse
-        </tbody></table>
-        <div class="pagination-container">{{ $vehicleLogs->appends(array_merge(request()->query(), ['tab' => 'vehicle']))->links('partials.pagination') }}</div>
     </div>
 
     <div id="announcements" class="tab-content">

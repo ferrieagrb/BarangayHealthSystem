@@ -1,15 +1,17 @@
 @extends('templates.citizen')
 
 @section('CSSown')
-<link rel="stylesheet" href="{{ asset('css/bhw/shared-ui.css') }}">
 <link rel="stylesheet" href="{{ asset('css/bhw/ecard.css') }}?v={{ filemtime(public_path('css/bhw/ecard.css')) }}">
 <link rel="stylesheet" href="{{ asset('css/bhw/health-card.css') }}">
 @endsection
 
 @section('content')
-<div class="bhw-ecard-page citizen-ecard-page mx-auto max-w-7xl px-4 py-8">
+<main class="bhw-ecard-page citizen-ecard-page" aria-labelledby="citizenEcardTitle">
     <div class="ecard-page-header print:hidden">
-        <h1>Citizen ID & Electronic Health Card</h1>
+        <div>
+            <h1 id="citizenEcardTitle">Citizen ID & Electronic Health Card</h1>
+            <p class="ecard-page-description">View your health card, medical history, and personal copies in one place.</p>
+        </div>
         <a href="{{ route('citizen.dashboard') }}" class="ecard-button ecard-button-secondary" data-ui-action="secondary">Back to Dashboard</a>
     </div>
     <div class="ecard-content-stack">
@@ -17,13 +19,14 @@
             @include('partials.health-card', ['citizen' => $citizen, 'qrImage' => $qrImage])
         </div>
         <div class="ecard-section-actions print:hidden" aria-label="Health card download and print options">
+            <div class="ecard-action-label"><strong>Health card</strong><span>Save or print your personal ID.</span></div>
             <button type="button" class="ecard-print-button" data-ecard-download="id" data-format="png" data-ui-action="secondary">Download PNG</button>
             <button type="button" class="ecard-print-button" data-ecard-download="id" data-format="pdf" data-ui-action="secondary">Download PDF</button>
             <button type="button" class="ecard-print-button" onclick="printCitizenSection('id')" data-ui-action="secondary">Print Health Card Only</button>
         </div>
         <section class="print-health-record min-w-0 rounded-xl border-2 border-gray-300 bg-white p-5 shadow-lg sm:p-6">
 
-            <div class="mb-5 border-b-2 border-gray-800 pb-3">
+            <div class="ecard-record-heading mb-5 border-b-2 border-gray-800 pb-3">
                 <h2 class="text-2xl font-black uppercase text-gray-900">
                     Amuyong Health Record
                 </h2>
@@ -118,7 +121,7 @@
                 <h3 class="mb-2 border border-gray-300 bg-gray-100 p-2 text-sm font-bold uppercase text-gray-700">
                     Diagnosis & Health Records
                 </h3>
-                <div class="overflow-x-auto">
+                <div class="overflow-x-auto" role="region" aria-label="Diagnosis and health records" tabindex="0">
                     <table class="w-full border-collapse border border-gray-400 text-xs text-left">
                         <thead>
                             <tr class="bg-gray-200 text-gray-800">
@@ -162,7 +165,7 @@
                     Immunization History
                 </h3>
 
-                <div class="overflow-x-auto">
+                <div class="overflow-x-auto" role="region" aria-label="Immunization history" tabindex="0">
                     <table class="w-full border-collapse border border-gray-400 text-xs text-left">
                         <thead>
                             <tr class="bg-gray-200 text-gray-800">
@@ -222,7 +225,7 @@
                 <h3 class="mb-2 border border-gray-300 bg-gray-100 p-2 text-sm font-bold uppercase text-gray-700">
                     Maintenance Medicines
                 </h3>
-                <div class="overflow-x-auto">
+                <div class="overflow-x-auto" role="region" aria-label="Maintenance medicines" tabindex="0">
                     <table class="w-full border-collapse border border-gray-400 text-xs text-left">
                         <thead>
                             <tr class="bg-gray-200 text-gray-800">
@@ -263,12 +266,13 @@
             </div>
 </section>
         <div class="ecard-section-actions print:hidden" aria-label="Health information download and print options">
+            <div class="ecard-action-label"><strong>Health information</strong><span>Save or print a copy of your medical records.</span></div>
             <button type="button" class="ecard-print-button ecard-print-record" data-ecard-download="record" data-format="png" data-ui-action="secondary">Download PNG</button>
             <button type="button" class="ecard-print-button ecard-print-record" data-ecard-download="record" data-format="pdf" data-ui-action="secondary">Download PDF</button>
             <button type="button" class="ecard-print-button ecard-print-record" onclick="printCitizenSection('record')" data-ui-action="secondary">Print Health Information Only</button>
         </div>
     </div>
-</div>
+</main>
 
 <script src="{{ asset('js/citizen/ecard-inline-1.js') }}?v={{ filemtime(public_path('js/citizen/ecard-inline-1.js')) }}"></script>
 <script src="{{ asset('js/ecard-download.js') }}?v={{ filemtime(public_path('js/ecard-download.js')) }}"></script>

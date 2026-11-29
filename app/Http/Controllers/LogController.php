@@ -7,7 +7,6 @@ use App\Support\AuditActionLevel;
 use App\Models\CitizenActivityLog;
 use App\Models\SupplyLog;
 use App\Models\HealthRecordActivityLog;
-use App\Models\VehicleLog;
 use App\Models\Announcement;
 use App\Models\Event;
 use App\Models\Referral;
@@ -21,7 +20,6 @@ class LogController extends Controller
         $citizenLogs = CitizenActivityLog::with(['user', 'citizen'])->tap(fn ($query) => AuditActionLevel::applyFilter($query))->latest()->paginate(20, ['*'], 'citizen_page');
         $supplyLogs = SupplyLog::with(['user', 'supply', 'citizen'])->tap(fn ($query) => AuditActionLevel::applyFilter($query))->latest()->paginate(20, ['*'], 'supply_page');
         $healthRecordLogs = HealthRecordActivityLog::with('user')->tap(fn ($query) => AuditActionLevel::applyFilter($query))->latest()->paginate(20, ['*'], 'health_page');
-        $vehicleLogs = VehicleLog::with('user')->tap(fn ($query) => AuditActionLevel::applyFilter($query, null))->latest()->paginate(20, ['*'], 'vehicle_page');
         $announcementLogs = Announcement::with('user')->tap(fn ($query) => AuditActionLevel::applyFilter($query, null))->latest()->paginate(20, ['*'], 'announcement_page');
         $eventLogs = Event::with('user')->tap(fn ($query) => AuditActionLevel::applyFilter($query, null))->latest()->paginate(20, ['*'], 'event_page');
         $referralLogs = Referral::with('user')->tap(fn ($query) => AuditActionLevel::applyFilter($query, null))->latest()->paginate(20, ['*'], 'referral_page');
@@ -35,7 +33,6 @@ class LogController extends Controller
             'citizenLogs',
             'supplyLogs',
             'healthRecordLogs',
-            'vehicleLogs',
             'announcementLogs',
             'eventLogs',
             'referralLogs',
