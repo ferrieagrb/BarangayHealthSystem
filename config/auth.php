@@ -4,6 +4,8 @@ use App\Models\User;
 
 return [
 
+    'login_email_verification' => env('LOGIN_EMAIL_VERIFICATION', true),
+
     /*
     |--------------------------------------------------------------------------
     | Authentication Defaults

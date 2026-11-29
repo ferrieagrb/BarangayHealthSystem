@@ -61,6 +61,57 @@ class LoginConfirmationTest extends TestCase
         ]);
     }
 
+    public function test_disabled_verification_allows_password_login_without_email_for_every_role(): void
+    {
+        config(['auth.login_email_verification' => false]);
+        foreach (['superadmin', 'admin', 'bhw', 'citizen'] as $role) {
+            $user = $this->user(['role' => $role, 'username' => $role, 'email' => null]);
+            $this->post(route('login.submit'), ['Username' => $role, 'Password' => 'Password123!'])
+                ->assertRedirect(route('dashboard'));
+            $this->assertAuthenticatedAs($user);
+            $this->assertNull(session('login_challenge_id'));
+            $this->post(route('logout'));
+        }
+        Notification::assertNothingSent();
+        $this->assertSame(0, LoginChallenge::count());
+    }
+
+    public function test_disabled_verification_still_rejects_wrong_password_and_locked_accounts(): void
+    {
+        config(['auth.login_email_verification' => false]);
+        $user = $this->user(['role' => 'superadmin', 'email' => null]);
+        $this->post(route('login.submit'), ['Username' => $user->username, 'Password' => 'wrong'])
+            ->assertSessionHas('error');
+        $this->assertGuest();
+        $user->update(['is_locked' => true]);
+        $this->post(route('login.submit'), ['Username' => $user->username, 'Password' => 'Password123!'])
+            ->assertSessionHas('error');
+        $this->assertGuest();
+        Notification::assertNothingSent();
+    }
+
+    public function test_disabled_verification_preserves_required_password_change(): void
+    {
+        config(['auth.login_email_verification' => false]);
+        $user = $this->user(['email' => null, 'must_change_password' => true]);
+        $this->post(route('login.submit'), ['Username' => $user->username, 'Password' => 'Password123!'])
+            ->assertRedirect(route('password.force-change'));
+        $this->assertAuthenticatedAs($user);
+        Notification::assertNothingSent();
+    }
+
+    public function test_disabling_verification_cancels_an_existing_challenge_before_password_login(): void
+    {
+        $user = $this->user();
+        $email = $this->start($user);
+        config(['auth.login_email_verification' => false]);
+        $this->post(route('login.submit'), ['Username' => $user->username, 'Password' => 'Password123!'])
+            ->assertRedirect(route('dashboard'));
+        $this->assertAuthenticatedAs($user);
+        $this->assertNotNull($email->challenge->fresh()->consumed_at);
+        $this->assertNull(session('login_challenge_id'));
+    }
+
     private function start(User $user): LoginConfirmation
     {
         $this->post(route('login.submit'), ['Username' => $user->username, 'Password' => 'Password123!'])
@@ -70,7 +121,7 @@ class LoginConfirmationTest extends TestCase
         return Notification::sent($user, LoginConfirmation::class)->last();
     }
 
-    public function test_password_and_code_require_explicit_email_approval(): void
+    public function test_correct_code_completes_login_without_email_approval(): void
     {
         $user = $this->user();
         $email = $this->start($user);
@@ -78,12 +129,9 @@ class LoginConfirmationTest extends TestCase
         $this->get(route('dashboard'))->assertRedirect(route('login'));
         $this->get($email->reviewUrl())->assertOk()->assertSee('Yes, this is me')->assertSee('No, this is not me');
         $this->assertNull($email->challenge->fresh()->approved_at);
-        $this->post(route('login.confirmation.verify'), ['code' => $email->code])->assertSessionHasErrors('code');
-        $this->assertGuest();
-        $this->post($email->reviewUrl(), ['decision' => 'yes'])->assertOk();
-        $this->assertGuest();
         $this->post(route('login.confirmation.verify'), ['code' => $email->code])->assertRedirect(route('dashboard'));
         $this->assertAuthenticatedAs($user);
+        $this->assertNull($email->challenge->fresh()->approved_at);
         $this->assertNotNull($email->challenge->fresh()->consumed_at);
         $this->post(route('logout'));
         $this->withSession(['login_challenge_id' => $email->challenge->id])
@@ -92,6 +140,61 @@ class LoginConfirmationTest extends TestCase
         $mail = $email->toMail($user);
         $this->assertStringContainsString($email->code, implode(' ', $mail->outroLines));
         $this->assertStringContainsString('Yes / No', $mail->actionText);
+    }
+
+    public function test_email_approval_completes_original_browser_without_code(): void
+    {
+        $user = $this->user();
+        $email = $this->start($user);
+        $id = $email->challenge->id;
+        $this->postJson(route('login.confirmation.approved'))->assertOk()->assertJson(['pending' => true]);
+        $this->assertGuest();
+
+        // The email is reviewed on another device, with no original session.
+        $this->flushSession();
+        $this->post($email->reviewUrl(), ['decision' => 'yes'])->assertOk()->assertSee('No code is needed');
+        $this->assertGuest();
+        $this->assertNull($email->challenge->fresh()->consumed_at);
+        $this->postJson(route('login.confirmation.approved'))->assertStatus(422);
+        $this->assertGuest();
+
+        $this->withSession(['login_challenge_id' => $id])
+            ->postJson(route('login.confirmation.approved'))->assertOk()->assertJson(['redirect' => route('dashboard')]);
+        $this->assertAuthenticatedAs($user);
+        $this->assertNotNull($email->challenge->fresh()->consumed_at);
+        $this->post(route('logout'));
+        $this->withSession(['login_challenge_id' => $id])
+            ->postJson(route('login.confirmation.approved'))->assertStatus(422);
+        $this->assertGuest();
+    }
+
+    public function test_same_browser_approval_offers_automatic_completion_without_code(): void
+    {
+        $user = $this->user(['must_change_password' => true]);
+        $email = $this->start($user);
+        $this->post($email->reviewUrl(), ['decision' => 'yes'])->assertOk()->assertSee('complete-sign-in');
+        $this->post(route('login.confirmation.approved'))->assertRedirect(route('password.force-change'));
+        $this->assertAuthenticatedAs($user);
+    }
+
+    public function test_approval_cannot_complete_after_denial_expiration_or_account_change(): void
+    {
+        foreach (['denial', 'expiration', 'password', 'email', 'lock', 'delete', 'attempts'] as $change) {
+            $user = $this->user(['email' => $change.'@example.test', 'username' => $change]);
+            $email = $this->start($user);
+            $this->post($email->reviewUrl(), ['decision' => 'yes'])->assertOk();
+            match ($change) {
+                'denial' => $this->post($email->reviewUrl(), ['decision' => 'no']),
+                'expiration' => $email->challenge->update(['expires_at' => now()->subMinute()]),
+                'password' => $user->update(['password' => 'ChangedPassword!']),
+                'email' => $user->update(['email' => 'changed@example.test']),
+                'lock' => $user->update(['is_locked' => true]),
+                'delete' => $user->delete(),
+                'attempts' => $email->challenge->update(['attempts' => 5]),
+            };
+            $this->postJson(route('login.confirmation.approved'))->assertStatus(422);
+            $this->assertGuest();
+        }
     }
 
     public function test_no_blocks_the_attempt_even_with_the_correct_code(): void

@@ -33,9 +33,9 @@ class LoginConfirmation extends Notification
             ->line('IP address: '.$this->challenge->ip_address)
             ->line('Browser/device: '.$this->challenge->user_agent)
             ->action('Review sign-in: Yes / No', $this->reviewUrl())
-            ->line('If this is you, choose "Yes, this is me" on the review page, then enter this code in the browser where you started signing in:')
+            ->line('To sign in, choose ONE option: select "Yes, this is me" on the review page OR enter this code in the browser where you started signing in:')
             ->line($this->code)
-            ->line('Both confirmation and code are required. They expire in 10 minutes. Never share this code.')
+            ->line('Either option completes verification; you do not need to do both. They expire in 10 minutes. Never share this code.')
             ->line('If this was not you, choose "No, this is not me" to block this attempt, then reset your password.');
     }
 }
