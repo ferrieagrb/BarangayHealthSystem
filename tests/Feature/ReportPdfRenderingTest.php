@@ -71,12 +71,13 @@ class ReportPdfRenderingTest extends TestCase
         $pdf = Pdf::loadHTML($document['html'])
             ->setOption('isFontSubsettingEnabled', true)
             ->setPaper('a4', $document['orientation']);
-        $this->assertSame(5, $pdf->getDomPDF()->getDom()->getElementsByTagName('table')->length);
+        $this->assertSame(2, $pdf->getDomPDF()->getDom()->getElementsByTagName('table')->length);
         $this->assertStringContainsString('Peña 125', $pdf->getDomPDF()->getDom()->textContent);
         $positions = [];
         $headersByPage = [];
         $columnsByPage = [];
-        $pdf->getDomPDF()->setCallbacks([['event' => 'end_frame', 'f' => function ($frame, $canvas) use (&$positions, &$headersByPage, &$columnsByPage): void {
+        $lastRowByPage = [];
+        $pdf->getDomPDF()->setCallbacks([['event' => 'end_frame', 'f' => function ($frame, $canvas) use (&$positions, &$headersByPage, &$columnsByPage, &$lastRowByPage): void {
             if ($frame->get_node()->nodeName === 'img') {
                 $positions[] = $frame->get_position();
             }
@@ -93,6 +94,10 @@ class ReportPdfRenderingTest extends TestCase
                     $columns[] = $cell->get_position()['x'];
                 }
                 $columnsByPage[$page][] = $columns;
+                $lastRowByPage[$page] = [
+                    'bottom' => $frame->get_position()['y'] + $frame->get_margin_height(),
+                    'height' => $frame->get_margin_height(),
+                ];
             }
         }]]);
         $content = $pdf->output();
@@ -105,8 +110,17 @@ class ReportPdfRenderingTest extends TestCase
         $this->assertEqualsWithDelta($positions[0]['y'], $positions[1]['y'], 1);
         $this->assertGreaterThan(1, $pdf->getDomPDF()->getCanvas()->get_page_count());
         $this->assertSame(125, array_sum(array_map('count', $columnsByPage)));
+        $bottomMargin = 12 * 72 / 25.4; // The report stylesheet uses a 12 mm page margin.
+        $rowHeight = max(array_column($lastRowByPage, 'height'));
         foreach ($columnsByPage as $page => $rows) {
             $this->assertSame(1, $headersByPage[$page] ?? 0, 'Column headings must appear only once on each PDF page.');
+            if ($page < $pdf->getDomPDF()->getCanvas()->get_page_count()) {
+                $this->assertGreaterThan(
+                    $pdf->getDomPDF()->getCanvas()->get_height() - $bottomMargin - $rowHeight - 1,
+                    $lastRowByPage[$page]['bottom'],
+                    'A continuing table should fill the printable page instead of breaking at a fixed row count.'
+                );
+            }
             foreach ($rows as $columns) {
                 foreach ($columns as $index => $x) {
                     $this->assertEqualsWithDelta($columnsByPage[1][0][$index], $x, 0.1, 'Column positions must match across every page.');

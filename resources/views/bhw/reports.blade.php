@@ -284,7 +284,7 @@
                     <input type="checkbox" name="include_graphics" value="1" {{ $includeGraphics ? 'checked' : '' }}>
                     Include graphic summaries
                 </label>
-                <label class="report-graphics-toggle" style="margin-right:0" data-reports="sex_by_purok,age_by_purok,pregnancy_by_purok">
+                <label class="report-graphics-toggle" style="margin-right:0" data-reports="sex_by_purok,age_by_purok,pregnancy_by_purok" title="Show summary totals without individual citizen lists for a smaller, faster export.">
                     <input type="checkbox" name="count_mode_only" value="1" {{ request()->boolean('count_mode_only') ? 'checked' : '' }}>
                     Count mode only
                 </label>

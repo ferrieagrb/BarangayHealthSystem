@@ -2,14 +2,14 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
-async function checkExport(timedOut) {
+async function checkExport(timedOut, format = 'pdf', gatewayFailure = false) {
     const listeners = {};
     const timers = new Map();
     let timerId = 0;
     let downloaded = false;
     let loaderVisible = false;
     const pdfButton = {
-        value: 'pdf', textContent: 'Export to PDF', disabled: false,
+        value: format, textContent: 'Export to ' + format.toUpperCase(), disabled: false,
         setAttribute() {}, removeAttribute() {},
     };
     const feedback = { hidden: true, textContent: '' };
@@ -35,7 +35,7 @@ async function checkExport(timedOut) {
         static revokeObjectURL() {}
     }
     const fetch = async (url, options) => {
-        assert.equal(url.searchParams.get('export_format'), 'pdf');
+        assert.equal(url.searchParams.get('export_format'), format);
         assert.equal(url.searchParams.get('report_type'), 'citizens');
         if (timedOut) {
             return new Promise((resolve, reject) => {
@@ -43,8 +43,9 @@ async function checkExport(timedOut) {
             });
         }
         return {
-            ok: true,
-            headers: new Map([['Content-Type', 'application/pdf']]),
+            ok: !gatewayFailure,
+            status: gatewayFailure ? 504 : 200,
+            headers: new Map([['Content-Type', format === 'pdf' ? 'application/pdf' : 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet']]),
             blob: async () => new Blob(['%PDF-1.7']),
         };
     };
@@ -55,21 +56,29 @@ async function checkExport(timedOut) {
     listeners.DOMContentLoaded();
     const completion = listeners.submit({ submitter: pdfButton, preventDefault() {} });
     assert.equal(pdfButton.disabled, true);
+    const timeoutDelay = format === 'pdf' ? 300000 : 90000;
+    assert.ok([...timers.values()].some(timer => timer.delay === timeoutDelay));
+    if (format === 'pdf') assert.equal([...timers.values()].some(timer => timer.delay === 90000), false, 'PDF generation must not abort at the old 90-second limit.');
     if (timedOut) {
-        [...timers.values()].find(timer => timer.delay === 90000).fn();
+        [...timers.values()].find(timer => timer.delay === timeoutDelay).fn();
     }
     await completion;
     assert.equal(pdfButton.disabled, false);
-    assert.equal(pdfButton.textContent, 'Export to PDF');
+    assert.equal(pdfButton.textContent, 'Export to ' + format.toUpperCase());
     assert.equal(loaderVisible, false);
-    assert.equal(downloaded, !timedOut);
-    assert.equal(feedback.hidden, !timedOut);
-    assert.equal([...timers.values()].some(timer => timer.delay === 90000), false);
+    assert.equal(downloaded, !timedOut && !gatewayFailure);
+    assert.equal(feedback.hidden, !timedOut && !gatewayFailure);
+    assert.equal([...timers.values()].some(timer => timer.delay === timeoutDelay), false);
     if (timedOut) assert.match(feedback.textContent, /export took too long/);
+    if (timedOut || gatewayFailure) assert.match(feedback.textContent, /Count mode only/);
+    if (gatewayFailure) assert.match(feedback.textContent, /hosting server/);
 }
 
 (async () => {
     await checkExport(false);
     await checkExport(true);
-    console.log('Report download and timeout recovery passed.');
+    await checkExport(false, 'xlsx');
+    await checkExport(true, 'xlsx');
+    await checkExport(false, 'pdf', true);
+    console.log('PDF/Excel downloads, separate timeout budgets, gateway failures, and button recovery passed.');
 })().catch(error => { console.error(error); process.exitCode = 1; });
