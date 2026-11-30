@@ -260,6 +260,64 @@ class ReferralCreationTest extends TestCase
         $this->assertNull($referral->contact_number);
     }
 
+    public function test_pdf_renderer_failure_rolls_back_and_returns_to_the_selected_citizen(): void
+    {
+        $citizen = $this->citizen();
+        Pdf::shouldReceive('loadView')->once()
+            ->andThrow(new \Error('PDF renderer is not installed.'));
+
+        $this->actingAs($this->bhw())->post(route('referrals.store'), ['citizen_id' => $citizen->id])
+            ->assertRedirect(route('referrals.create', ['citizen_id' => $citizen->id]))
+            ->assertSessionHasErrors('referral');
+
+        $this->assertDatabaseCount('referrals', 0);
+        $this->assertDatabaseCount('citizen_activity_logs', 0);
+        $this->assertSame([], Storage::disk('local')->allFiles('referrals'));
+        $this->get(route('referrals.create', ['citizen_id' => $citizen->id]))
+            ->assertOk()->assertSee('Unable to generate the referral PDF.')
+            ->assertSee('Maria Santos Cruz')->assertDontSee('PDF renderer is not installed.');
+    }
+
+    public function test_pdf_storage_failure_rolls_back_and_reports_a_recoverable_error(): void
+    {
+        $citizen = $this->citizen();
+        $publicDisk = Storage::disk('public');
+        $disk = \Mockery::mock(\Illuminate\Filesystem\FilesystemAdapter::class);
+        $disk->shouldReceive('put')->once()
+            ->with('referrals/referral_1.pdf', \Mockery::on(fn ($contents) => str_starts_with($contents, '%PDF-')))
+            ->andReturn(false);
+        $disk->shouldReceive('delete')->once()->with('referrals/referral_1.pdf')
+            ->andThrow(new \RuntimeException('Storage is unavailable for cleanup.'));
+        Storage::shouldReceive('disk')->with('public')->andReturn($publicDisk);
+        Storage::shouldReceive('disk')->with('local')->andReturn($disk);
+
+        $this->actingAs($this->bhw())->post(route('referrals.store'), ['citizen_id' => $citizen->id])
+            ->assertRedirect(route('referrals.create', ['citizen_id' => $citizen->id]))
+            ->assertSessionHasErrors('referral');
+
+        $this->assertDatabaseCount('referrals', 0);
+        $this->assertDatabaseCount('citizen_activity_logs', 0);
+    }
+
+    public function test_pdf_download_failure_keeps_the_record_and_displays_feedback(): void
+    {
+        $referral = Referral::create([
+            'date_of_referral' => today()->toDateString(), 'referred_at' => now(),
+            'name' => 'Saved Patient', 'age' => 35, 'gender' => 'Female',
+            'address' => 'Purok 1', 'file_path' => 'referrals/existing.pdf',
+        ]);
+        Pdf::shouldReceive('loadView')->once()
+            ->andThrow(new \RuntimeException('PDF rendering failed.'));
+
+        $this->actingAs($this->bhw())->get(route('referrals.download', $referral))
+            ->assertRedirect(route('referrals.index'))->assertSessionHasErrors('referral');
+
+        $this->assertDatabaseCount('referrals', 1);
+        $this->assertSame('referrals/existing.pdf', $referral->fresh()->file_path);
+        $this->get(route('referrals.index'))->assertOk()
+            ->assertSee('Unable to download the referral PDF.')->assertDontSee('PDF rendering failed.');
+    }
+
     public function test_inaccessible_and_archived_citizens_cannot_be_selected_or_submitted(): void
     {
         $user = $this->bhw(false);

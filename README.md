@@ -28,6 +28,26 @@ on the server. Citizen imports can leave birth date and age blank; the database 
 both columns nullable. Citizens without a valid birth date have no generated login username until
 their birth date is added to their record.
 
+## Referral PDF generation
+
+Referral generation and downloads require `barryvdh/laravel-dompdf`, which is a
+production dependency in `composer.lock`. After updating the application on the
+hosting server, run these commands from the Laravel project root:
+
+```sh
+composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
+php artisan optimize:clear
+composer show barryvdh/laravel-dompdf
+```
+
+Deploy `composer.json` and `composer.lock` with the application and install the
+locked dependencies; copying only the controller and views does not install the
+PDF renderer. A `Class "Barryvdh\DomPDF\Facade\Pdf" not found` error means the
+renderer is missing from that installation or its autoloader is outdated.
+Generation failures return to the selected citizen's referral preview with an
+error message and roll back the new referral. The underlying exception is
+recorded in `storage/logs/laravel.log` for troubleshooting.
+
 ## Learning Laravel
 
 Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.

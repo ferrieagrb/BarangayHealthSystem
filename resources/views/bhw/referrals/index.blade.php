@@ -19,6 +19,12 @@
         <div class="alert-success" role="status">{{ session('success') }}</div>
     @endif
 
+    @if ($errors->any())
+        <div class="alert-error" role="alert">
+            @foreach ($errors->all() as $error)<p>{{ $error }}</p>@endforeach
+        </div>
+    @endif
+
     <div class="toolbar">
         <form method="GET" action="{{ route('referrals.index') }}" class="search-box">
             <input type="search" name="search" aria-label="Search referral records by patient name"

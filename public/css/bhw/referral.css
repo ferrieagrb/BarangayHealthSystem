@@ -8,6 +8,20 @@
 .bhw-referrals-table .citizen-sub { display: block; }
 .bhw-referrals-table .citizen-sub { margin-top: 4px; color: #64748b; font-size: 13px; }
 
+.bhw-referrals-page .alert-error {
+    margin-bottom: 20px;
+    padding: 16px;
+    border: 1px solid #f4b4b4;
+    border-radius: 8px;
+    background: #fff1f1;
+    color: #912323;
+}
+
+.bhw-referrals-page .alert-error p {
+    margin: 0;
+    color: inherit;
+}
+
 .page-top {
     display: flex;
     justify-content: space-between;
