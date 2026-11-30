@@ -21,6 +21,29 @@ body[data-appearance-role] .main-content {
     line-height: var(--bheams-line-body);
 }
 
+/* Dark surfaces need a lighter reading weight and clear emphasis for headings. */
+@media screen {
+    body.theme-dark[data-appearance-role] {
+        --bheams-weight-body: 400;
+    }
+
+    body.theme-dark[data-appearance-role] .main-content table th {
+        font-weight: var(--bheams-weight-emphasis);
+    }
+
+    body.theme-dark[data-appearance-role] .main-content .record-name {
+        font-size: var(--bheams-font-body);
+        font-weight: var(--bheams-weight-emphasis);
+        line-height: var(--bheams-line-body);
+    }
+
+    body.theme-dark[data-appearance-role] .main-content .record-sub {
+        font-size: 12px;
+        font-weight: var(--bheams-weight-body);
+        line-height: var(--bheams-line-body);
+    }
+}
+
 body[data-appearance-role] .main-content h1 {
     font-size: var(--bheams-font-page-title);
     font-weight: var(--bheams-weight-emphasis);

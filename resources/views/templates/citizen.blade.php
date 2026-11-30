@@ -862,7 +862,7 @@ body,
 </style>
         <link rel="stylesheet" href="{{ asset('css/citizen/citizen-theme.css') }}">
     @include('partials.appearance-assets')
-    <link rel="stylesheet" href="{{ asset('css/typography.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/typography.css') }}?v={{ filemtime(public_path('css/typography.css')) }}">
         <link rel="stylesheet" href="{{ asset('css/sidebar-scroll.css') }}?v={{ filemtime(public_path('css/sidebar-scroll.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/citizen/page-layout.css') }}?v={{ filemtime(public_path('css/citizen/page-layout.css')) }}">
 </head>
