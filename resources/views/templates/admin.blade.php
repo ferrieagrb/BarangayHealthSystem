@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="{{ asset('css/admin/responsive.css') }}">
     <link rel="stylesheet" href="{{ asset('css/admin/admin-ui.css') }}">
     @include('partials.appearance-assets')
-    <link rel="stylesheet" href="{{ asset('css/typography.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/typography.css') }}?v={{ filemtime(public_path('css/typography.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/sidebar-scroll.css') }}?v={{ filemtime(public_path('css/sidebar-scroll.css')) }}">
     @yield('CSSown')
 </head>

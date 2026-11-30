@@ -44,7 +44,7 @@
     @yield('CSSown')
     <link rel="stylesheet" href="{{ asset('css/admin/responsive.css') }}">
     @include('partials.appearance-assets')
-    <link rel="stylesheet" href="{{ asset('css/typography.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/typography.css') }}?v={{ filemtime(public_path('css/typography.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/sidebar-scroll.css') }}?v={{ filemtime(public_path('css/sidebar-scroll.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/superadmin/shared-ui.css') }}?v={{ filemtime(public_path('css/superadmin/shared-ui.css')) }}">
 </head>
