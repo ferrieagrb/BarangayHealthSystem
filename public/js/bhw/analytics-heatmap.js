@@ -18,7 +18,16 @@
         streets.on('tileerror', warn);
         satellite.on('tileerror', warn);
         satellite.addTo(map);
-        L.control.layers({ 'Satellite': satellite, 'Street map': streets }, null, { collapsed: false }).addTo(map);
+        const basemaps = L.control.layers({ 'Satellite': satellite, 'Street map': streets }, null, { collapsed: false }).addTo(map);
+        const returnButton = L.DomUtil.create('button', 'heatmap-return-button', basemaps.getContainer());
+        returnButton.type = 'button';
+        returnButton.textContent = 'Balik sa Amuyong';
+        returnButton.title = 'Ibalik ang mapa sa Barangay Amuyong';
+        L.DomEvent.disableClickPropagation(returnButton);
+        L.DomEvent.on(returnButton, 'click', () => {
+            map.closePopup();
+            map.setView([14.0668, 120.8531], 15, { animate: false });
+        });
         L.control.scale({ imperial: false }).addTo(map);
     };
 
