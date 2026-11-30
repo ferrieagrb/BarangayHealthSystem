@@ -102,8 +102,17 @@ class ReferralController extends Controller
                 ]);
             });
         } catch (\Throwable $exception) {
-            if ($filePath !== null) Storage::disk('local')->delete($filePath);
-            throw $exception;
+            if ($filePath !== null) {
+                try {
+                    Storage::disk('local')->delete($filePath);
+                } catch (\Throwable $cleanupException) {
+                    report($cleanupException);
+                }
+            }
+            report($exception);
+
+            return redirect()->route('referrals.create', ['citizen_id' => $citizen->id])
+                ->withErrors(['referral' => 'Unable to generate the referral PDF. Please try again or contact an Administrator.']);
         }
 
         return redirect()->route('referrals.index')
@@ -135,9 +144,16 @@ class ReferralController extends Controller
         // Render the saved patient snapshot with today's branding instead of serving an old PDF.
         // Older referrals retain all of their original clinical fields in the legacy template.
         $view = $referral->referred_at ? 'bhw.referrals.pdf' : 'bhw.referrals.legacy-pdf';
-        $response = Pdf::loadView($view, compact('referral'))
-            ->setPaper('a4', 'portrait')
-            ->download(basename($path));
+        try {
+            $response = Pdf::loadView($view, compact('referral'))
+                ->setPaper('a4', 'portrait')
+                ->download(basename($path));
+        } catch (\Throwable $exception) {
+            report($exception);
+
+            return redirect()->route('referrals.index')
+                ->withErrors(['referral' => 'Unable to download the referral PDF. Please try again or contact an Administrator.']);
+        }
         $response->headers->set('Cache-Control', 'private, no-store, max-age=0');
 
         return $response;
