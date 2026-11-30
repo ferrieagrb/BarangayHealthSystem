@@ -1234,9 +1234,9 @@ setEditGatedState(false);
     min-width: 0;
     margin: 8px 0 0;
     padding: 18px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--theme-border, #e2e8f0);
     border-radius: 12px;
-    background: #f8fafc;
+    background: var(--theme-raised, #f8fafc);
 }
 #citizenForm #familyEditContainer label {
     margin: 0 0 8px;

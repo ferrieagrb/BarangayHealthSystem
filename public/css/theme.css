@@ -131,7 +131,12 @@ body[data-appearance-role]:is(.font-normal, .font-large, .font-xl) { font-size: 
     body.theme-dark .sidebar :is(a, button), body.theme-dark #citizenSidebar :is(a, button) { color: var(--theme-text) !important; }
     body.theme-dark .sidebar :is(a:hover, a.active, .nav-dropdown-toggle:hover, .nav-dropdown-toggle:focus-visible, .nav-dropdown-menu a),
     body.theme-dark #citizenSidebar a.active { background: var(--theme-raised) !important; }
-    body.theme-dark :is(.card-header, .table-header, .modal-header, .modal-footer, .modal-body,
+    body.theme-dark .card-header {
+        background-color: var(--theme-raised) !important;
+        color: var(--theme-text) !important;
+        border-color: var(--theme-border) !important;
+    }
+    body.theme-dark :is(.table-header, .modal-header, .modal-footer, .modal-body,
         .settings-card-header, .subgroup-section-header, .subgroup-record-footer,
         .permission-confirmation-summary, .subgroup-archive-scope, .family-info-row,
         .citizen-status-header, .citizen-status-body, .citizen-status-footer,
