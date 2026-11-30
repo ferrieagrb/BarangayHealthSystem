@@ -479,7 +479,7 @@ button {
 
 .table-container .card-header h2 {
     margin: 0;
-    color: #0f172a;
+    color: var(--theme-text, #0f172a);
     font-size: 17px;
     font-weight: 600;
     overflow-wrap: anywhere;
@@ -487,7 +487,7 @@ button {
 
 .table-container .card-header p {
     margin: 4px 0 0;
-    color: #64748b;
+    color: var(--theme-muted, #64748b);
     font-size: 12px;
     overflow-wrap: anywhere;
 }
@@ -522,7 +522,7 @@ button {
 
 .record-name {
     display: block;
-    color: #0f172a;
+    color: var(--theme-text, #0f172a);
     font-size: 14px;
     font-weight: 600;
     line-height: 1.4;
@@ -531,7 +531,7 @@ button {
 .record-sub {
     display: block;
     margin-top: 3px;
-    color: #94a3b8;
+    color: var(--theme-muted, #64748b);
     font-size: 12px;
     line-height: 1.3;
 }
@@ -1773,7 +1773,7 @@ body.theme-dark .bhw-citizen-page :is(.citizen-export-dialog, .citizen-password-
 .citizen-management-page .table-container tbody td { font-size: 12px; }
 .citizen-management-page .table-container tbody tr:hover { background: #f8fbff; }
 .citizen-management-page .record-name { white-space: normal; min-width: 150px; }
-.citizen-management-page .record-sub { color: #64748b; font-size: 11px; }
+.citizen-management-page .record-sub { color: var(--theme-muted, #64748b); font-size: 11px; }
 .citizen-management-page .action-group { flex-wrap: wrap; min-width: 180px; max-width: 260px; gap: 6px; }
 .citizen-management-page .action-group form { margin: 0; }
 .citizen-management-page .action-group .btn-primary,
