@@ -1,0 +1,13 @@
+{
+    "source": "C:/Users/HUAWEI/Documents/BHEAMS_CHECK INDENTIONS.docx",
+    "output": "paper-edits/BHEAMS_CHECK INDENTIONS - FINAL.docx",
+    "sourceSha256": "7de156db70cb67f7ac54922dd04b2f2e01e968809af3ae44d08ea91490d13076",
+    "nonemptyParagraphsPreserved": 3591,
+    "manuscriptTextUnchanged": true,
+    "tableTextUnchanged": true,
+    "identicalMediaAssets": 141,
+    "tablesWithinPaper": 32,
+    "testCases": 266,
+    "uniformMarginsInches": 1,
+    "pageNumbering": "Roman front matter; Arabic body; continuous appendix"
+}

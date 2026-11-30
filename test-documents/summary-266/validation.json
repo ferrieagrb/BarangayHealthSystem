@@ -1,0 +1,12 @@
+{
+    "prepared": "2026-11-30",
+    "timezone": "Asia/Manila",
+    "cases": 266,
+    "passed": 266,
+    "modules": 19,
+    "excludedSmokeTests": [
+        "Tests\\Unit\\ExampleTest::test_that_true_is_true",
+        "Tests\\Feature\\ExampleTest::test_the_application_returns_a_successful_response"
+    ],
+    "resultScope": "Fresh local PHPUnit unit and feature execution using SQLite :memory:; external providers mocked where defined by source tests. Does not assert live-browser or production execution."
+}
