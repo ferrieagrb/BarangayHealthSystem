@@ -344,12 +344,6 @@ class CitizenController extends Controller
 
         $puroks = Purok::orderedWithSubgroups();
 
-        $availableMedicines = Supply::where('quantity', '>', 0)
-            ->select('name', 'dosage_form', 'strength')
-            ->distinct()
-            ->orderBy('name')
-            ->paginate(10, ['*'], 'medicine_page');
-
         $sort = $request->input('sort');
         if ($sort === 'Youngest to Oldest') {
             $query->orderByDesc('Citizen_BirthDate')
@@ -873,10 +867,7 @@ class CitizenController extends Controller
         }
         $families = $familiesQuery->get();
 
-        $availableMedicines = Supply::where('quantity', '>', 0)
-            ->select('name', 'dosage_form', 'strength')
-            ->distinct()
-            ->orderBy('name')
+        $availableMedicines = Supply::medicineOptions()
             ->paginate(10, ['*'], 'medicine_page');
 
         $citizen->loadMissing(['vaccinations', 'vaccinationSchedules']);
@@ -933,10 +924,7 @@ class CitizenController extends Controller
         }
         $families = $familiesQuery->get();
 
-        $availableMedicines = Supply::where('quantity', '>', 0)
-            ->select('name', 'dosage_form', 'strength')
-            ->distinct()
-            ->orderBy('name')
+        $availableMedicines = Supply::medicineOptions()
             ->paginate(10, ['*'], 'medicine_page');
 
         $this->logActivity(

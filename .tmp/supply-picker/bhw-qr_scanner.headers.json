@@ -1,0 +1,4 @@
+{
+    "Content-Security-Policy": "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'nonce-32bze1mgUM7g4ueTK5Jpu5k\/rNkTC\/Ja4gA9RgrXmdE=' 'strict-dynamic' 'self' https:\/\/maps.googleapis.com https:\/\/maps.gstatic.com; script-src-attr 'none'; style-src 'self' 'nonce-32bze1mgUM7g4ueTK5Jpu5k\/rNkTC\/Ja4gA9RgrXmdE=' https:\/\/fonts.googleapis.com https:\/\/fonts.bunny.net https:\/\/cdnjs.cloudflare.com https:\/\/cdn.jsdelivr.net https:\/\/unpkg.com; style-src-attr 'unsafe-inline'",
+    "Cache-Control": "no-store, private"
+}

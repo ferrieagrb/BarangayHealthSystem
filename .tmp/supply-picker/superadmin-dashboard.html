@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-dark" data-theme="dark" data-font="normal">
+<head>
+<meta name="csp-nonce" content="+lJgGvuEWtGzRZkFD1nVkBOL8mKEJOEyxnKqeIa3Aag=">
+<script nonce="+lJgGvuEWtGzRZkFD1nVkBOL8mKEJOEyxnKqeIa3Aag=" src="http://localhost/js/security-runtime.js?v=1796337715"></script>
+    <meta charset="UTF-8">
+    <title>Dashboard | BHEAMS</title>
+
+    <link rel="stylesheet" href="http://localhost/css/layout.css?v=1794328027">
+    <script nonce="+lJgGvuEWtGzRZkFD1nVkBOL8mKEJOEyxnKqeIa3Aag=" src="http://localhost/js/ui-motion.js" defer></script>
+    <script nonce="+lJgGvuEWtGzRZkFD1nVkBOL8mKEJOEyxnKqeIa3Aag=" src="http://localhost/js/superadmin/request.js?v=1796269052" defer></script>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" integrity="sha384-42kyIPf7HDYLkGffmxDhSx/3Z/53wGBs3nD6wEFxsbeDc7rMO6mkYbkAcpRsnMU2" crossorigin="anonymous" rel='stylesheet'>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="any" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+<link rel="shortcut icon" type="image/png" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+<link rel="apple-touch-icon" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+    <link rel="manifest" href="http://localhost/manifest.webmanifest?v=1795566236">
+<meta name="theme-color" content="#173b82">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="BHEAMS">
+    <style nonce="+lJgGvuEWtGzRZkFD1nVkBOL8mKEJOEyxnKqeIa3Aag=">
+        .main-content .page-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .main-content .page-title-group h1 {
+            margin: 0;
+            color: #0f172a;
+            font-size: 30px;
+            font-weight: 500;
+            line-height: 1.35;
+        }
+        .main-content .page-title-group p {
+            margin: 6px 0 0;
+            color: #64748b;
+            font-size: 14px;
+        }
+    </style>
+    <link rel="stylesheet" href="http://localhost/css/superadmin/superadmin_dashboard.css?v=1792906743">
+    <link rel="stylesheet" href="http://localhost/css/admin/responsive.css">
+    <link rel="stylesheet" href="http://localhost/css/theme.css?v=1796269052">
+<link rel="stylesheet" href="http://localhost/css/form-layout.css?v=1794971906">
+<script nonce="+lJgGvuEWtGzRZkFD1nVkBOL8mKEJOEyxnKqeIa3Aag=" src="http://localhost/js/appearance.js?v=1794971906" defer></script>
+<link rel="stylesheet" href="http://localhost/css/pagination.css?v=1794061109">
+<script nonce="+lJgGvuEWtGzRZkFD1nVkBOL8mKEJOEyxnKqeIa3Aag=" src="http://localhost/js/pagination.js?v=1794061109" defer></script>
+<script nonce="+lJgGvuEWtGzRZkFD1nVkBOL8mKEJOEyxnKqeIa3Aag=" src="http://localhost/js/input-autocomplete.js"></script>
+<script nonce="+lJgGvuEWtGzRZkFD1nVkBOL8mKEJOEyxnKqeIa3Aag=" type="application/json" data-input-capitalization>{"title":["Citizen_FName","Citizen_MName","Citizen_LName","first_name","middle_name","last_name","family_name","address","referred_by","supplier"],"words":["name","title","batch_title","description","details","comments","notes","requests_for","location","venue","diagnosis","medicine_name","vaccine_name","treatment_given","medication_given","self_medication","maintenance_schedule"],"preserve_words":["mg","mcg","\u00b5g","g","kg","ml","mL","L","mm","cm","mmol","mmHg","bpm","pH","mEq","IU"]}</script>
+<script nonce="+lJgGvuEWtGzRZkFD1nVkBOL8mKEJOEyxnKqeIa3Aag=" src="http://localhost/js/input-capitalization.js?v=1795056283" defer></script>
+<link rel="stylesheet" href="http://localhost/css/action-controls.css">
+<script nonce="+lJgGvuEWtGzRZkFD1nVkBOL8mKEJOEyxnKqeIa3Aag=" src="http://localhost/js/button-actions.js?v=1795919305" defer></script>
+    <meta name="medical-terminology-search-url" content="http://localhost/medical-terminology/search">
+<meta name="csrf-token" content="Xjzorkt2xAyuzVVtBOmA3oDfUqtwJZqbnRw2rXNG">
+<link rel="stylesheet" href="http://localhost/css/bhw/medical-autocomplete.css?v=1794061109">
+<script nonce="+lJgGvuEWtGzRZkFD1nVkBOL8mKEJOEyxnKqeIa3Aag=" src="http://localhost/js/medical-autocomplete.js?v=1794629070" defer></script>
+    <link rel="stylesheet" href="http://localhost/css/typography.css?v=1796269052">
+    <link rel="stylesheet" href="http://localhost/css/sidebar-scroll.css?v=1794629070">
+    <link rel="stylesheet" href="http://localhost/css/superadmin/shared-ui.css?v=1796269052">
+</head>
+
+
+
+<body data-appearance-role="superadmin" class="theme-dark font-normal">
+<link rel="stylesheet" href="http://localhost/css/global-loader.css?v=1795566236">
+<div id="global-loader" class="active gl-boot" role="status" aria-live="polite">
+    <div class="logo-spinner-wrapper">
+        <div class="spinner-ring-blue"></div>
+        <div class="spinner-ring-white"></div>
+        <img src="http://localhost/images/barangay-amuyong.png" alt="" class="spinner-logo">
+    </div>
+    <span class="loader-status-text">Loading...</span>
+</div>
+<script nonce="+lJgGvuEWtGzRZkFD1nVkBOL8mKEJOEyxnKqeIa3Aag=" src="http://localhost/js/global-loader.js?v=1795566236"></script>
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="adminSidebar" role="navigation" aria-label="Primary navigation">
+
+        <div class="top sidebar-header">
+            <a class="sidebar-brand" href="http://localhost/superadmin/dashboard" aria-label="BHEAMS home">
+                <img src="http://localhost/images/barangay-amuyong.png?v=d472e73375aeb2f8" alt="Barangay Amuyong logo">
+                <span>BHEAMS</span>
+            </a>
+            <button type="button" class="topbutton sidebar-toggle" aria-label="Collapse sidebar" aria-controls="adminSidebar" aria-expanded="true">
+                <i class="bx bx-chevron-left" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <div class="sidebar-nav" tabindex="0" aria-label="Navigation links">
+        <ul>
+            <li>
+                <a href="http://localhost/superadmin/dashboard" aria-label="Dashboard" >
+                    <i class="bx bx-home"></i>
+                    <span class="nav-item">Home</span>
+                </a>
+            </li>
+
+            <li class="">
+                <a href="http://localhost/superadmin/users" aria-label="User Management" >
+                    <i class="bx bx-user"></i>
+                    <span class="nav-item">Users</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://localhost/superadmin/system-analytics-page" aria-label="System Analytics" >
+                    <i class="bx bx-network-chart"></i>
+                    <span class="nav-item">System Analytics</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://localhost/superadmin/system-connections" aria-label="System Connections" >
+                    <i class="bx bx-link-alt"></i>
+                    <span class="nav-item">Connections</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://localhost/superadmin/audit-logs" aria-label="System Logs" >
+                    <i class="bx bx-folder"></i>
+                    <span class="nav-item">System Logs</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://localhost/superadmin/system-settings" aria-label="System Settings" >
+                    <i class="bx bx-cog"></i>
+                    <span class="nav-item">System Settings</span>
+                </a>
+            </li>
+
+        </ul>
+        </div>
+
+        <div class="sidebar-bottom" style="margin-top: auto; border-top: 1px solid rgba(255,255,255,0.1);">
+            <ul style="list-style: none; padding: 0; margin: 0;">
+                <li>
+                    <a href="http://localhost/settings" aria-label="Account Settings" >
+                        <i class="bx bx-cog"></i>
+                        <span class="nav-item">Account Settings</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-account">
+    <span class="sidebar-avatar" aria-hidden="true">
+        <i class="bx bx-user"></i>
+    </span>
+    <span class="sidebar-account-copy">
+        <span class="sidebar-account-name">Superadmin Theme Test</span>
+        <span class="sidebar-account-role">Super Admin User</span>
+    </span>
+    <form method="POST" action="http://localhost/logout" class="logout-form sidebar-account-logout" data-no-loader="true">
+        <input type="hidden" name="_token" value="Xjzorkt2xAyuzVVtBOmA3oDfUqtwJZqbnRw2rXNG" autocomplete="off">        <button type="submit" aria-label="Log out" title="Log out">
+            <i class="bx bx-log-out" aria-hidden="true"></i>
+        </button>
+    </form>
+</div>
+        </div>
+
+    </div>
+
+    <!-- MAIN -->
+    <div class="main-content">
+        <header class="sa-topbar">
+            <div class="sa-context"><i class="bx bx-shield-quarter" aria-hidden="true"></i><span>Administration workspace</span></div>
+            <div class="sa-account">
+                <span class="sa-avatar" aria-hidden="true">S</span>
+                <div><strong>Superadmin Theme Test</strong><small>Super Administrator</small></div>
+            </div>
+        </header>
+        <div class="dashboard-container">
+
+    
+    <div class="page-top">
+        <div class="page-title-group">
+            <h1>Superadmin Dashboard</h1>
+            <p>System-wide security, user, and performance overview.</p>
+        </div>
+        <button type="button" class="sa-refresh" id="refreshDashboard">Refresh dashboard</button>
+    </div>
+
+    <section class="sa-stat-grid" aria-label="System overview">
+                    <article class="sa-stat"><span class="sa-stat-icon"><i class="bx bx-group" aria-hidden="true"></i></span><div><p>Registered users</p><strong >0</strong></div></article>
+                    <article class="sa-stat"><span class="sa-stat-icon"><i class="bx bx-user-check" aria-hidden="true"></i></span><div><p>Users online</p><strong  id="onlineUserCount" >0</strong></div></article>
+                    <article class="sa-stat"><span class="sa-stat-icon"><i class="bx bx-shield-x" aria-hidden="true"></i></span><div><p>Failed logins · 24h</p><strong >0</strong></div></article>
+                    <article class="sa-stat"><span class="sa-stat-icon"><i class="bx bx-lock-alt" aria-hidden="true"></i></span><div><p>Locked accounts</p><strong >0</strong></div></article>
+            </section>
+
+    
+    <div class="dashboard-grid-2">
+
+        <div class="dashboard-card">
+            <h2 class="dashboard-card-title">User Growth Analytics</h2>
+            <p class="dashboard-card-subtitle">Daily User Registrations</p>
+
+            <div class="chart-container">
+                <div id="userAnalyticsApexChart"><p class="sa-message">Loading user registrations...</p></div>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <h2 class="dashboard-card-title">Website Traffic &amp; Performance</h2>
+            <p class="dashboard-card-subtitle">Daily Page Views / Activity</p>
+
+            <div class="chart-container">
+                <div id="websitePerformanceChart"><p class="sa-message">Loading website activity...</p></div>
+            </div>
+        </div>
+
+    </div>
+
+    
+    <div class="dashboard-stack">
+
+        <div class="dashboard-header-flex">
+            <h2>Security &amp; Access Control Monitor</h2>
+            <span class="sa-subtle-label">Authentication activity · Last 24 hours</span>
+        </div>
+
+        <div class="dashboard-grid-2">
+
+            
+            <div class="dashboard-card dashboard-card-flex">
+                <div>
+                    <div class="dashboard-header-flex dashboard-widget-header">
+                        <h3 class="dashboard-widget-title">Active Sessions</h3>
+
+                        <span id="active-session-count-badge" class="badge-online">
+                            0 Online Now
+                        </span>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Login Location</th>
+                                    <th>Last Active</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="active-sessions-table-body">
+                                                                    <tr>
+                                        <td colspan="3" class="empty-table">
+                                            No active sessions found.
+                                        </td>
+                                    </tr>
+                                                            </tbody>
+                        </table>
+                    </div>
+                    <p id="sessionsStatus" class="sa-status-note" role="status">Active in the last 15 minutes. Refreshes every 10 seconds.</p>
+                </div>
+            </div>
+
+            
+            <div class="dashboard-card dashboard-card-flex">
+                <div>
+                    <div class="dashboard-header-flex dashboard-widget-header">
+                        <h3 class="dashboard-widget-title">Security Alerts</h3>
+                        <span class="sa-subtle-label">Account security</span>
+                    </div>
+
+                    <div class="security-alert-box">
+                        <div class="security-alert-title">
+                            No failed sign-ins recorded
+                        </div>
+
+                        <div class="security-alert-desc">
+                            Recorded
+                            <strong>0</strong>
+                            failed authentication attempts within the tracking
+                            period. <strong>0</strong> accounts currently locked.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="security-button-wrapper">
+                    <a href="http://localhost/superadmin/audit-logs?source=authentication&amp;category=failed_logins" class="sa-inline-link">Review authentication logs <span aria-hidden="true">&rarr;</span></a>
+                </div>
+            </div>
+
+        </div>
+
+        
+        <div class="dashboard-card">
+            <h3 class="dashboard-widget-title audit-trail-title">
+                System Audit Trail
+            </h3>
+
+            <div class="table-responsive">
+                <table class="dashboard-table audit-table">
+                    <thead>
+                        <tr>
+                            <th>Admin / User</th>
+                            <th>Action</th>
+                            <th>Description</th>
+                            <th>IP Address</th>
+                            <th>Timestamp</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                                                    <tr>
+                                <td colspan="5" class="empty-table">
+                                    No audit logs recorded yet.
+                                </td>
+                            </tr>
+                                            </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script nonce="+lJgGvuEWtGzRZkFD1nVkBOL8mKEJOEyxnKqeIa3Aag=" src="http://localhost/vendor/apexcharts.min.js" integrity="sha384-cJlvWpbmoXz6e0KOjuGvRvPAmpbT2/pv/487Wnp9XYCilJSYY343+MEW4+Ivil2k" crossorigin="anonymous" defer></script>
+
+<script nonce="+lJgGvuEWtGzRZkFD1nVkBOL8mKEJOEyxnKqeIa3Aag=" src="http://localhost/js/superadmin/dashboard-inline-1.js?v=1796269052"></script>
+    </div>
+
+</div>
+
+<style nonce="+lJgGvuEWtGzRZkFD1nVkBOL8mKEJOEyxnKqeIa3Aag=">
+    .app-confirm-modal {
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        max-height: none;
+        margin: 0;
+        padding: 20px;
+        box-sizing: border-box;
+        border: 0;
+        overflow: auto;
+        background: transparent;
+        color: inherit;
+    }
+
+    .app-confirm-modal[open] {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .app-confirm-modal::backdrop {
+        background: rgba(15, 23, 42, .55);
+        backdrop-filter: blur(3px);
+    }
+
+    .app-confirm-dialog {
+        width: min(400px, 100%);
+        padding: 24px;
+        border-radius: 12px;
+        background: #fff;
+        color: #1e293b;
+        box-shadow: 0 20px 50px rgba(15, 23, 42, .25);
+    }
+
+    .app-confirm-dialog h2 {
+        margin: 0 0 8px;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .app-confirm-dialog p {
+        margin: 0;
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .app-confirm-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .app-confirm-actions button {
+        border: 0;
+        border-radius: 7px;
+        padding: 9px 14px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .app-confirm-cancel {
+        background: #e2e8f0;
+        color: #334155;
+    }
+
+    .app-confirm-submit {
+        background: #dc2626;
+        color: #fff;
+    }
+</style>
+
+<dialog id="appConfirmModal" class="app-confirm-modal" aria-labelledby="appConfirmTitle">
+    <div class="app-confirm-dialog">
+        <h2 id="appConfirmTitle">Please confirm</h2>
+        <p id="appConfirmMessage"></p>
+        <div class="app-confirm-actions">
+            <button type="button" class="app-confirm-cancel" data-ui-action="secondary">Cancel</button>
+            <button type="button" class="app-confirm-submit" data-ui-action="danger">Confirm</button>
+        </div>
+    </div>
+</dialog>
+
+<script nonce="+lJgGvuEWtGzRZkFD1nVkBOL8mKEJOEyxnKqeIa3Aag=" src="http://localhost/js/templates/partials/logout-modal-inline-1.js?v=1794629070"></script>
+
+<div id="session-timeout-modal" data-session-lifetime="120" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); z-index: 99999; justify-content: center; align-items: center; backdrop-filter: blur(3px);">
+    <div style="background: white; padding: 30px; border-radius: 12px; width: 400px; max-width: 90%; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+        <div style="font-size: 40px; margin-bottom: 10px;">⏰</div>
+        <h2 style="font-size: 20px; font-weight: 700; color: #111827; margin-bottom: 10px;">Session Expired</h2>
+        <p style="font-size: 14px; color: #6b7280; margin-bottom: 20px;">Your session has timed out due to inactivity or expiration. Please log back in to continue.</p>
+        <a href="http://localhost/login" style="display: block; width: 100%; padding: 12px; background: #2563eb; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 14px; box-sizing: border-box;">Log Back In</a>
+    </div>
+</div>
+
+<!-- JS -->
+<script nonce="+lJgGvuEWtGzRZkFD1nVkBOL8mKEJOEyxnKqeIa3Aag=" src="http://localhost/js/templates/superadmin-inline-2.js?v=1794629070"></script>
+
+    
+<script nonce="+lJgGvuEWtGzRZkFD1nVkBOL8mKEJOEyxnKqeIa3Aag=" src="http://localhost/js/templates/session-timeout.js?v=1794629070"></script>
+
+
+<script nonce="+lJgGvuEWtGzRZkFD1nVkBOL8mKEJOEyxnKqeIa3Aag=" src="http://localhost/js/password-toggle.js?v=1796337715"></script>
+</body>
+</html>

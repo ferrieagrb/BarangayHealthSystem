@@ -14,7 +14,7 @@
     </div>
 </div>
 
-<div class="form-container">
+<div class="form-container supply-catalog-card">
 
     @if($errors->any())
         <div class="supply-form-errors" role="alert">
@@ -28,13 +28,13 @@
         <div class="form-grid">
 
             <!-- ITEM NAME -->
-            <div class="form-group" style="grid-column: span 2;">
+            <div class="form-group supply-field-full">
                 <label>Item Name</label>
                 <input type="text" name="name" data-medical-autocomplete="supply" value="{{ old('name') }}" maxlength="255" required placeholder="Select category, then search item name">
             </div>
 
             <!-- CATEGORY (Dynamic from Database) -->
-            <div class="form-group" style="grid-column: span 2;">
+            <div class="form-group supply-field-full">
                 <label>Category</label>
                 <select name="category" required>
                     <option value="" disabled selected>Select Category</option>
@@ -49,13 +49,13 @@
             @include('partials.supply-variant-fields', ['fieldPrefix' => 'supply'])
 
             <!-- MINIMUM STOCK THRESHOLD -->
-            <div class="form-group" style="grid-column: span 2;">
+            <div class="form-group supply-field-full">
                 <label>Minimum Stock Alert Level</label>
                 <input type="number" name="min_stock" required min="0" value="{{ old('min_stock', 5) }}">
             </div>
 
             <!-- DESCRIPTION -->
-            <div class="form-group" style="grid-column: 1 / -1;">
+            <div class="form-group supply-field-full">
                 <label>Description / Notes</label>
                 <textarea name="description" placeholder="Enter general item notes...">{{ old('description') }}</textarea>
             </div>

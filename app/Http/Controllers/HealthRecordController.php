@@ -213,10 +213,7 @@ class HealthRecordController extends Controller
         $families = Family::with(['purok', 'subgroup'])->orderBy('family_name')->get();
         $puroks = Purok::with('subgroups')->get();
 
-        $availableMedicines = Supply::where('quantity', '>', 0)
-            ->select('name', 'dosage_form', 'strength')
-            ->distinct()
-            ->orderBy('name')
+        $availableMedicines = Supply::medicineOptions()
             ->paginate(10, ['*'], 'medicine_page');
 
         $vaccinationEligibilityOptions = $eligibility->optionsFor($citizen);
