@@ -2,6 +2,7 @@
 @extends('templates.admin')
 
 @section('CSSown')
+    <link rel="stylesheet" href="{{ asset('css/dashboard-diagnosis.css') }}?v={{ filemtime(public_path('css/dashboard-diagnosis.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/admin/admin_home.css') }}">
 @endsection
 
@@ -51,6 +52,8 @@
         </article>
 
     </section>
+
+    @include('partials.dashboard-diagnosis')
 
     {{-- RECENT PERMISSION CHANGES --}}
     <section class="admin-logs-card">

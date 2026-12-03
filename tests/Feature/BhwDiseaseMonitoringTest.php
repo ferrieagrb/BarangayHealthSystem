@@ -1429,7 +1429,7 @@ class BhwDiseaseMonitoringTest extends TestCase
         }
         $this->actingAs($this->createBhw());
 
-        $view = app(\App\Http\Controllers\BhwHomeController::class)->index();
+        $view = app()->call([app(\App\Http\Controllers\BhwHomeController::class), 'index']);
         $areas = $view->getData()['purokHeatmapData'];
         $this->assertCount(2, $areas);
         $this->assertSame(3, $areas->firstWhere('type', 'purok')['count']);
@@ -1540,6 +1540,84 @@ class BhwDiseaseMonitoringTest extends TestCase
 
         $filtered = $this->get(route('bhw.reports', ['report_type' => 'sex_by_purok', 'location' => 'purok:'.$purokIds[2]]))->assertOk();
         $this->assertSame(['Purok 2'], $filtered->viewData('sexByPurok')->keys()->all());
+    }
+
+    public function test_dashboard_diagnosis_charts_scope_bhw_records_and_include_all_areas_for_admin(): void
+    {
+        $bhw = $this->createBhw();
+        $admin = $this->createBhw();
+        $admin->update(['role' => 'admin']);
+        foreach (['Assigned', 'Outside'] as $name) {
+            $purok = Purok::create(['name' => $name]);
+            $group = PurokSubgroup::create(['purok_id' => $purok->id, 'name' => $name]);
+            if ($name === 'Assigned') {
+                $bhw->assignedSubgroups()->attach($group->id);
+            }
+            foreach (range(1, 3) as $number) {
+                $citizen = $this->createCitizen($purok, $group, "$name $number");
+                $this->createDiagnosis($citizen->id, $name === 'Assigned' ? ' Cough ' : 'Outside diagnosis', today()->toDateString());
+                if ($name === 'Assigned') {
+                    $this->createDiagnosis($citizen->id, 'cough', today()->toDateString());
+                    $this->createDiagnosis($citizen->id, 'Future diagnosis', today()->addDay()->toDateString());
+                    $this->createDiagnosis($citizen->id, 'Deleted diagnosis', today()->toDateString());
+                    HealthRecord::where('citizen_id', $citizen->id)->where('diagnosis', 'Deleted diagnosis')->delete();
+                }
+            }
+        }
+        $service = app(\App\Services\DashboardDiagnosisAnalytics::class);
+        $scoped = $service->build($bhw);
+        $all = $service->build($admin);
+        $this->assertSame(['Cough'], $scoped['rankingLabels']);
+        $this->assertSame([6], $scoped['rankingRecords']);
+        $this->assertSame([6], $scoped['monthlyRecords']);
+        $this->assertSame([3], $scoped['monthlyCitizens']);
+        $this->assertSame(['Cough', 'Outside diagnosis'], $all['rankingLabels']);
+        $this->assertSame([9], $all['monthlyRecords']);
+        $this->assertFalse($scoped['forecast']['available']);
+        $html = view('partials.dashboard-diagnosis', ['dashboardDiagnosis' => $scoped])->render();
+        $this->assertStringContainsString('dashboardDiagnosisRanking', $html);
+        $this->assertStringContainsString('dashboardDiagnosisMonthly', $html);
+        $this->assertStringContainsString('12 completed months', $html);
+        $this->assertStringNotContainsString('Outside diagnosis', $html);
+        $bhw->assignedSubgroups()->detach();
+        $this->assertSame([], $service->build($bhw)['rankingLabels']);
+    }
+
+    public function test_dashboard_forecast_excludes_partial_month_and_withholds_private_history(): void
+    {
+        $bhw = $this->createBhw();
+        UserPermission::create(['user_id' => $bhw->id, 'feature' => 'view_all_citizens', 'access' => 'read']);
+        $purok = Purok::create(['name' => 'Forecast area']);
+        $citizens = collect(range(1, 3))->map(fn ($number) => $this->createCitizen($purok, null, "Forecast $number"));
+        foreach (range(1, 12) as $monthsAgo) {
+            foreach ($citizens as $citizen) {
+                $this->createDiagnosis($citizen->id, 'Cough', today()->startOfMonth()->subMonthsNoOverflow($monthsAgo)->toDateString());
+            }
+        }
+        foreach ($citizens as $citizen) {
+            foreach (range(1, 10) as $_) {
+                $this->createDiagnosis($citizen->id, 'Cough', today()->toDateString());
+            }
+        }
+        $service = app(\App\Services\DashboardDiagnosisAnalytics::class);
+        $data = $service->build($bhw);
+        $this->assertTrue($data['forecast']['available']);
+        $this->assertSame([3.0, 3.0, 3.0], $data['forecast']['forecast_values']);
+        $this->assertSame([30], array_slice($data['monthlyRecords'], -1));
+        $this->assertSame(array_fill(0, 12, 3), array_slice($data['observed'], 0, 12));
+        $this->assertNull($data['observed'][12]);
+        $this->assertSame(today()->format('M Y'), $data['forecastLabels'][12]);
+        $this->assertSame(today()->startOfMonth()->addMonthsNoOverflow(2)->format('M Y'), $data['forecastLabels'][14]);
+        $html = view('partials.dashboard-diagnosis', ['dashboardDiagnosis' => $data])->render();
+        $this->assertStringContainsString('dashboardDiagnosisForecast', $html);
+
+        HealthRecord::whereDate('record_date', today()->startOfMonth()->subMonthNoOverflow())
+            ->where('citizen_id', '!=', $citizens->first()->id)->delete();
+        $private = $service->build($bhw);
+        $this->assertNull($private['monthlyRecords'][11]);
+        $this->assertFalse($private['forecast']['available']);
+        $this->assertSame([], $private['forecast']['forecast_values']);
+        $this->assertStringContainsString('withheld', $private['forecast']['reason']);
     }
 
     private function createBhw(): User

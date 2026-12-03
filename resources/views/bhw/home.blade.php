@@ -1,6 +1,7 @@
 @extends('templates.layout')
 
 @section('CSSown')
+<link rel="stylesheet" href="{{ asset('css/dashboard-diagnosis.css') }}?v={{ filemtime(public_path('css/dashboard-diagnosis.css')) }}">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <link rel="stylesheet" href="{{ asset('css/bhw/home.css') }}">
 <link rel="stylesheet" href="{{ asset('css/bhw/diagnosis-heatmap.css') }}?v={{ filemtime(public_path('css/bhw/diagnosis-heatmap.css')) }}">
@@ -53,6 +54,8 @@
         @include('bhw.partials.heatmap-controls', ['prefix' => 'bhwHeatmap'])
     </section>
 
+    @include('partials.dashboard-diagnosis')
+
     <div class="home-grid">
         <section class="home-card">
             <div class="home-card-header"><div><h2>Upcoming Events</h2><p>{{ $upcomingEventsCount }} scheduled activities</p></div><a href="{{ url('/calendar') }}">Open calendar</a></div>
@@ -94,6 +97,7 @@
 @endsection
 
 @section('scripts')
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
 <script id="bhwHeatmapData" type="application/json">@json($purokHeatmapData)</script>
 <script src="{{ asset('js/bhw/diagnosis-heatmap.js') }}?v={{ filemtime(public_path('js/bhw/diagnosis-heatmap.js')) }}"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>

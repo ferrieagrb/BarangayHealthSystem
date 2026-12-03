@@ -142,7 +142,7 @@
             @if($diseaseMonitoringData['privacySuppressed'])
                 <div class="disease-empty">Trend details are withheld because fewer than three distinct citizens match these filters.</div>
             @elseif(!collect($diseaseMonitoringData['trend']['recordCounts'])->contains(fn ($count) => $count > 0))
-                <div class="disease-empty">No dated diagnosis records match these filters.</div>
+                <div class="disease-empty">{{ $diseaseMonitoringData['totalRecords'] > 0 ? 'Trend details are withheld because each time interval has fewer than three distinct citizens. Try a longer reporting period to view monthly totals.' : 'No dated diagnosis records match these filters.' }}</div>
             @else
                 <div id="diagnosisTrendChart" class="disease-chart" role="img" aria-label="Diagnosis records and distinct citizens by {{ $diseaseMonitoringData['trend']['granularity'] }}"></div>
             @endif
@@ -327,17 +327,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     if (typeof ApexCharts === 'undefined') return;
-    const activityCounts = @json([$currentDiagnosisCount, $currentMaintenanceCount, $currentVaccinationCount]);
-    new ApexCharts(document.querySelector('#activityMixChart'), {
-        chart: { type: 'bar', height: 230, toolbar: { show: false } },
-        series: [{ name: 'Record entries', data: activityCounts }],
-        xaxis: { categories: ['Diagnosis', 'Maintenance', 'Vaccination'] },
-        yaxis: { min: 0, forceNiceScale: true, decimalsInFloat: 0 },
-        colors: ['#2563eb', '#0d9488', '#7c3aed'],
-        plotOptions: { bar: { distributed: true, borderRadius: 5, columnWidth: '40%' } },
-        legend: { show: false }, dataLabels: { enabled: true },
-        noData: { text: 'No activity recorded' }
-    }).render();
     const supplies = @json($supplyRecommendations);
     if (supplies.length) {
         new ApexCharts(document.querySelector('#supplyPlanningChart'), {
@@ -371,7 +360,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const diagnosisChart = document.querySelector('#diagnosisRankingChart');
     const diagnosisRows = @json($diseaseMonitoringData['diagnosisRankings']);
     if (diagnosisChart && diagnosisRows.length) {
-        new ApexCharts(diagnosisChart, 
+        new ApexCharts(diagnosisChart, {
             series: [{ name: 'Diagnosis records', data: diagnosisRows.map((row) => Number(row.record_count)) }],
             chart: {
                 type: 'bar',

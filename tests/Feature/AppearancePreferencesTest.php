@@ -280,6 +280,12 @@ class AppearancePreferencesTest extends TestCase
         }
         $trend = ['state' => 'neutral', 'icon' => '', 'value' => '0'];
         $data['dashboardTrends'] = array_fill_keys(['citizens', 'inventory', 'referrals', 'diagnoses'], $trend);
+        $data['dashboardDiagnosis'] = [
+            'scope' => 'Fixture citizens', 'rankingLabels' => [], 'rankingRecords' => [],
+            'monthlyLabels' => [], 'monthlyRecords' => [], 'monthlyCitizens' => [],
+            'forecast' => app(\App\Services\DiagnosisRecordWorkloadForecaster::class)->forecast([]),
+            'forecastLabels' => [], 'observed' => [], 'estimated' => [],
+        ];
         $data['citizenTrends'] = array_fill_keys(['total', 'kids', 'adults', 'seniors'], $trend);
         $data['supplyTrends'] = array_fill_keys(['total', 'low', 'well'], $trend);
         $data['purokCounts'] = collect();
