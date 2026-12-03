@@ -511,7 +511,6 @@ Route::middleware(['auth', 'role:superadmin', 'password.changed'])->prefix('supe
 Route::middleware(['auth', 'role:bhw,admin', 'feature.write:supplies', 'password.changed'])->group(function () {
     Route::delete('/supplies/catalog/{id}', [SupplyController::class, 'archiveItem'])->name('supplies.archive-item');
     Route::post('/supplies', [SupplyController::class, 'store']);
-    Route::put('/supplies/{id}', [SupplyController::class, 'update']);
     Route::delete('/supplies/{id}', [SupplyController::class, 'destroy']);
 });
 

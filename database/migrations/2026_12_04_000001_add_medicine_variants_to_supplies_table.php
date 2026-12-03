@@ -9,8 +9,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('supplies', function (Blueprint $table) {
-            $table->string('dosage_form', 50)->nullable();
-            $table->string('strength', 100)->nullable();
+            if (!Schema::hasColumn('supplies', 'dosage_form')) {
+                $table->string('dosage_form', 50)->nullable();
+            }
+            if (!Schema::hasColumn('supplies', 'strength')) {
+                $table->string('strength', 100)->nullable();
+            }
         });
     }
 

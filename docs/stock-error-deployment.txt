@@ -1,0 +1,43 @@
+Stock and citizen error fixes - December 4, 2026
+
+The screenshots show HTTP 500 responses. Live hosting logs were not available
+in this workspace; the exact production exceptions have not been confirmed.
+Local tests reproduce and cover failures when medicine variant columns have
+not been migrated, including catalog archive, deposit, withdrawal and search.
+
+Deploy these application files together (include the earlier citizen fix):
+- app/Models/Supply.php
+- app/Http/Controllers/SupplyController.php
+- app/Http/Controllers/CitizenController.php
+- app/Http/Controllers/HealthRecordController.php
+- routes/web.php
+- resources/views/bhw/supplies.blade.php
+- public/css/bhw/supplies.css
+- database/migrations/2026_12_04_000001_add_medicine_variants_to_supplies_table.php
+
+From the application root on the hosting server:
+
+php artisan migrate --path=database/migrations/2026_12_04_000001_add_medicine_variants_to_supplies_table.php --force
+php artisan optimize:clear
+
+The targeted migration adds nullable columns and preserves stock quantities.
+It can also complete a schema where only one variant column already exists.
+Existing stock actions remain compatible before the migration. Requests to
+create variants whose details cannot yet be stored return validation errors;
+they never silently drop the requested form or strength.
+
+Checks after deployment:
+- Open citizen list, citizen details and health-record details.
+- Open BHW and Admin supplies; search by item, code, form and strength.
+- Create distinct medicine variants and deposit packs into each.
+- Check duplicate pack-code validation and excessive-withdrawal validation.
+- Archive a catalog and restore its packs; verify other variants are intact.
+- Open inventory analytics and preview/export supply reports.
+
+Catalog archive is DELETE /supplies/catalog/{id}, submitted by its form.
+The unused PUT /supplies/{id} route called a missing controller method and
+has been removed. Validation errors are now visible on the BHW inventory.
+
+If a live request still returns 500, inspect its matching timestamp in
+storage/logs/laravel.log before identifying a different cause. Keep production
+debug output disabled.

@@ -212,6 +212,11 @@
 @section('content')
 
 <!-- HEADER -->
+@if($errors->any())
+    <div class="supplies-alert supplies-alert-error" role="alert">
+        @foreach($errors->all() as $error)<p>{{ $error }}</p>@endforeach
+    </div>
+@endif
 @if(session('success'))
     <div class="supplies-alert" role="status">{{ session('success') }}</div>
 @endif

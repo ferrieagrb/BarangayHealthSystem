@@ -192,14 +192,80 @@ class SupplyStockMovementTest extends TestCase
         $this->assertDatabaseCount('supplies', 1);
     }
 
+    public function test_legacy_inventory_can_deposit_and_withdraw_without_variant_columns(): void
+    {
+        Schema::table('supplies', fn (Blueprint $table) => $table->dropColumn(['dosage_form', 'strength']));
+        $catalog = $this->stock(10);
+        $other = $this->stock(8, ['category' => 'Other']);
+        $this->post('/supplies/deposit', [
+            'supply_id' => $catalog->id,
+            'packs' => [['item_number' => 'LEGACY-1', 'quantity' => 4, 'expiration_date' => '2030-01-01']],
+        ])->assertRedirect()->assertSessionHasNoErrors();
+        $this->post('/supplies/item/withdraw', ['supply_id' => $catalog->id, 'quantity' => 12])
+            ->assertRedirect()->assertSessionHasNoErrors();
+        $this->assertSame(2, (int) Supply::where('category', 'Medicine')->sum('quantity'));
+        $this->assertSame(8, $other->fresh()->quantity);
+        $this->assertDatabaseCount('supply_logs', 3);
+    }
+
+    public function test_legacy_catalog_creation_never_silently_discards_requested_variant_details(): void
+    {
+        Schema::table('supplies', fn (Blueprint $table) => $table->dropColumn(['dosage_form', 'strength']));
+        $base = ['name' => 'Paracetamol', 'category' => 'Medicine', 'min_stock' => 5];
+        $this->postJson('/supplies/store', $base + ['dosage_form' => 'Tablet', 'strength' => '500 mg'])
+            ->assertUnprocessable()->assertJsonValidationErrors('dosage_form');
+        $this->assertDatabaseCount('supplies', 0);
+        $this->post('/supplies/store', $base)->assertRedirect()->assertSessionHasNoErrors();
+        $this->assertDatabaseHas('supplies', ['name' => 'Paracetamol', 'quantity' => 0]);
+    }
+
+    public function test_duplicate_pack_codes_return_validation_errors_without_changing_stock(): void
+    {
+        $catalog = $this->stock(10, ['item_number' => 'EXISTING-1']);
+        $pack = ['quantity' => 4, 'expiration_date' => '2030-01-01'];
+        $this->postJson('/supplies/deposit', [
+            'supply_id' => $catalog->id, 'packs' => [$pack + ['item_number' => 'EXISTING-1']],
+        ])->assertUnprocessable()->assertJsonValidationErrors('packs.0.item_number');
+        $this->postJson('/supplies/deposit', [
+            'supply_id' => $catalog->id,
+            'packs' => [$pack + ['item_number' => 'NEW-1'], $pack + ['item_number' => 'new-1']],
+        ])->assertUnprocessable()->assertJsonValidationErrors('packs.1.item_number');
+        $this->assertDatabaseCount('supplies', 1);
+        $this->assertDatabaseCount('supply_logs', 0);
+    }
+
+    public function test_unsupported_supply_updates_do_not_call_a_missing_controller_method(): void
+    {
+        $stock = $this->stock(10);
+        $this->putJson('/supplies/'.$stock->id, ['quantity' => 99])->assertStatus(405);
+        $this->assertSame(10, $stock->fresh()->quantity);
+    }
+
+    public function test_bhw_inventory_displays_returned_validation_errors(): void
+    {
+        $this->prepareInventoryViews();
+        $errors = new \Illuminate\Support\ViewErrorBag;
+        $errors->put('default', new \Illuminate\Support\MessageBag(['packs.0.item_number' => 'This pack code already exists.']));
+        $this->withSession(['errors' => $errors])->get(route('supplies.index'))
+            ->assertOk()->assertSee('This pack code already exists.')->assertSee('role="alert"', false);
+    }
+
+    public function test_legacy_inventory_search_works_for_bhw_and_admin(): void
+    {
+        Schema::table('supplies', fn (Blueprint $table) => $table->dropColumn(['dosage_form', 'strength']));
+        $this->prepareInventoryViews();
+        $stock = $this->stock(10, ['name' => 'Paracetamol']);
+        foreach (['bhw' => 'supplies.index', 'admin' => 'admin.supplies'] as $role => $route) {
+            $user = $this->worker(true); $user->role = $role;
+            $response = $this->actingAs($user)->get(route($route, ['search' => 'Paracetamol']))
+                ->assertOk()->assertSee('Paracetamol');
+            $this->assertSame([$stock->id], $response->viewData('supplies')->pluck('id')->all());
+        }
+    }
+
     public function test_bhw_and_admin_inventory_render_separate_variants_and_catalog_fields(): void
     {
-        Schema::create('system_settings', function (Blueprint $table) {
-            $table->id(); $table->string('key'); $table->text('value')->nullable();
-        });
-        Schema::create('categories', function (Blueprint $table) {
-            $table->id(); $table->string('name'); $table->timestamps(); $table->softDeletes();
-        });
+        $this->prepareInventoryViews();
         $tablet = $this->stock(10, ['name' => 'Paracetamol', 'dosage_form' => 'Tablet', 'strength' => '500 mg']);
         $liquid = $this->stock(3, ['name' => 'Paracetamol', 'dosage_form' => 'Suspension', 'strength' => '250 mg/5 mL']);
         foreach (['bhw' => 'supplies.index', 'admin' => 'admin.supplies'] as $role => $route) {
@@ -217,6 +283,16 @@ class SupplyStockMovementTest extends TestCase
     private function stock(int $quantity, array $extra = []): Supply
     {
         return Supply::create($extra + ['name' => 'Test item', 'category' => 'Medicine', 'quantity' => $quantity]);
+    }
+
+    private function prepareInventoryViews(): void
+    {
+        Schema::create('system_settings', function (Blueprint $table) {
+            $table->id(); $table->string('key'); $table->text('value')->nullable();
+        });
+        Schema::create('categories', function (Blueprint $table) {
+            $table->id(); $table->string('name'); $table->timestamps(); $table->softDeletes();
+        });
     }
 
     private function worker(bool $write): User
