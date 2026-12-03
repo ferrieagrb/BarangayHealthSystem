@@ -14,8 +14,9 @@ use Illuminate\Support\Facades\DB;
 
 class BhwHomeController extends Controller
 {
-    public function index()
+    public function index(\App\Services\DashboardDiagnosisAnalytics $diagnosisAnalytics)
     {
+        $dashboardDiagnosis = $diagnosisAnalytics->build(auth()->user());
         // Total citizens
         $totalCitizens = citizens::count();
 
@@ -177,6 +178,7 @@ class BhwHomeController extends Controller
             , 'totalInventoryUnits'
             , 'dashboardTrends'
             , 'purokHeatmapData'
+            , 'dashboardDiagnosis'
         ));
     }
 }

@@ -576,8 +576,9 @@ class AdminSettings extends Controller
         return array_values(array_unique(array_map('intval', $ids)));
     }
 
-    public function dashboard()
+    public function dashboard(\App\Services\DashboardDiagnosisAnalytics $diagnosisAnalytics)
     {
+        $dashboardDiagnosis = $diagnosisAnalytics->build(auth()->user());
         $bhwCount = User::where('role', 'bhw')->count();
         $lowStockCount = Supply::where('quantity', '<=', 5)->count();
 
@@ -603,6 +604,7 @@ class AdminSettings extends Controller
             'writeCount',
             'readCount',
             'noneCount'
+            , 'dashboardDiagnosis'
         ));
     }
 }
