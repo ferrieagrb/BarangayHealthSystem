@@ -460,6 +460,6 @@
 </div>
 
 <!-- CITIZEN MANAGEMENT-STYLE FILTER SCRIPT -->
-<script src="{{ asset('js/bhw/healthrecord-inline-1.js') }}?v={{ filemtime(public_path('js/bhw/healthrecord-inline-1.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/bhw/healthrecord-inline-1.js') }}?v={{ filemtime(public_path('js/bhw/healthrecord-inline-1.js')) }}"></script>
 
 @endsection

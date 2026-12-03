@@ -399,6 +399,17 @@ class AppearancePreferencesTest extends TestCase
                         new \App\Models\Supply(['id' => 102, 'name' => 'Empty Supply', 'category' => 'Medical Supplies',
                             'quantity' => 0, 'updated_at' => now(), 'min_stock' => 5]),
                     ])->each(function ($supply, $index) { $supply->id = 101 + $index; });
+                    if (getenv('BHEAMS_SUPPLY_VARIANT_FIXTURES')) {
+                        $viewData['supplies']->first()->fill(['dosage_form' => 'Tablet', 'strength' => '500 mg']);
+                        $liquid = new \App\Models\Supply([
+                            'name' => 'Paracetamol', 'category' => 'Medicine', 'quantity' => 3,
+                            'dosage_form' => 'Suspension', 'strength' => '250 mg/5 mL',
+                            'item_number' => 'PACK-103', 'expiration_date' => '2030-01-01',
+                            'updated_at' => now(), 'min_stock' => 5,
+                        ]);
+                        $liquid->id = 103;
+                        $viewData['supplies']->push($liquid);
+                    }
                 }
                 if ($role === 'admin' && $view === 'admin_analytics') {
                     $viewData['bhwUsers'] = 0;
@@ -437,6 +448,10 @@ class AppearancePreferencesTest extends TestCase
                         mkdir($directory, 0777, true);
                     }
                     file_put_contents($directory . '/' . $role . '-' . str_replace('/', '-', $view) . '.html', $response->getContent());
+                    file_put_contents($directory . '/' . $role . '-' . str_replace('/', '-', $view) . '.headers.json', json_encode([
+                        'Content-Security-Policy' => $response->headers->get('Content-Security-Policy'),
+                        'Cache-Control' => $response->headers->get('Cache-Control'),
+                    ], JSON_PRETTY_PRINT));
                 }
             }
         }

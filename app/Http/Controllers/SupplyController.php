@@ -7,9 +7,9 @@ use App\Models\Supply;
 use App\Models\SupplyLog;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Category;
-use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 
 class SupplyController extends Controller
 {
@@ -37,6 +37,8 @@ class SupplyController extends Controller
                 $q->where('name', 'like', "%{$search}%")
                   ->orWhere('item_number', 'like', "%{$search}%")
                   ->orWhere('serial_number', 'like', "%{$search}%");
+                $q->orWhere('dosage_form', 'like', "%{$search}%")
+                  ->orWhere('strength', 'like', "%{$search}%");
             });
         }
 
@@ -113,7 +115,8 @@ class SupplyController extends Controller
         $this->requireSupplyWrite();
 
         $request->validate([
-            'name' => 'required|string',
+            'supply_id' => 'nullable|integer|exists:supplies,id|required_without:name',
+            'name' => 'nullable|string|max:255|required_without:supply_id',
             'packs' => 'required|array|min:1', // Updated from 'batches' to 'packs'
             'packs.*.item_number' => 'nullable|string|max:255',
             'packs.*.serial_number' => 'nullable|string|max:255',
@@ -123,15 +126,14 @@ class SupplyController extends Controller
             'packs.*.supplier' => 'nullable|string|max:255',
         ]);
 
-        $itemName = $request->input('name');
-        
-        // Pull shared catalog properties (like category and min_stock) from an existing record if available
-        $template = Supply::where('name', $itemName)->first();
+        $template = $this->resolveCatalog($request->only('supply_id', 'name'));
 
-        // Loop through 'packs' instead of 'batches'
+        DB::transaction(function () use ($request, $template) {
         foreach ($request->input('packs') as $batchData) {
             $supply = Supply::create([
-                'name' => $itemName,
+                'name' => $template->name,
+                'dosage_form' => $template->dosage_form,
+                'strength' => $template->strength,
                 'category' => $template->category ?? 'Supplies',
                 'min_stock' => $template->min_stock ?? 5,
                 'item_number' => $batchData['item_number'] ?? null,
@@ -152,6 +154,7 @@ class SupplyController extends Controller
                 'notes' => 'New batch deposited',
             ]);
         }
+        });
 
         return back()->with('success', 'New batches deposited successfully.');
     }
@@ -189,22 +192,25 @@ class SupplyController extends Controller
             'category' => 'required|string|max:255',
             'min_stock' => 'required|integer|min:0',
             'description' => 'nullable|string',
+            'dosage_form' => ['nullable', Rule::in(Supply::FORMS)],
+            'strength' => 'nullable|string|max:100',
         ]);
 
         if (!auth()->user()->hasWriteAccess('supplies')) {
         abort(403, 'Unauthorized action. Your account has read-only access to supplies.');
     }
 
-        $normalize = fn ($value) => trim(preg_replace('/[\s\p{P}]+/u', ' ', Str::lower($value)));
         $name = trim($request->name);
         $category = trim($request->category);
-        $duplicate = Supply::query()->get(['name', 'category'])->contains(fn ($item) =>
-            $normalize($item->name) === $normalize($name)
-            && $normalize($item->category) === $normalize($category)
-        );
+        $variant = new Supply([
+            'name' => $name, 'category' => $category,
+            'dosage_form' => $request->input('dosage_form') ?: null,
+            'strength' => trim($request->input('strength') ?? '') ?: null,
+        ]);
+        $duplicate = Supply::query()->get()->contains(fn ($item) => $item->catalog_key === $variant->catalog_key);
         if ($duplicate) {
             throw ValidationException::withMessages([
-                'name' => 'This item already exists in the selected category. Deposit stock into the existing item instead.',
+                'name' => 'This item with the same category, form and strength already exists. Deposit stock into the existing item instead.',
             ]);
         }
 
@@ -212,12 +218,15 @@ class SupplyController extends Controller
         Supply::create([
             'name' => $name,
             'category' => $category,
+            'dosage_form' => $variant->dosage_form,
+            'strength' => $variant->strength,
+            'description' => $request->input('description'),
             'quantity' => 0, // Starts at zero until a batch is deposited
             'min_stock' => $request->min_stock,
             'status' => 'Out of Stock'
         ]);
 
-        return redirect()->route('supplies.index')->with('success', 'Item catalog created successfully.');
+        return redirect()->route(auth()->user()->role === 'admin' ? 'admin.supplies' : 'supplies.index')->with('success', 'Item catalog created successfully.');
     }
 
     public function withdrawBatch(Request $request)
@@ -250,11 +259,8 @@ class SupplyController extends Controller
         ]);
 
         DB::transaction(function () use ($validated) {
-            $item = !empty($validated['supply_id'])
-                ? Supply::findOrFail($validated['supply_id'])
-                : Supply::where('name', $validated['name'])->firstOrFail();
-            $packs = Supply::where('name', $item->name)
-                ->where('category', $item->category)
+            $item = $this->resolveCatalog($validated);
+            $packs = Supply::sameCatalog($item)
                 ->where('quantity', '>', 0)
                 ->orderByRaw('expiration_date IS NULL')
                 ->orderBy('expiration_date')
@@ -306,13 +312,28 @@ class SupplyController extends Controller
         ]);
     }
 
+    private function resolveCatalog(array $data): Supply
+    {
+        if (!empty($data['supply_id'])) {
+            return Supply::findOrFail($data['supply_id']);
+        }
+
+        $items = Supply::where('name', $data['name'])->get()->unique('catalog_key');
+        if ($items->count() !== 1) {
+            throw ValidationException::withMessages([
+                'supply_id' => 'Select a specific catalog item, including its form and strength.',
+            ]);
+        }
+
+        return $items->first();
+    }
+
     public function archiveItem($id)
     {
         $this->requireSupplyWrite();
         DB::transaction(function () use ($id) {
             $item = Supply::findOrFail($id);
-            $packs = Supply::where('name', $item->name)->lockForUpdate()->get()
-                ->filter(fn ($pack) => $pack->name === $item->name);
+            $packs = Supply::sameCatalog($item)->lockForUpdate()->get();
             foreach ($packs as $pack) {
                 SupplyLog::create([
                     'action' => 'archive', 'supply_id' => $pack->id,

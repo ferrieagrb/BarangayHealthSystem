@@ -1,4 +1,4 @@
-<style>
+<style nonce="{{ request()->attributes->get('csp_nonce') }}">
     @page { margin: 12mm; }
     body { margin: 0; color: #172033; font-family: DejaVu Sans, sans-serif; font-size: 9pt; }
     .report-meta { margin-bottom: 8px; }

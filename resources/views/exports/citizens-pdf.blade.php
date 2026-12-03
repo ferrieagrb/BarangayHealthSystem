@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Citizen Records</title>
-    <style>
+    <style nonce="{{ request()->attributes->get('csp_nonce') }}">
         @page { margin: 24px; }
         body { color: #172033; font-family: DejaVu Sans, sans-serif; font-size: 10px; }
         h1 { margin: 0 0 4px; color: #173b82; font-size: 18px; }

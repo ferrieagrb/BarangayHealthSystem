@@ -28,7 +28,7 @@
         <p>Manage system users, roles, and access permissions.</p>
     </div>
 
-    <button type="button" class="btn-primary" onclick="openAddModal()" data-ui-action="primary">
+    <button type="button" class="btn-primary" data-csp-action="openAddModal" data-ui-action="primary">
         + Add User
     </button>
 </div>
@@ -58,13 +58,13 @@
                     name="search"
                     value="{{ request('search') }}"
                     placeholder="Search user name or email"
-                    oninput="this.form.submit()">
+                    data-csp-action="submitForm" data-csp-event="input">
             </form>
         </div>
 
         <div class="filter-box">
             <form method="GET" action="{{ route('admin.users') }}">
-                <select name="role" onchange="this.form.submit()">
+                <select name="role" data-csp-action="submitForm" data-csp-event="change">
                     <option value="">All Roles</option>
                     <option value="admin" {{ request('role') == 'admin' ? 'selected' : '' }}>Admin</option>
                     <option value="bhw" {{ request('role') == 'bhw' ? 'selected' : '' }}>Barangay Health Worker</option>
@@ -134,7 +134,7 @@
                             <button type="submit" class="btn-primary" data-ui-action="primary">Set Active</button>
                         </form>
                         @else
-                        <button type="button" class="btn-primary" data-edit-id="{{ $user->id }}" data-edit-name="{{ $user->name }}" data-edit-email="{{ $user->email }}" data-edit-username="{{ $user->username ?? '' }}" data-edit-role="{{ $user->role }}" onclick="openEditModal(this.dataset.editId, this.dataset.editName, this.dataset.editEmail, this.dataset.editUsername, this.dataset.editRole)" data-ui-action="secondary">
+                        <button type="button" class="btn-primary" data-edit-id="{{ $user->id }}" data-edit-name="{{ $user->name }}" data-edit-email="{{ $user->email }}" data-edit-username="{{ $user->username ?? '' }}" data-edit-role="{{ $user->role }}" data-csp-action="openEditModal" data-ui-action="secondary">
                             Edit
                         </button>
 
@@ -168,7 +168,7 @@
     <div class="modal-card" style="background: white; padding: 20px; border-radius: 8px; width: 400px; max-width: 90%;">
         <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
             <h3>Add New User</h3>
-            <button type="button" class="close-btn" onclick="closeAddModal()" style="background:none; border:none; font-size: 20px; cursor:pointer;" data-ui-action="secondary">&times;</button>
+            <button type="button" class="close-btn" data-csp-action="closeAddModal" style="background:none; border:none; font-size: 20px; cursor:pointer;" data-ui-action="secondary">&times;</button>
         </div>
         <form action="{{ route('admin.users.store') }}" method="POST">
             @csrf
@@ -196,7 +196,7 @@
                 </div>
             </div>
             <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 15px;">
-                <button type="button" class="secondary-btn" onclick="closeAddModal()" data-ui-action="secondary">Cancel</button>
+                <button type="button" class="secondary-btn" data-csp-action="closeAddModal" data-ui-action="secondary">Cancel</button>
                 <button type="submit" class="primary-btn" data-ui-action="primary">Create User</button>
             </div>
         </form>
@@ -208,7 +208,7 @@
     <div class="modal-card edit-user-modal-card">
         <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
             <h3>Edit User Information</h3>
-            <button type="button" class="close-btn" onclick="closeEditModal()" style="background:none; border:none; font-size: 20px; cursor:pointer;" data-ui-action="secondary">&times;</button>
+            <button type="button" class="close-btn" data-csp-action="closeEditModal" style="background:none; border:none; font-size: 20px; cursor:pointer;" data-ui-action="secondary">&times;</button>
         </div>
         <form id="editUserForm" method="POST">
             @csrf
@@ -239,11 +239,11 @@
                     <input type="password" id="edit_confirm_password" name="confirm_password" autocomplete="current-password" style="width: 100%;">
                 </div>
                 <div class="edit-password-actions">
-                    <button type="button" id="editResetPassword" class="secondary-btn" onclick="openResetModal(this)" data-ui-action="secondary">Reset Password</button>
+                    <button type="button" id="editResetPassword" class="secondary-btn" data-csp-action="openResetModal" data-ui-action="secondary">Reset Password</button>
                 </div>
             </div>
             <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 15px;">
-                <button type="button" class="secondary-btn" onclick="closeEditModal()" data-ui-action="secondary">Cancel</button>
+                <button type="button" class="secondary-btn" data-csp-action="closeEditModal" data-ui-action="secondary">Cancel</button>
                 <button type="submit" class="primary-btn" data-ui-action="primary">Save Changes</button>
             </div>
         </form>
@@ -263,6 +263,6 @@
     </div>
 </div>
 
-<script src="{{ asset('js/admin/admin_users-inline-1.js') }}?v={{ filemtime(public_path('js/admin/admin_users-inline-1.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/admin/admin_users-inline-1.js') }}?v={{ filemtime(public_path('js/admin/admin_users-inline-1.js')) }}"></script>
 
 @endsection

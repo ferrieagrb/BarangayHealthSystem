@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-dark" data-theme="dark" data-font="normal">
+<head>
+<meta name="csp-nonce" content="YaFXdyLyTwrtLzY6enfh3XPnj6tjbSTpXaWmTe8geDE=">
+<script nonce="YaFXdyLyTwrtLzY6enfh3XPnj6tjbSTpXaWmTe8geDE=" src="http://localhost/js/security-runtime.js?v=1796288753"></script>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="http://localhost/css/layout.css?v=1794328027">
+    <script nonce="YaFXdyLyTwrtLzY6enfh3XPnj6tjbSTpXaWmTe8geDE=" src="http://localhost/js/ui-motion.js" defer></script>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" integrity="sha384-42kyIPf7HDYLkGffmxDhSx/3Z/53wGBs3nD6wEFxsbeDc7rMO6mkYbkAcpRsnMU2" crossorigin="anonymous" rel='stylesheet'>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="any" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+<link rel="shortcut icon" type="image/png" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+<link rel="apple-touch-icon" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+    <link rel="manifest" href="http://localhost/manifest.webmanifest?v=1795566236">
+<meta name="theme-color" content="#173b82">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="BHEAMS">
+    <link rel="stylesheet" href="http://localhost/css/admin/responsive.css">
+    <link rel="stylesheet" href="http://localhost/css/admin/admin-ui.css">
+    <link rel="stylesheet" href="http://localhost/css/theme.css?v=1796269052">
+<link rel="stylesheet" href="http://localhost/css/form-layout.css?v=1794971906">
+<script nonce="YaFXdyLyTwrtLzY6enfh3XPnj6tjbSTpXaWmTe8geDE=" src="http://localhost/js/appearance.js?v=1794971906" defer></script>
+<link rel="stylesheet" href="http://localhost/css/pagination.css?v=1794061109">
+<script nonce="YaFXdyLyTwrtLzY6enfh3XPnj6tjbSTpXaWmTe8geDE=" src="http://localhost/js/pagination.js?v=1794061109" defer></script>
+<script nonce="YaFXdyLyTwrtLzY6enfh3XPnj6tjbSTpXaWmTe8geDE=" src="http://localhost/js/input-autocomplete.js"></script>
+<script nonce="YaFXdyLyTwrtLzY6enfh3XPnj6tjbSTpXaWmTe8geDE=" type="application/json" data-input-capitalization>{"title":["Citizen_FName","Citizen_MName","Citizen_LName","first_name","middle_name","last_name","family_name","address","referred_by","supplier"],"words":["name","title","batch_title","description","details","comments","notes","requests_for","location","venue","diagnosis","medicine_name","vaccine_name","treatment_given","medication_given","self_medication","maintenance_schedule"],"preserve_words":["mg","mcg","\u00b5g","g","kg","ml","mL","L","mm","cm","mmol","mmHg","bpm","pH","mEq","IU"]}</script>
+<script nonce="YaFXdyLyTwrtLzY6enfh3XPnj6tjbSTpXaWmTe8geDE=" src="http://localhost/js/input-capitalization.js?v=1795056283" defer></script>
+<link rel="stylesheet" href="http://localhost/css/action-controls.css">
+<script nonce="YaFXdyLyTwrtLzY6enfh3XPnj6tjbSTpXaWmTe8geDE=" src="http://localhost/js/button-actions.js?v=1795919305" defer></script>
+    <meta name="medical-terminology-search-url" content="http://localhost/medical-terminology/search">
+<meta name="csrf-token" content="VNKheAaNYH0potFzVLs4YHwAkWogNi7uEj1UPoU3">
+<link rel="stylesheet" href="http://localhost/css/bhw/medical-autocomplete.css?v=1794061109">
+<script nonce="YaFXdyLyTwrtLzY6enfh3XPnj6tjbSTpXaWmTe8geDE=" src="http://localhost/js/medical-autocomplete.js?v=1794629070" defer></script>
+    <link rel="stylesheet" href="http://localhost/css/typography.css?v=1796269052">
+    <link rel="stylesheet" href="http://localhost/css/sidebar-scroll.css?v=1794629070">
+        <link rel="stylesheet" href="http://localhost/css/dashboard-diagnosis.css?v=1796270024">
+    <link rel="stylesheet" href="http://localhost/css/admin/admin_home.css">
+</head>
+
+<body data-appearance-role="admin" class="theme-dark font-normal">
+<link rel="stylesheet" href="http://localhost/css/global-loader.css?v=1795566236">
+<div id="global-loader" class="active gl-boot" role="status" aria-live="polite">
+    <div class="logo-spinner-wrapper">
+        <div class="spinner-ring-blue"></div>
+        <div class="spinner-ring-white"></div>
+        <img src="http://localhost/images/barangay-amuyong.png" alt="" class="spinner-logo">
+    </div>
+    <span class="loader-status-text">Loading...</span>
+</div>
+<script nonce="YaFXdyLyTwrtLzY6enfh3XPnj6tjbSTpXaWmTe8geDE=" src="http://localhost/js/global-loader.js?v=1795566236"></script>
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="adminSidebar" role="navigation" aria-label="Primary navigation">
+
+        <div class="top sidebar-header">
+            <a class="sidebar-brand" href="/admin/home" aria-label="BHEAMS home">
+                <img src="http://localhost/images/barangay-amuyong.png" alt="">
+                <span>BHEAMS</span>
+            </a>
+            <button type="button" class="topbutton sidebar-toggle" aria-label="Collapse sidebar" aria-controls="adminSidebar" aria-expanded="true">
+                <i class="bx bx-chevron-left" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <div class="sidebar-nav" tabindex="0" aria-label="Navigation links">
+        <ul>
+            <li>
+                <a href="/admin/home">
+                    <i class="bx bx-home-alt"></i>
+                    <span class="nav-item">Home</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin/users">
+                    <i class="bx bx-group"></i>
+                    <span class="nav-item">Users</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin/analytics">
+                    <i class="bx bx-bar-chart-alt-2"></i>
+                    <span class="nav-item">Reports</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://localhost/admin/supplies">
+                    <i class="bx bx-package"></i>
+                    <span class="nav-item">Supplies</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://localhost/admin/demographics">
+                    <i class="bx bx-pie-chart-alt-2"></i>
+                    <span class="nav-item">Demographics</span>
+                </a>
+            </li>
+            
+            <li>
+                <a href="http://localhost/admin/permissions">
+                    <i class="bx bx-shield-quarter"></i>
+                    <span class="nav-item">Permissions</span>
+                </a>
+            </li>
+            
+            <li>
+                <a href="http://localhost/admin/logs">
+                    <i class="bx bx-history"></i>
+                    <span class="nav-item">Audit Logs</span>
+                </a>
+            </li>    
+
+            <li>
+                <a href="http://localhost/admin/archive">
+                    <i class="bx bx-archive"></i>
+                    <span class="nav-item">Archive</span>
+                </a>
+            </li>
+
+        </ul>
+        </div>
+
+        <div class="sidebar-bottom" style="margin-top: auto; border-top: 1px solid rgba(255,255,255,0.1);">
+            <ul style="list-style: none; padding: 0; margin: 0;">
+                <li>
+                    <a href="/settings">
+                        <i class="bx bx-cog"></i>
+                        <span class="nav-item">Settings</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-account">
+    <span class="sidebar-avatar" aria-hidden="true">
+        <i class="bx bx-user"></i>
+    </span>
+    <span class="sidebar-account-copy">
+        <span class="sidebar-account-name">Admin Theme Test</span>
+        <span class="sidebar-account-role">Admin User</span>
+    </span>
+    <form method="POST" action="http://localhost/logout" class="logout-form sidebar-account-logout" data-no-loader="true">
+        <input type="hidden" name="_token" value="VNKheAaNYH0potFzVLs4YHwAkWogNi7uEj1UPoU3" autocomplete="off">        <button type="submit" aria-label="Log out" title="Log out">
+            <i class="bx bx-log-out" aria-hidden="true"></i>
+        </button>
+    </form>
+</div>
+        </div>
+
+    </div>
+
+    <!-- MAIN -->
+    <div class="main-content">
+        <div class="top-bar" id="accountHeader">
+            <div class="header-user" style="margin-left:auto; font-weight:500; color:#334155;">Admin Theme Test</div>
+        </div>
+        
+<div class="admin-dashboard">
+
+    
+    <div class="page-top admin-page-header">
+        <div class="page-title-group">
+            <h1>Admin Dashboard</h1>
+            <p>Welcome back, Admin Theme Test!</p>
+        </div>
+    </div>
+
+    
+    <section class="admin-metrics">
+
+        <article class="admin-metric-card">
+            <span>Active BHW Accounts</span>
+            <h2 class="metric-primary">0</h2>
+        </article>
+
+        <article class="admin-metric-card">
+            <span>Low Stock Items</span>
+            <h2 class="metric-danger">0</h2>
+        </article>
+
+        <article class="admin-metric-card">
+            <span>System Status</span>
+            <h2 class="metric-success">Online</h2>
+        </article>
+
+    </section>
+
+    
+    <section class="admin-charts">
+
+        <article class="admin-chart-card">
+            <h3>Supplies by Category</h3>
+            <div id="categoryChart"></div>
+        </article>
+
+        <article class="admin-chart-card">
+            <h3>BHW Permission Levels</h3>
+            <div id="permissionRadialChart"></div>
+        </article>
+
+    </section>
+
+    <section class="dashboard-diagnosis" aria-labelledby="dashboardDiagnosisHeading">
+    <div class="dashboard-diagnosis-heading">
+        <h2 id="dashboardDiagnosisHeading">Diagnosis insights &amp; predictive analysis</h2>
+        <p>Fixture citizens · Based on recorded diagnosis dates. Counts are records, not confirmed new cases. Groups with fewer than three distinct citizens are hidden.</p>
+    </div>
+    <div class="dashboard-diagnosis-grid">
+        <article class="dashboard-diagnosis-card">
+            <h3>Most recorded diagnoses</h3>
+            <p>Top six diagnoses in the last 30 days.</p>
+                            <div class="dashboard-diagnosis-empty">No diagnoses meet the minimum of three distinct citizens in the last 30 days.</div>
+                    </article>
+        <article class="dashboard-diagnosis-card">
+            <h3>Monthly diagnosis activity</h3>
+            <p>Records and distinct citizens over the latest 12 completed months and the current partial month. Gaps indicate hidden totals.</p>
+            <div id="dashboardDiagnosisMonthly" class="dashboard-diagnosis-chart" role="img" aria-label="Monthly diagnosis records and distinct citizens"></div>
+            <details><summary>View monthly counts</summary>
+                <table><thead><tr><th>Month</th><th>Records</th><th>Citizens</th></tr></thead><tbody>
+                                    </tbody></table>
+            </details>
+        </article>
+        <article class="dashboard-diagnosis-card dashboard-diagnosis-wide">
+            <div class="dashboard-diagnosis-title">
+                <h3>Diagnosis workload forecast</h3>
+                <span class="dashboard-diagnosis-status">Waiting for sufficient history</span>
+            </div>
+            <p>Completed-month records compared with estimates for the current month and the following two months. The partial current month is excluded from model fitting.</p>
+                            <div class="dashboard-diagnosis-empty">At least 12 completed months are required; only 0 are available.</div>
+                    </article>
+    </div>
+</section>
+<script nonce="YaFXdyLyTwrtLzY6enfh3XPnj6tjbSTpXaWmTe8geDE=" id="dashboardDiagnosisData" type="application/json">{"scope":"Fixture citizens","rankingLabels":[],"rankingRecords":[],"monthlyLabels":[],"monthlyRecords":[],"monthlyCitizens":[],"forecast":{"available":false,"reason":"At least 12 completed months are required; only 0 are available.","history_months":0,"forecast_values":[],"method":null,"mae":null,"baseline_mae":null,"wape":null,"backtest_folds":0},"forecastLabels":[],"observed":[],"estimated":[]}</script>
+<script nonce="YaFXdyLyTwrtLzY6enfh3XPnj6tjbSTpXaWmTe8geDE=" src="http://localhost/js/dashboard-diagnosis.js?v=1796270024" defer></script>
+
+    
+    <section class="admin-logs-card">
+
+        <header class="admin-logs-header">
+            <h3>Recent Permission Changes</h3>
+            <p>Latest recorded changes to user permissions.</p>
+        </header>
+
+        <div class="admin-table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Timestamp</th>
+                        <th>Admin</th>
+                        <th>Target User</th>
+                        <th>Changes</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                                            <tr>
+                            <td colspan="4" class="empty-logs">
+                                No recent logs found.
+                            </td>
+                        </tr>
+                                    </tbody>
+            </table>
+        </div>
+
+    </section>
+
+</div>
+
+
+<script nonce="YaFXdyLyTwrtLzY6enfh3XPnj6tjbSTpXaWmTe8geDE=" src="http://localhost/vendor/apexcharts.min.js" integrity="sha384-cJlvWpbmoXz6e0KOjuGvRvPAmpbT2/pv/487Wnp9XYCilJSYY343+MEW4+Ivil2k" crossorigin="anonymous"></script>
+
+
+<script nonce="YaFXdyLyTwrtLzY6enfh3XPnj6tjbSTpXaWmTe8geDE=">
+document.addEventListener('DOMContentLoaded', function () {
+
+    const categoryElement = document.querySelector('#categoryChart');
+    const permissionElement = document.querySelector('#permissionRadialChart');
+
+    if (typeof ApexCharts === 'undefined') {
+        console.error('ApexCharts failed to load.');
+        return;
+    }
+
+    if (categoryElement) {
+        const categoryOptions = {
+            series: [{
+                name: 'Total Quantity',
+                data: []            }],
+
+            chart: {
+                type: 'bar',
+                height: 280,
+                width: '100%',
+                toolbar: {
+                    show: false
+                },
+                fontFamily: 'Poppins, sans-serif',
+                redrawOnParentResize: true,
+                redrawOnWindowResize: true
+            },
+
+            plotOptions: {
+                bar: {
+                    borderRadius: 4,
+                    horizontal: true
+                }
+            },
+
+            colors: ['#10b981'],
+
+            xaxis: {
+                categories: []            },
+
+            dataLabels: {
+                enabled: false
+            },
+
+            responsive: [{
+                breakpoint: 480,
+                options: {
+                    chart: {
+                        height: 260
+                    }
+                }
+            }]
+        };
+
+        new ApexCharts(categoryElement, categoryOptions).render();
+    }
+
+    if (permissionElement) {
+        const permissionOptions = {
+            series: [
+                0,
+                0,
+                0
+            ],
+
+            chart: {
+                type: 'donut',
+                height: 300,
+                width: '100%',
+                fontFamily: 'Poppins, sans-serif',
+                redrawOnParentResize: true,
+                redrawOnWindowResize: true
+            },
+
+            labels: [
+                'Read / Write',
+                'Read Only',
+                'No Access'
+            ],
+
+            colors: ['#2563eb', '#f59e0b', '#ef4444'],
+
+            legend: {
+                position: 'bottom',
+                fontSize: '12px'
+            },
+
+            dataLabels: {
+                enabled: true
+            },
+
+            responsive: [{
+                breakpoint: 480,
+                options: {
+                    chart: {
+                        height: 280
+                    },
+                    legend: {
+                        fontSize: '11px'
+                    }
+                }
+            }]
+        };
+
+        new ApexCharts(permissionElement, permissionOptions).render();
+    }
+
+});
+</script>
+
+    </div>
+
+</div>
+
+<style nonce="YaFXdyLyTwrtLzY6enfh3XPnj6tjbSTpXaWmTe8geDE=">
+    .app-confirm-modal {
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        max-height: none;
+        margin: 0;
+        padding: 20px;
+        box-sizing: border-box;
+        border: 0;
+        overflow: auto;
+        background: transparent;
+        color: inherit;
+    }
+
+    .app-confirm-modal[open] {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .app-confirm-modal::backdrop {
+        background: rgba(15, 23, 42, .55);
+        backdrop-filter: blur(3px);
+    }
+
+    .app-confirm-dialog {
+        width: min(400px, 100%);
+        padding: 24px;
+        border-radius: 12px;
+        background: #fff;
+        color: #1e293b;
+        box-shadow: 0 20px 50px rgba(15, 23, 42, .25);
+    }
+
+    .app-confirm-dialog h2 {
+        margin: 0 0 8px;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .app-confirm-dialog p {
+        margin: 0;
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .app-confirm-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .app-confirm-actions button {
+        border: 0;
+        border-radius: 7px;
+        padding: 9px 14px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .app-confirm-cancel {
+        background: #e2e8f0;
+        color: #334155;
+    }
+
+    .app-confirm-submit {
+        background: #dc2626;
+        color: #fff;
+    }
+</style>
+
+<dialog id="appConfirmModal" class="app-confirm-modal" aria-labelledby="appConfirmTitle">
+    <div class="app-confirm-dialog">
+        <h2 id="appConfirmTitle">Please confirm</h2>
+        <p id="appConfirmMessage"></p>
+        <div class="app-confirm-actions">
+            <button type="button" class="app-confirm-cancel" data-ui-action="secondary">Cancel</button>
+            <button type="button" class="app-confirm-submit" data-ui-action="danger">Confirm</button>
+        </div>
+    </div>
+</dialog>
+
+<script nonce="YaFXdyLyTwrtLzY6enfh3XPnj6tjbSTpXaWmTe8geDE=" src="http://localhost/js/templates/partials/logout-modal-inline-1.js?v=1794629070"></script>
+
+<div id="session-timeout-modal" data-session-lifetime="120" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); z-index: 99999; justify-content: center; align-items: center; backdrop-filter: blur(3px);">
+    <div style="background: white; padding: 30px; border-radius: 12px; width: 400px; max-width: 90%; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+        <div style="font-size: 40px; margin-bottom: 10px;">⏰</div>
+        <h2 style="font-size: 20px; font-weight: 700; color: #111827; margin-bottom: 10px;">Session Expired</h2>
+        <p style="font-size: 14px; color: #6b7280; margin-bottom: 20px;">Your session has timed out due to inactivity or expiration. Please log back in to continue.</p>
+        <a href="http://localhost/login" style="display: block; width: 100%; padding: 12px; background: #2563eb; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 14px; box-sizing: border-box;">Log Back In</a>
+    </div>
+</div>
+
+<!-- JS -->
+<script nonce="YaFXdyLyTwrtLzY6enfh3XPnj6tjbSTpXaWmTe8geDE=" src="http://localhost/js/templates/admin-inline-1.js?v=1794629070"></script>
+
+<script nonce="YaFXdyLyTwrtLzY6enfh3XPnj6tjbSTpXaWmTe8geDE=" src="http://localhost/js/templates/session-timeout.js?v=1794629070"></script>
+
+<script nonce="YaFXdyLyTwrtLzY6enfh3XPnj6tjbSTpXaWmTe8geDE=" src="http://localhost/js/password-toggle.js?v=1796288757"></script>
+</body>
+</html>

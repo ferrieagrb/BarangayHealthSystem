@@ -13,4 +13,4 @@
     </select>
     <noscript><button type="submit">Filter</button></noscript>
 </form>
-<script src="{{ asset('js/audit-level-filter.js') }}?v={{ filemtime(public_path('js/audit-level-filter.js')) }}" defer></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/audit-level-filter.js') }}?v={{ filemtime(public_path('js/audit-level-filter.js')) }}" defer></script>

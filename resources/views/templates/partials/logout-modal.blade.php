@@ -1,4 +1,4 @@
-<style>
+<style nonce="{{ request()->attributes->get('csp_nonce') }}">
     .app-confirm-modal {
         width: 100%;
         max-width: none;
@@ -82,4 +82,4 @@
     </div>
 </dialog>
 
-<script src="{{ asset('js/templates/partials/logout-modal-inline-1.js') }}?v={{ filemtime(public_path('js/templates/partials/logout-modal-inline-1.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/templates/partials/logout-modal-inline-1.js') }}?v={{ filemtime(public_path('js/templates/partials/logout-modal-inline-1.js')) }}"></script>

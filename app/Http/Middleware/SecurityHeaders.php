@@ -10,6 +10,9 @@ class SecurityHeaders
 {
     public function handle(Request $request, Closure $next): Response
     {
+        // Only trusted Blade source receives this value, never response HTML rewriting.
+        $nonce = base64_encode(random_bytes(32));
+        $request->attributes->set('csp_nonce', $nonce);
         $response = $next($request);
 
         $response->headers->remove('X-Powered-By');
@@ -24,11 +27,29 @@ class SecurityHeaders
         $response->headers->set('X-Frame-Options', 'SAMEORIGIN');
         $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
         $response->headers->set('Permissions-Policy', 'camera=(self)');
-        $response->headers->set('Content-Security-Policy', "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'");
+        $response->headers->set('Content-Security-Policy', implode('; ', [
+            "base-uri 'self'", "object-src 'none'", "frame-ancestors 'self'", "form-action 'self'",
+            "script-src 'nonce-{$nonce}' 'strict-dynamic' 'self' https://maps.googleapis.com https://maps.gstatic.com",
+            "script-src-attr 'none'",
+            "style-src 'self' 'nonce-{$nonce}' https://fonts.googleapis.com https://fonts.bunny.net https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com",
+            // Existing layouts and mapping/chart libraries still use style attributes.
+            // This exception does not authorize injected <style> blocks or scripts.
+            "style-src-attr 'unsafe-inline'",
+        ]));
+        $response->headers->remove('Content-Security-Policy-Report-Only');
 
-        // Audit script restrictions before enforcing them: existing views still
-        // contain inline scripts and event handlers. Violations appear in DevTools.
-        $response->headers->set('Content-Security-Policy-Report-Only', "script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com https://cdn.tailwindcss.com; script-src-attr 'none'; object-src 'none'; base-uri 'self'");
+        if ($response->isRedirect()) {
+            // Redirect bodies must not contain a rendered protected page.
+            $response->setContent('');
+            $response->headers->remove('Content-Length');
+        }
+        $contentType = $response->headers->get('Content-Type', 'text/html');
+        if ($response->isRedirect() || str_contains($contentType, 'text/html') || str_contains($contentType, 'application/json')) {
+            $response->headers->set('Cache-Control', 'no-store, private');
+        }
+        if ($request->isSecure()) {
+            $response->headers->set('Strict-Transport-Security', 'max-age=31536000');
+        }
 
         return $response;
     }

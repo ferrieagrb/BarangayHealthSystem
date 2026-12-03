@@ -56,5 +56,5 @@
 @endsection
 
 @section('scripts')
-<script src="{{ asset('js/audit-log-tabs.js') }}?v={{ filemtime(public_path('js/audit-log-tabs.js')) }}" defer></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/audit-log-tabs.js') }}?v={{ filemtime(public_path('js/audit-log-tabs.js')) }}" defer></script>
 @endsection

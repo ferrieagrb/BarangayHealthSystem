@@ -144,6 +144,7 @@ class BhwDiseaseMonitoringService
                         ? ['lat' => (float) $target->latitude, 'lng' => (float) $target->longitude]
                         : null,
                     'boundary' => $target->boundary,
+                    'dot_boundary' => $target->boundary ?: $purok?->boundary,
                     'records_count' => 0,
                     'citizens_count' => 0,
                     'diagnoses' => [],

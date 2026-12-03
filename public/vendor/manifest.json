@@ -1,0 +1,22 @@
+{
+  "apexcharts.min.js": {
+    "source": "https://cdn.jsdelivr.net/npm/apexcharts@8.10.0/dist/apexcharts.min.js",
+    "sha384": "cJlvWpbmoXz6e0KOjuGvRvPAmpbT2/pv/487Wnp9XYCilJSYY343+MEW4+Ivil2k"
+  },
+  "leaflet.js": {
+    "source": "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",
+    "sha384": "cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"
+  },
+  "fullcalendar.min.js": {
+    "source": "https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js",
+    "sha384": "B1OFx8Gy9GjPu8UbUyXbGQpzll9ubAUQ9agInFJ8NnD7nYG1u/CLR+Sqr5yifl4q"
+  },
+  "html5-qrcode.min.js": {
+    "source": "https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js",
+    "sha384": "c9d8RFSL+u3exBOJ4Yp3HUJXS4znl9f+z66d1y54ig+ea249SpqR+w1wyvXz/lk+"
+  },
+  "cropper.min.js": {
+    "source": "https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.js",
+    "sha384": "jrOgQzBlDeUNdmQn3rUt/PZD+pdcRBdWd/HWRqRo+n2OR2QtGyjSaJC0GiCeH+ir"
+  }
+}

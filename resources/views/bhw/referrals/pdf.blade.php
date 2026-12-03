@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Patient Referral Form</title>
-    <style>
+    <style nonce="{{ request()->attributes->get('csp_nonce') }}">
         @page { margin: 12mm 13mm; }
         body { margin: 0; padding: 0; }
         {!! file_get_contents(public_path('css/bhw/referral_document.css')) !!}

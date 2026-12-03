@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+@include('partials.security-runtime')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Confirm Sign In - BHEAMS</title>
@@ -67,7 +68,7 @@
         </section>
         <p class="verification-footer">For your security, never share your verification code.</p>
     </main>
-    <script>
+    <script nonce="{{ request()->attributes->get('csp_nonce') }}">
         // POST keeps session authentication out of link previews and GET requests.
         async function checkApproval() {
             try {

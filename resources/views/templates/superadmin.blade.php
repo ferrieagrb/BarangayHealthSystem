@@ -9,17 +9,18 @@
 <!DOCTYPE html>
 <html lang="en" class="theme-{{ $currentTheme }}" data-theme="{{ $currentTheme }}" data-font="{{ $currentFontSize }}">
 <head>
+@include('partials.security-runtime')
     <meta charset="UTF-8">
     <title>@yield('title', 'Super Admin') | BHEAMS</title>
 
     <link rel="stylesheet" href="{{ asset('css/layout.css') }}?v={{ filemtime(public_path('css/layout.css')) }}">
-    <script src="{{ asset('js/ui-motion.js') }}" defer></script>
-    <script src="{{ asset('js/superadmin/request.js') }}?v={{ filemtime(public_path('js/superadmin/request.js')) }}" defer></script>
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/ui-motion.js') }}" defer></script>
+    <script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/superadmin/request.js') }}?v={{ filemtime(public_path('js/superadmin/request.js')) }}" defer></script>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" integrity="sha384-42kyIPf7HDYLkGffmxDhSx/3Z/53wGBs3nD6wEFxsbeDc7rMO6mkYbkAcpRsnMU2" crossorigin="anonymous" rel='stylesheet'>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     @include('partials.favicon')
     @include('partials.pwa-meta')
-    <style>
+    <style nonce="{{ request()->attributes->get('csp_nonce') }}">
         .main-content .page-top {
             display: flex;
             align-items: center;
@@ -158,14 +159,14 @@
 @endauth
 
 <!-- JS -->
-<script src="{{ asset('js/templates/superadmin-inline-2.js') }}?v={{ filemtime(public_path('js/templates/superadmin-inline-2.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/templates/superadmin-inline-2.js') }}?v={{ filemtime(public_path('js/templates/superadmin-inline-2.js')) }}"></script>
 
 @auth
     
-<script src="{{ asset('js/templates/session-timeout.js') }}?v={{ filemtime(public_path('js/templates/session-timeout.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/templates/session-timeout.js') }}?v={{ filemtime(public_path('js/templates/session-timeout.js')) }}"></script>
 
 @endauth
 
-<script src="{{ asset('js/password-toggle.js') . '?v=1793722773' }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/password-toggle.js') . '?v=' . filemtime(public_path('js/password-toggle.js')) }}"></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 
 @section('CSSown')
 <link rel="stylesheet" href="{{ asset('css/bhw/supplies.css') }}?v={{ filemtime(public_path('css/bhw/supplies.css')) }}">
-<style>
+<style nonce="{{ request()->attributes->get('csp_nonce') }}">
     .batch-release-modal {
         position: fixed;
         inset: 0;
@@ -260,7 +260,7 @@
 <!-- TOOLBAR -->
 <div class="toolbar">
     <form method="GET" action="{{ url('/supplies') }}">
-        <select name="status" onchange="this.form.submit()">
+        <select name="status" data-csp-action="submitForm" data-csp-event="change">
             <option value="all">All</option>
             <option value="in_stock">In Stock</option>
             <option value="low_stock">Low Stock</option>
@@ -330,12 +330,13 @@
         <tbody>
 
             @php
-                $groupedSupplies = $supplies->groupBy('name');
+                $groupedSupplies = $supplies->groupBy('catalog_key');
             @endphp
 
             @foreach ($groupedSupplies as $itemName => $itemsOfKind)
 
                 @php
+                    $itemName = $itemsOfKind->first()->display_name;
                     $actualPacks = $itemsOfKind->filter(function($item) {
                         return $item->quantity > 0 ||
                                !empty($item->item_number) ||
@@ -357,7 +358,7 @@
 
                 <tr
                     class="item-toggle-row"
-                    onclick="togglePackRow('packs-{{ $loop->index }}', this)"
+                    data-csp-action="togglePackRow" data-csp-arg="packs-{{ $loop->index }}"
                 >
 
                     <td>
@@ -406,12 +407,13 @@
 
                         @if(auth()->user()->hasWriteAccess('supplies'))
 
-                            <div class="supply-actions" onclick="event.stopPropagation();">
+                            <div class="supply-actions" data-csp-stop-click>
 
                                 <button
                                     type="button"
                                     class="btn-primary openDeposit"
                                     data-name="{{ $itemName }}"
+                                    data-supply-id="{{ $itemsOfKind->first()->id }}"
                                  data-ui-action="primary">
                                     + Deposit Packs
                                 </button>
@@ -676,9 +678,9 @@
 
             @csrf
 
+            <input type="hidden" name="supply_id" id="depositSupplyId">
             <input
                 type="hidden"
-                name="name"
                 id="depositNameInput"
             >
 
@@ -987,7 +989,7 @@
 
 @section('scripts')
 
-<script src="{{ asset('js/bhw/supplies-inline-1.js') }}?v={{ filemtime(public_path('js/bhw/supplies-inline-1.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/bhw/supplies-inline-1.js') }}?v={{ filemtime(public_path('js/bhw/supplies-inline-1.js')) }}"></script>
 
 @if(false)
 <div id="batchReleaseModal" class="batch-release-modal" role="dialog" aria-modal="true" aria-labelledby="batchReleaseTitle" aria-hidden="true">
@@ -1045,7 +1047,7 @@
     </div>
 </div>
 
-<script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}">
 document.addEventListener('DOMContentLoaded', function () {
     const batchReleaseModal = document.getElementById('batchReleaseModal');
     const openBatchReleaseModal = document.getElementById('openBatchReleaseModal');

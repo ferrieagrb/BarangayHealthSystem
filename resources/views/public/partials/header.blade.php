@@ -41,4 +41,4 @@
 
 <div class="mobile-nav-backdrop" aria-hidden="true" hidden></div>
 
-<script src="{{ asset('js/public/partials/header-inline-1.js') }}?v={{ filemtime(public_path('js/public/partials/header-inline-1.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/public/partials/header-inline-1.js') }}?v={{ filemtime(public_path('js/public/partials/header-inline-1.js')) }}"></script>

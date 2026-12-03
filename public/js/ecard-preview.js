@@ -1,5 +1,6 @@
 (function () {
     var style = document.createElement('style');
+    style.nonce = document.querySelector('meta[name="csp-nonce"]')?.content || '';
     style.textContent =
         '.ecard-preview-overlay{position:fixed;top:0;left:0;right:0;bottom:0;width:100vw;height:100vh;height:100dvh;box-sizing:border-box;z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.82);cursor:zoom-out;animation:ecardPreviewIn .16s ease-out}' +
         '.ecard-preview-stage{position:relative;max-width:calc(100vw - 32px);max-height:calc(100vh - 32px);cursor:default;box-shadow:0 24px 70px rgba(0,0,0,.5);border-radius:14px;overflow:hidden}' +

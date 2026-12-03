@@ -9,6 +9,7 @@ function printCitizenSection(section) {
     }
 
     citizenPrintPageRule = document.createElement('style');
+    citizenPrintPageRule.nonce = document.querySelector('meta[name="csp-nonce"]')?.content || '';
     citizenPrintPageRule.id = 'citizen-print-page-size';
     citizenPrintPageRule.textContent = section === 'id'
         ? '@page { size: auto; margin: 10mm; }'

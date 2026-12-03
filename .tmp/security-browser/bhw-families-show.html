@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-dark" data-theme="dark" data-font="normal">
+<head>
+<meta name="csp-nonce" content="C/xXaJRjzLBTFkwyn9fntg4G43Ng96K4zsUoeu/xKaY=">
+<script nonce="C/xXaJRjzLBTFkwyn9fntg4G43Ng96K4zsUoeu/xKaY=" src="http://localhost/js/security-runtime.js?v=1796288753"></script>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="http://localhost/css/layout.css?v=1794328027">
+    <link rel="stylesheet" href="http://localhost/css/bhw/home.css">
+    <script nonce="C/xXaJRjzLBTFkwyn9fntg4G43Ng96K4zsUoeu/xKaY=" src="http://localhost/js/ui-motion.js" defer></script>
+
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" integrity="sha384-42kyIPf7HDYLkGffmxDhSx/3Z/53wGBs3nD6wEFxsbeDc7rMO6mkYbkAcpRsnMU2" crossorigin="anonymous" rel='stylesheet'>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="any" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+<link rel="shortcut icon" type="image/png" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+<link rel="apple-touch-icon" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+    <link rel="manifest" href="http://localhost/manifest.webmanifest?v=1795566236">
+<meta name="theme-color" content="#173b82">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="BHEAMS">
+
+    <style nonce="C/xXaJRjzLBTFkwyn9fntg4G43Ng96K4zsUoeu/xKaY=">
+        /* CSS para sa pantay at maayos na alignment ng sidebar icons at text */
+        .sidebar ul li a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            white-space: nowrap;
+        }
+        .sidebar ul li a i {
+            font-size: 20px;
+            min-width: 25px;
+            text-align: center;
+        }
+        .sidebar ul li .logout-form button {
+            gap: 12px;
+        }
+        .sidebar ul li .logout-form button i {
+            font-size: 20px;
+            width: 40px;
+            min-width: 25px;
+        }
+        .sidebar .nav-dropdown-toggle {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            width: 100%;
+            height: 60px;
+            gap: 12px;
+            padding: 0 25px;
+            border: 0;
+            background: transparent;
+            color: #fff;
+            cursor: pointer;
+            font: inherit;
+            white-space: nowrap;
+        }
+        .sidebar .nav-dropdown-toggle i:first-child { display: flex; align-items: center; justify-content: center; width: 40px; min-width: 40px; font-size: 22px; text-align: center; }
+        .sidebar .nav-dropdown-toggle .nav-item { opacity: 1; transform: translateX(0); }
+        .sidebar .nav-dropdown-toggle .nav-chevron { margin-left: auto; font-size: 16px; transition: transform 0.24s ease; }
+        .sidebar .nav-dropdown.is-open .nav-dropdown-toggle .nav-chevron { transform: rotate(180deg); }
+        .sidebar ul li:has(.nav-dropdown.is-open) { height: auto; }
+        .sidebar .nav-dropdown-menu { position: static; display: block; width: 100%; max-height: 0; overflow: hidden; padding: 0 0 0 65px; background: #3e5894; border: 0; border-radius: 0; box-shadow: none; opacity: 0; transform: translateY(-6px); transition: max-height 0.28s ease, padding 0.28s ease, opacity 0.2s ease, transform 0.28s ease; }
+        .sidebar .nav-dropdown.is-open .nav-dropdown-menu { max-height: 96px; padding: 4px 0 8px 65px; opacity: 1; transform: translateY(0); }
+        .sidebar .nav-dropdown-menu a { height: 40px; padding: 0 12px; gap: 12px; color: #fff; background: #3e5894; border-radius: 6px; font-size: 13px; }
+        .sidebar .nav-dropdown-menu a:hover { background: #334b82; color: #fff; }
+        .sidebar .nav-dropdown-menu a i { width: 25px; min-width: 25px; font-size: 19px; color: #fff; }
+        .sidebar.collapsed .nav-dropdown-toggle { justify-content: center; padding: 0; }
+        .sidebar.collapsed .nav-dropdown-toggle .nav-item,
+        .sidebar.collapsed .nav-dropdown-toggle .nav-chevron { display: none; }
+        .sidebar.collapsed .nav-dropdown-menu { position: absolute; top: 0; left: 80px; width: 220px; max-height: 0; padding: 0 8px; background: #fff; border: 1px solid #dce4ee; border-radius: 8px; box-shadow: 0 8px 18px rgba(15,23,42,.18); }
+        .sidebar.collapsed .nav-dropdown.is-open .nav-dropdown-menu { max-height: 96px; padding: 6px 8px; }
+        .sidebar.collapsed .nav-dropdown-menu a { color: #334155; background: #fff; }
+        .sidebar.collapsed .nav-dropdown-menu a:hover { background: #eff6ff; color: #173b82; }
+        .sidebar.collapsed .nav-dropdown-menu a i { color: #334155; }
+    </style>
+
+    <link rel="stylesheet" href="http://localhost/css/bhw/shared-ui.css">
+<link rel="stylesheet" href="http://localhost/css/bhw/families.css?v=1795566236">
+<link rel="stylesheet" href="http://localhost/css/bhw/management-overview.css?v=1795566236">
+<script nonce="C/xXaJRjzLBTFkwyn9fntg4G43Ng96K4zsUoeu/xKaY=" src="http://localhost/vendor/apexcharts.min.js" integrity="sha384-cJlvWpbmoXz6e0KOjuGvRvPAmpbT2/pv/487Wnp9XYCilJSYY343+MEW4+Ivil2k" crossorigin="anonymous" defer></script>
+<script nonce="C/xXaJRjzLBTFkwyn9fntg4G43Ng96K4zsUoeu/xKaY=" src="http://localhost/js/bhw/management-overview.js?v=1795566236" defer></script>
+    <link rel="stylesheet" href="http://localhost/css/theme.css?v=1796269052">
+<link rel="stylesheet" href="http://localhost/css/form-layout.css?v=1794971906">
+<script nonce="C/xXaJRjzLBTFkwyn9fntg4G43Ng96K4zsUoeu/xKaY=" src="http://localhost/js/appearance.js?v=1794971906" defer></script>
+<link rel="stylesheet" href="http://localhost/css/pagination.css?v=1794061109">
+<script nonce="C/xXaJRjzLBTFkwyn9fntg4G43Ng96K4zsUoeu/xKaY=" src="http://localhost/js/pagination.js?v=1794061109" defer></script>
+<script nonce="C/xXaJRjzLBTFkwyn9fntg4G43Ng96K4zsUoeu/xKaY=" src="http://localhost/js/input-autocomplete.js"></script>
+<script nonce="C/xXaJRjzLBTFkwyn9fntg4G43Ng96K4zsUoeu/xKaY=" type="application/json" data-input-capitalization>{"title":["Citizen_FName","Citizen_MName","Citizen_LName","first_name","middle_name","last_name","family_name","address","referred_by","supplier"],"words":["name","title","batch_title","description","details","comments","notes","requests_for","location","venue","diagnosis","medicine_name","vaccine_name","treatment_given","medication_given","self_medication","maintenance_schedule"],"preserve_words":["mg","mcg","\u00b5g","g","kg","ml","mL","L","mm","cm","mmol","mmHg","bpm","pH","mEq","IU"]}</script>
+<script nonce="C/xXaJRjzLBTFkwyn9fntg4G43Ng96K4zsUoeu/xKaY=" src="http://localhost/js/input-capitalization.js?v=1795056283" defer></script>
+<link rel="stylesheet" href="http://localhost/css/action-controls.css">
+<script nonce="C/xXaJRjzLBTFkwyn9fntg4G43Ng96K4zsUoeu/xKaY=" src="http://localhost/js/button-actions.js?v=1795919305" defer></script>
+    <meta name="medical-terminology-search-url" content="http://localhost/medical-terminology/search">
+<meta name="csrf-token" content="VNKheAaNYH0potFzVLs4YHwAkWogNi7uEj1UPoU3">
+<link rel="stylesheet" href="http://localhost/css/bhw/medical-autocomplete.css?v=1794061109">
+<script nonce="C/xXaJRjzLBTFkwyn9fntg4G43Ng96K4zsUoeu/xKaY=" src="http://localhost/js/medical-autocomplete.js?v=1794629070" defer></script>
+    <link rel="stylesheet" href="http://localhost/css/bhw/sidebar.css?v=1793755559">
+    <link rel="stylesheet" href="http://localhost/css/bhw/mobile.css" media="screen and (max-width: 768px)">
+    <link rel="stylesheet" href="http://localhost/css/sidebar-scroll.css?v=1794629070">
+    <script nonce="C/xXaJRjzLBTFkwyn9fntg4G43Ng96K4zsUoeu/xKaY=" src="http://localhost/js/bhw-mobile.js" defer></script>
+    <script nonce="C/xXaJRjzLBTFkwyn9fntg4G43Ng96K4zsUoeu/xKaY=" src="http://localhost/js/sidebar-navigation.js?v=1793755559" defer></script>
+    <link rel="stylesheet" href="http://localhost/css/typography.css?v=1796269052">
+</head>
+<body data-appearance-role="bhw" class="theme-dark font-normal">
+<link rel="stylesheet" href="http://localhost/css/global-loader.css?v=1795566236">
+<div id="global-loader" class="active gl-boot" role="status" aria-live="polite">
+    <div class="logo-spinner-wrapper">
+        <div class="spinner-ring-blue"></div>
+        <div class="spinner-ring-white"></div>
+        <img src="http://localhost/images/barangay-amuyong.png" alt="" class="spinner-logo">
+    </div>
+    <span class="loader-status-text">Loading...</span>
+</div>
+<script nonce="C/xXaJRjzLBTFkwyn9fntg4G43Ng96K4zsUoeu/xKaY=" src="http://localhost/js/global-loader.js?v=1795566236"></script>
+
+    <div class="dashboard">
+
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="bhwSidebar" role="navigation" aria-label="Primary navigation" tabindex="0" style="display: flex; flex-direction: column; height: 100vh;">
+        
+        <div class="top sidebar-header">
+            <a class="sidebar-brand" href="/home" aria-label="BHEAMS home">
+                <img src="http://localhost/images/barangay-amuyong.png" alt="">
+                <span>BHEAMS</span>
+            </a>
+            <button type="button" class="topbutton sidebar-toggle" aria-label="Toggle sidebar" aria-controls="bhwSidebar" aria-expanded="true">
+                <i class="bx bx-chevron-left" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <!-- MAIN NAVIGATION LINKS -->
+        <div class="sidebar-nav" tabindex="0" aria-label="Navigation links">
+        <ul style="flex-grow: 1; list-style: none; padding: 0; margin: 0;">
+            <li>
+                <a href="/home">
+                    <i class="bx bx-home"></i>
+                    <span class="nav-item">Home</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/citizenlist">
+                    <i class="bx bx-user"></i>
+                    <span class="nav-item">Citizen</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/bhw/families">
+                    <i class="bx bx-group"></i>
+                    <span class="nav-item">Families</span>
+                </a>
+            </li>
+
+            
+            <li>
+                <a href="/supplies">
+                    <i class="bx bx-package"></i>
+                    <span class="nav-item">Supplies</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/calendar">
+                    <i class="bx bx-calendar"></i>
+                    <span class="nav-item">Calendar</span>
+                </a>
+            </li>
+
+            
+            <li>
+                <a href="/referrals">
+                    <i class="bx bx-export"></i>
+                    <span class="nav-item">Referrals</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/announcements">
+                    <i class="bx bxs-megaphone"></i>
+                    <span class="nav-item">Announcements</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/qr-scanner">
+                    <i class="bx bx-scan"></i>
+                    <span class="nav-item">QR Checker</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost/archive">
+                    <i class="bx bx-archive"></i>
+                    <span class="nav-item">Archive</span>
+                </a>
+            </li>
+        </ul>
+        </div>
+
+        <div class="sidebar-bottom" style="margin-top: auto; border-top: 1px solid rgba(255,255,255,0.1);">
+            <ul style="list-style: none; padding: 0; margin: 0;">
+                <li>
+                    <a href="/settings">
+                        <i class="bx bx-cog"></i>
+                        <span class="nav-item">Settings</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-account">
+    <span class="sidebar-avatar" aria-hidden="true">
+        <i class="bx bx-user"></i>
+    </span>
+    <span class="sidebar-account-copy">
+        <span class="sidebar-account-name">Bhw Theme Test</span>
+        <span class="sidebar-account-role">BHW User</span>
+    </span>
+    <form method="POST" action="http://localhost/logout" class="logout-form sidebar-account-logout" data-no-loader="true">
+        <input type="hidden" name="_token" value="VNKheAaNYH0potFzVLs4YHwAkWogNi7uEj1UPoU3" autocomplete="off">        <button type="submit" aria-label="Log out" title="Log out">
+            <i class="bx bx-log-out" aria-hidden="true"></i>
+        </button>
+    </form>
+</div>
+        </div>
+
+    </div>
+
+    <!-- MAIN -->
+    <div class="main-content">
+        <div class="top-bar" id="accountHeader">
+            <div class="header-user" style="margin-left:auto; font-weight:500; color:#334155;">Bhw Theme Test</div>
+        </div>
+        <div class="family-container bhw-families-page">
+            
+    <header class="family-page-header management-page-header">
+        <div>
+            <h1>Family Management</h1>
+            <p>Manage barangay family records, citizen associations, and purok subgroup assignments.</p>
+        </div>
+            </header>
+
+    <section class="family-overview management-overview" aria-label="Family overview">
+        <div class="family-summary-grid summary-cards">
+                        <article class="family-summary-card summary-card">
+                <span>Total Families</span>
+                <strong>0</strong>
+                <small>Registered households</small>
+            </article>
+                        <article class="family-summary-card summary-card">
+                <span>Family Members</span>
+                <strong>0</strong>
+                <small>Citizens assigned to households</small>
+            </article>
+                        <article class="family-summary-card summary-card">
+                <span>With Family Head</span>
+                <strong>0</strong>
+                <small>Households with an assigned head</small>
+            </article>
+                        <article class="family-summary-card summary-card">
+                <span>New Families</span>
+                <strong>0</strong>
+                <small>Registered in the last 14 days</small>
+            </article>
+                    </div>
+        <article class="family-chart-card chart-card">
+            <div class="chart-header">
+                <h3>Families by subgroup</h3>
+                <p>All households in your assigned areas &middot; independent of list filters</p>
+            </div>
+                        <div class="management-chart-scroll">
+                <div id="familiesApexChart" data-overview-chart data-chart-labels="[]" data-chart-values="[]" role="img" aria-label="Families by subgroup">
+                    <p class="management-chart-empty">No registered families yet.</p>                </div>
+            </div>
+        </article>
+    </section>
+
+    <form class="family-filter-toolbar" method="GET" action="http://localhost/bhw/families" id="familySearchForm">
+        <label class="family-field"><span>Search citizen</span>
+            <input type="search" name="search" value="" id="familySearchInput" class="form-control" placeholder="Search citizen name to find their family" autocomplete="off">
+        </label>
+        <label class="family-field"><span>Purok / subgroup</span>
+            <select name="subgroup_id" class="form-control" data-csp-action="requestSubmitForm" data-csp-event="change">
+                <option value="">All assigned subgroups</option>
+                                <optgroup label="Purok 1">
+                                        <option value="1" >Subgroup A</option>
+                                    </optgroup>
+                            </select>
+        </label>
+        <button type="submit" class="btn btn-primary">Apply Filters</button>
+        <a href="http://localhost/bhw/families" class="btn btn-secondary">Reset</a>
+    </form>
+
+    <!-- Register Family Dialog Trigger -->
+    
+    <!-- Registered Families Table -->
+    <div class="card family-card family-registry-card">
+        <div class="family-list-heading">
+            <div>
+                <h2>Registered Families</h2>
+                <p>Showing all registered households and assigned citizens.</p>
+                <p class="family-filter-notice" id="familyFilterNotice"  hidden ></p>
+            </div>
+        </div>
+        <div class="family-table-wrap"><table class="family-table">
+            <thead>
+                <tr>
+                    <th>Family ID</th>
+                    <th>Family Name</th>
+                    <th>Family Head</th>
+                    <th>Purok & Subgroup</th>
+                    <th>Family Members</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="familiesTableBody">
+                                    <tr>
+                        <td colspan="6" style="text-align: center; color: #7f8c8d; font-style: italic;">No families found.</td>
+                    </tr>
+                            </tbody>
+        </table></div>
+
+        <div class="citizen-pagination">
+            
+        </div>
+    </div>
+</div>
+
+<!-- MAIN FAMILY MANAGEMENT MODAL -->
+<dialog id="familyModal" class="family-modal family-management-modal" aria-labelledby="modalTitle">
+    <div class="modal-header family-management-header">
+        <div class="family-modal-title-wrap">
+            <span class="family-modal-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10Z"/><path d="M7 11h.01M17 11h.01"/></svg>
+            </span>
+            <div>
+                <h3 id="modalTitle">Manage Family</h3>
+                <p>Household details &amp; member directory</p>
+            </div>
+        </div>
+        <button type="button" class="modal-close-button" data-csp-action="closeFamilyModal" aria-label="Close family details" data-ui-action="secondary">&times;</button>
+    </div>
+
+    <div class="modal-body family-management-body">
+        <!-- Edit Family Details -->
+        <form id="editFamilyForm" method="POST" class="family-edit-form">
+            <input type="hidden" name="_token" value="VNKheAaNYH0potFzVLs4YHwAkWogNi7uEj1UPoU3" autocomplete="off">            <input type="hidden" name="_method" value="PUT">            <h4>Edit Family Details</h4>
+            <div class="form-row family-edit-row">
+                <label class="family-field">
+                    <span>Family Name</span>
+                    <input type="text" name="family_name" id="modalFamilyName" class="form-control" placeholder="Family Name" required>
+                </label>
+                <label class="family-field">
+                    <span>Purok &amp; Subgroup</span>
+                    <span class="family-select-trigger">
+                        <input type="hidden" name="subgroup_id" id="modalSubgroupId" required>
+                        <input type="text" id="modalSubgroupDisplay" class="form-control" placeholder="-- Select Purok / Subgroup --" readonly data-csp-action="openSubgroupPicker" data-csp-arg="modal" required aria-label="Select Purok or subgroup">
+                        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg>
+                    </span>
+                </label>
+                            </div>
+        </form>
+
+        <hr class="family-modal-divider">
+
+        <!-- Add Citizen to Family -->
+        <section class="family-member-add-section">
+            <div class="family-section-heading">
+                <h4>Add Family Member</h4>
+            </div>
+            <form id="addMemberForm" method="POST">
+                <input type="hidden" name="_token" value="VNKheAaNYH0potFzVLs4YHwAkWogNi7uEj1UPoU3" autocomplete="off">                <div class="form-row add-member-row">
+                    <input type="hidden" name="citizen_id" id="selectedCitizenId" required>
+                    <label class="family-field member-select-field">
+                        <span class="visually-hidden">Selected unassigned citizen</span>
+                        <span class="family-select-trigger">
+                            <input type="text" id="selectedCitizenDisplay" class="form-control" placeholder="-- Select Unassigned Citizen --" readonly data-csp-action="openCitizenPicker" aria-label="Select unassigned citizen">
+                            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg>
+                        </span>
+                    </label>
+                                        <span class="read-only-note">View only</span>
+                                    </div>
+            </form>
+        </section>
+
+        <hr class="family-modal-divider">
+
+        <!-- Current Members -->
+        <section class="family-current-members">
+            <div class="family-section-heading">
+                <h4>Current Members</h4>
+                <span class="family-count-badge" id="modalMemberCount">0 member(s)</span>
+            </div>
+            <div class="modal-table-wrap">
+                <table class="family-members-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Role</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="modalMembersList">
+                        <tr><td colspan="4" class="empty-members-message">No members added to this family yet.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+    <div class="modal-footer family-management-footer">
+                <button type="button" class="btn btn-secondary" data-csp-action="closeFamilyModal" data-ui-action="secondary">Close</button>
+    </div>
+</dialog>
+
+<!-- SECONDARY CITIZEN PICKER MODAL (Paginated & Searchable) -->
+<dialog id="citizenPickerModal" class="family-modal" style="max-width: 600px;">
+    <div class="modal-header">
+        <h3 style="margin: 0;">Select Unassigned Citizen</h3>
+        <button type="button" data-csp-action="closeCitizenPicker" style="background: none; border: none; font-size: 20px; cursor: pointer; color: #7f8c8d;" data-ui-action="secondary">&times;</button>
+    </div>
+    <div class="modal-body">
+        <input type="text" id="citizenSearch" class="form-control" placeholder="Search by name..." style="width: 100%; margin-bottom: 15px;" data-csp-action="filterCitizens" data-csp-event="input">
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th style="text-align: right;">Action</th>
+                </tr>
+            </thead>
+            <tbody id="pickerTableBody">
+                <!-- Populated via JS pagination -->
+            </tbody>
+        </table>
+
+        <div class="pagination-controls">
+            <button type="button" class="btn btn-secondary" id="prevPageBtn" data-csp-action="changeCitizenPage" data-csp-arg="-1" data-ui-action="secondary">Previous</button>
+            <span id="citizenPageInfo" style="font-size: 14px; color: #555;">Page 1 of 1</span>
+            <button type="button" class="btn btn-secondary" id="nextPageBtn" data-csp-action="changeCitizenPage" data-csp-arg="1" data-ui-action="secondary">Next</button>
+        </div>
+    </div>
+</dialog>
+
+<!-- SUBGROUP PICKER / PUROK BROWSER -->
+<dialog id="subgroupPickerModal" class="family-modal subgroup-picker-modal" aria-labelledby="subgroupPickerTitle">
+    <div class="modal-header">
+        <h3 id="subgroupPickerTitle">Barangay Purok Subgroups</h3>
+        <button type="button" class="modal-close-button" data-csp-action="closeSubgroupPicker" aria-label="Close purok list" data-ui-action="secondary">&times;</button>
+    </div>
+    <div class="modal-body subgroup-picker-body">
+        <p id="subgroupPickerDescription" class="subgroup-picker-description">Select a purok to view details or filter family registry records:</p>
+        <input type="text" id="subgroupSearch" class="form-control subgroup-search-input" placeholder="Search purok or subgroup..." data-csp-action="filterSubgroups" data-csp-event="input" aria-label="Search purok or subgroup">
+        <div id="subgroupPickerList" class="subgroup-picker-list" aria-live="polite"></div>
+        <div class="pagination-controls subgroup-pagination" id="subgroupPagination">
+            <button type="button" class="btn btn-secondary" id="prevSubgroupPageBtn" data-csp-action="changeSubgroupPage" data-csp-arg="-1" data-ui-action="secondary">Previous</button>
+            <span id="subgroupPageInfo">Page 1 of 1</span>
+            <button type="button" class="btn btn-secondary" id="nextSubgroupPageBtn" data-csp-action="changeSubgroupPage" data-csp-arg="1" data-ui-action="secondary">Next</button>
+        </div>
+    </div>
+    <div class="modal-footer subgroup-picker-footer">
+        <button type="button" class="btn btn-link" id="resetFamilyFilterButton" data-csp-action="resetFamilySubgroupFilter" data-ui-action="reset">Reset Filter (Show All)</button>
+        <button type="button" class="btn btn-secondary" data-csp-action="closeSubgroupPicker" data-ui-action="secondary">Close</button>
+    </div>
+</dialog>
+
+<!-- Modal Controller Script -->
+<script nonce="C/xXaJRjzLBTFkwyn9fntg4G43Ng96K4zsUoeu/xKaY=">
+    // Flatten puroks and subgroups into a clean searchable array for the picker
+    const rawPuroks = JSON.parse('[{\u0022name\u0022:\u0022Purok 1\u0022,\u0022description\u0022:\u0022Sample area\u0022,\u0022id\u0022:1,\u0022families_count\u0022:0,\u0022subgroups_count\u0022:1,\u0022purge_citizens_count\u0022:0,\u0022subgroups\u0022:[{\u0022name\u0022:\u0022Subgroup A\u0022,\u0022purok_id\u0022:1,\u0022id\u0022:1,\u0022families_count\u0022:0,\u0022purge_citizens_count\u0022:0,\u0022purok\u0022:{\u0022name\u0022:\u0022Purok 1\u0022,\u0022description\u0022:\u0022Sample area\u0022,\u0022id\u0022:1,\u0022families_count\u0022:0,\u0022subgroups_count\u0022:1,\u0022purge_citizens_count\u0022:0},\u0022bhws\u0022:[{\u0022name\u0022:\u0022Bhw Theme Test\u0022,\u0022email\u0022:\u0022bhw-0@example.test\u0022,\u0022role\u0022:\u0022bhw\u0022,\u0022theme\u0022:\u0022light\u0022,\u0022font_size\u0022:\u0022normal\u0022,\u0022must_change_password\u0022:false,\u0022updated_at\u0022:\u00222026-12-03T22:14:52.000000Z\u0022,\u0022created_at\u0022:\u00222026-12-03T22:14:52.000000Z\u0022,\u0022id\u0022:1}]}]}]');
+    let flattenedSubgroups = [];
+    rawPuroks.forEach(purok => {
+        if (purok.subgroups && purok.subgroups.length > 0) {
+            purok.subgroups.forEach(sub => {
+                flattenedSubgroups.push({
+                    id: sub.id,
+                    purokName: purok.name,
+                    subgroupName: sub.name,
+                    displayName: `${purok.name} (${sub.name})`
+                });
+            });
+        }
+    });
+
+    let currentSubgroupTarget = 'register'; // 'register' or 'modal'
+    let currentSubgroupPage = 1;
+    const subgroupPageSize = 10; // Paginate after 10 items
+    let filteredSubgroups = [...flattenedSubgroups];
+
+    // Citizen data arrays
+    const allAvailableCitizens = [];
+    let currentCitizenPage = 1;
+    const citizenPageSize = 5;
+    let filteredCitizens = [...allAvailableCitizens];
+
+    function citizenFullName(citizen) {
+        return [citizen.Citizen_FName, citizen.Citizen_MName, citizen.Citizen_LName]
+            .filter(Boolean)
+            .join(' ');
+    }
+
+    function selectedRegistrationCitizenIds() {
+        return new Set(
+            [...document.querySelectorAll('#registerFamilyMemberFields .family-citizen-id')]
+                .map(input => input.value)
+                .filter(Boolean)
+        );
+    }
+
+    function renderRegistrationCitizenSuggestions(row) {
+        const searchInput = row.querySelector('.family-citizen-search');
+        const suggestions = row.querySelector('.family-citizen-suggestions');
+        const subgroupId = document.getElementById('registerSubgroupId').value;
+        const query = searchInput.value.trim().toLocaleLowerCase();
+        const currentId = row.querySelector('.family-citizen-id').value;
+        const selectedIds = selectedRegistrationCitizenIds();
+        selectedIds.delete(currentId);
+
+        suggestions.replaceChildren();
+        if (!query) {
+            suggestions.hidden = true;
+            return;
+        }
+
+        const matches = allAvailableCitizens
+            .filter(citizen => citizen.subgroup_id && (!subgroupId || String(citizen.subgroup_id) === String(subgroupId)))
+            .filter(citizen => !selectedIds.has(String(citizen.id)))
+            .filter(citizen => citizenFullName(citizen).toLocaleLowerCase().includes(query))
+            .slice(0, 8);
+
+        if (matches.length === 0) {
+            const empty = document.createElement('span');
+            empty.className = 'family-citizen-suggestion-empty';
+            empty.textContent = 'No available citizens found.';
+            suggestions.appendChild(empty);
+        } else {
+            matches.forEach(citizen => {
+                const option = document.createElement('button');
+                option.type = 'button';
+                option.className = 'family-citizen-suggestion';
+                option.setAttribute('role', 'option');
+                option.textContent = citizenFullName(citizen);
+                option.addEventListener('click', () => {
+                    document.getElementById('registerSubgroupId').value = citizen.subgroup_id;
+                    row.querySelector('.family-citizen-id').value = citizen.id;
+                    searchInput.value = citizenFullName(citizen);
+                    searchInput.setCustomValidity('');
+                    suggestions.hidden = true;
+                });
+                suggestions.appendChild(option);
+            });
+        }
+
+        suggestions.hidden = false;
+    }
+
+    function initializeRegistrationCitizenRow(row) {
+        const searchInput = row.querySelector('.family-citizen-search');
+        const citizenId = row.querySelector('.family-citizen-id');
+        const suggestions = row.querySelector('.family-citizen-suggestions');
+
+        searchInput.addEventListener('input', () => {
+            if (row === row.parentElement.firstElementChild) {
+                document.getElementById('registerSubgroupId').value = '';
+                row.parentElement.querySelectorAll('[data-citizen-row]:not(:first-child)').forEach(other => other.remove());
+            }
+            citizenId.value = '';
+            searchInput.setCustomValidity('');
+            renderRegistrationCitizenSuggestions(row);
+        });
+        searchInput.addEventListener('focus', () => renderRegistrationCitizenSuggestions(row));
+        searchInput.addEventListener('keydown', event => {
+            if (event.key === 'Escape') suggestions.hidden = true;
+        });
+
+        const removeButton = row.querySelector('.family-remove-member-button');
+        if (removeButton) {
+            removeButton.addEventListener('click', () => {
+                row.remove();
+            });
+        }
+    }
+
+    function initializeFamilyRegistration() {
+        const form = document.getElementById('registerFamilyForm');
+        if (!form) return;
+
+        const subgroupSelect = document.getElementById('registerSubgroupId');
+        const memberFields = document.getElementById('registerFamilyMemberFields');
+        const addButton = document.getElementById('addFamilyMemberField');
+        const firstRow = memberFields.querySelector('[data-citizen-row]');
+
+        initializeRegistrationCitizenRow(firstRow);
+        firstRow.querySelector('.family-citizen-search').disabled = false;
+        addButton.disabled = false;
+
+        subgroupSelect.addEventListener('change', () => {
+            memberFields.querySelectorAll('[data-citizen-row]:not(:first-child)').forEach(row => row.remove());
+            const searchInput = firstRow.querySelector('.family-citizen-search');
+            searchInput.value = '';
+            searchInput.disabled = !subgroupSelect.value;
+            searchInput.placeholder = subgroupSelect.value ? 'Search by citizen name...' : 'Select a Purok / Subgroup first';
+            firstRow.querySelector('.family-citizen-id').value = '';
+            firstRow.querySelector('.family-citizen-suggestions').hidden = true;
+            addButton.disabled = !subgroupSelect.value;
+        });
+
+        addButton.addEventListener('click', () => {
+            const row = document.createElement('div');
+            row.className = 'family-member-input-row';
+            row.dataset.citizenRow = '';
+            row.innerHTML = `
+                <label class="family-field">
+                    <span>Search Citizen</span>
+                    <span class="family-citizen-search-wrap">
+                        <input type="search" class="form-control family-citizen-search" placeholder="Search by citizen name..." autocomplete="off" required>
+                        <input type="hidden" name="citizen_ids[]" class="family-citizen-id">
+                        <span class="family-citizen-suggestions" role="listbox" hidden></span>
+                    </span>
+                </label>
+                <button type="button" class="btn btn-secondary family-remove-member-button" aria-label="Remove citizen field" data-ui-action="secondary">Remove</button>
+            `;
+            memberFields.appendChild(row);
+            initializeRegistrationCitizenRow(row);
+            row.querySelector('.family-citizen-search').focus();
+        });
+
+        form.addEventListener('submit', event => {
+            const incompleteRow = [...memberFields.querySelectorAll('[data-citizen-row]')]
+                .find(row => !row.querySelector('.family-citizen-id').value);
+            if (incompleteRow) {
+                const searchInput = incompleteRow.querySelector('.family-citizen-search');
+                searchInput.setCustomValidity('Select a citizen from the search results.');
+                searchInput.reportValidity();
+                event.preventDefault();
+                return;
+            }
+
+            if (new Set([...memberFields.querySelectorAll('.family-citizen-id')].map(input => input.value)).size
+                !== memberFields.querySelectorAll('.family-citizen-id').length) {
+                event.preventDefault();
+            }
+        });
+
+        document.addEventListener('click', event => {
+            if (!memberFields.contains(event.target)) {
+                memberFields.querySelectorAll('.family-citizen-suggestions').forEach(list => {
+                    list.hidden = true;
+                });
+            }
+        });
+    }
+
+    function openFamilyRegistrationModal() {
+        const modal = document.getElementById('familyRegistrationModal');
+        if (!modal || modal.open) return;
+        modal.showModal();
+        modal.querySelector('.family-citizen-search').focus();
+    }
+
+    function closeFamilyRegistrationModal() {
+        document.getElementById('familyRegistrationModal')?.close();
+    }
+
+    function openFamilyModal(button) {
+        const family = JSON.parse(button.getAttribute('data-family'));
+        const modal = document.getElementById('familyModal');
+        
+        document.getElementById('modalTitle').textContent = `${family.family_code} · ${family.family_name}`;
+        document.getElementById('modalMemberCount').textContent = `${(family.members || []).length} member(s)`;
+        document.getElementById('modalFamilyName').value = family.family_name;
+        
+        // Set existing subgroup values for edit modal
+        document.getElementById('modalSubgroupId').value = family.subgroup_id || '';
+        const foundSub = flattenedSubgroups.find(s => s.id == family.subgroup_id);
+        document.getElementById('modalSubgroupDisplay').value = foundSub ? foundSub.displayName : '';
+
+        // Reset selected citizen inputs
+        document.getElementById('selectedCitizenId').value = '';
+        document.getElementById('selectedCitizenDisplay').value = '';
+
+        document.getElementById('editFamilyForm').action = `/bhw/families/${family.id}`;
+        const archiveFamilyForm = document.getElementById('archiveFamilyForm');
+        if (archiveFamilyForm) archiveFamilyForm.action = `/bhw/families/${family.id}`;
+        document.getElementById('addMemberForm').action = `/bhw/families/${family.id}/members`;
+
+        const membersListContainer = document.getElementById('modalMembersList');
+        membersListContainer.innerHTML = '';
+
+        if (family.members && family.members.length > 0) {
+            family.members.forEach(member => {
+                const tr = document.createElement('tr');
+                const nameCell = document.createElement('td');
+                nameCell.textContent = `${member.Citizen_FName} ${member.Citizen_LName}`;
+                const ageCell = document.createElement('td');
+                ageCell.textContent = member.Citizen_Age ?? 'N/A';
+                const roleCell = document.createElement('td');
+                const isHead = String(family.head_id) === String(member.id);
+                roleCell.textContent = isHead ? 'Family Head' : 'Member';
+                if (isHead) roleCell.style.fontWeight = '600';
+                const actionCell = document.createElement('td');
+                const memberActions = document.createElement('div');
+                memberActions.className = 'member-actions';
+                actionCell.appendChild(memberActions);
+                const form = document.createElement('form');
+                form.action = `/bhw/families/members/${member.id}`;
+                form.method = 'POST';
+                form.dataset.confirmMessage = 'Remove citizen from family?';
+
+                const csrfInput = document.createElement('input');
+                csrfInput.type = 'hidden';
+                csrfInput.name = '_token';
+                csrfInput.value = "VNKheAaNYH0potFzVLs4YHwAkWogNi7uEj1UPoU3";
+                const methodInput = document.createElement('input');
+                methodInput.type = 'hidden';
+                methodInput.name = '_method';
+                methodInput.value = 'DELETE';
+                form.append(csrfInput, methodInput);
+
+                                const readOnly = document.createElement('span');
+                readOnly.style.cssText = 'color: #6b7280; font-size: 0.85rem;';
+                readOnly.textContent = '-';
+                form.appendChild(readOnly);
+                
+                memberActions.appendChild(form);
+                tr.append(nameCell, ageCell, roleCell, actionCell);
+                membersListContainer.appendChild(tr);
+            });
+        } else {
+            membersListContainer.innerHTML = `
+                <tr>
+                    <td colspan="4" class="empty-members-message">No members added to this family yet.</td>
+                </tr>
+            `;
+        }
+
+        modal.showModal();
+    }
+
+    function closeFamilyModal() {
+        document.getElementById('familyModal').close();
+    }
+
+    // Subgroup picker and the top-level Purok browser.
+    function openSubgroupPicker(target) {
+        currentSubgroupTarget = target;
+        filteredSubgroups = [...flattenedSubgroups];
+        currentSubgroupPage = 1;
+
+        const isBrowseMode = target === 'browse';
+        document.getElementById('subgroupPickerTitle').textContent = isBrowseMode
+            ? 'Barangay Purok Subgroups'
+            : 'Select Purok / Subgroup';
+        document.getElementById('subgroupPickerDescription').textContent = isBrowseMode
+            ? 'Select a purok to view details or filter family registry records:'
+            : 'Choose a purok subgroup to assign to this family record:';
+        document.getElementById('subgroupSearch').value = '';
+        document.getElementById('subgroupSearch').hidden = isBrowseMode;
+        document.getElementById('subgroupPagination').hidden = isBrowseMode;
+        document.getElementById('resetFamilyFilterButton').hidden = !isBrowseMode;
+        document.getElementById('subgroupPickerModal').classList.toggle('is-browse-mode', isBrowseMode);
+        renderSubgroupPickerTable();
+        document.getElementById('subgroupPickerModal').showModal();
+    }
+
+    function closeSubgroupPicker() {
+        document.getElementById('subgroupPickerModal').close();
+    }
+
+    function filterSubgroups() {
+        const query = document.getElementById('subgroupSearch').value.trim().toLowerCase();
+        filteredSubgroups = flattenedSubgroups.filter(s => s.displayName.toLowerCase().includes(query));
+        currentSubgroupPage = 1;
+        renderSubgroupPickerTable();
+    }
+
+    function getSubgroupHouseholdCount(subgroupId) {
+        return Number(subgroupFamilyCounts[subgroupId] || 0);
+    }
+
+    function renderSubgroupPickerTable() {
+        const list = document.getElementById('subgroupPickerList');
+        list.innerHTML = '';
+        const isBrowseMode = currentSubgroupTarget === 'browse';
+        const start = (currentSubgroupPage - 1) * subgroupPageSize;
+        const items = isBrowseMode ? filteredSubgroups : filteredSubgroups.slice(start, start + subgroupPageSize);
+
+        if (items.length) {
+            items.forEach(item => {
+                const option = document.createElement('button');
+                option.type = 'button';
+                option.className = 'subgroup-option';
+                option.dataset.uiAction = 'secondary';
+                option.setAttribute('aria-label', `${item.displayName}, ${getSubgroupHouseholdCount(item.id)} households`);
+
+                const name = document.createElement('span');
+                name.className = 'subgroup-option-name';
+                name.textContent = item.displayName;
+                const count = document.createElement('span');
+                count.className = 'subgroup-option-count';
+                const householdCount = getSubgroupHouseholdCount(item.id);
+                count.textContent = `${householdCount} household${householdCount === 1 ? '' : 's'}`;
+                option.append(name, count);
+
+                option.addEventListener('click', () => {
+                    if (isBrowseMode) {
+                        applyFamilySubgroupFilter(item.id, item.displayName);
+                        closeSubgroupPicker();
+                    } else {
+                        selectSubgroup(item.id, item.displayName);
+                    }
+                });
+                list.appendChild(option);
+            });
+        } else {
+            const empty = document.createElement('p');
+            empty.className = 'subgroup-empty-state';
+            empty.textContent = 'No puroks or subgroups found.';
+            list.appendChild(empty);
+        }
+
+        const totalPages = Math.ceil(filteredSubgroups.length / subgroupPageSize) || 1;
+        document.getElementById('subgroupPageInfo').textContent = `Page ${currentSubgroupPage} of ${totalPages}`;
+        document.getElementById('prevSubgroupPageBtn').disabled = currentSubgroupPage === 1;
+        document.getElementById('nextSubgroupPageBtn').disabled = currentSubgroupPage >= totalPages;
+        document.getElementById('subgroupPagination').hidden = isBrowseMode || filteredSubgroups.length <= subgroupPageSize;
+    }
+
+    function changeSubgroupPage(direction) {
+        const totalPages = Math.ceil(filteredSubgroups.length / subgroupPageSize) || 1;
+        currentSubgroupPage = Math.min(totalPages, Math.max(1, currentSubgroupPage + direction));
+        renderSubgroupPickerTable();
+    }
+
+    function selectSubgroup(id, displayName) {
+        if (currentSubgroupTarget === 'register') {
+            const subgroupSelect = document.getElementById('registerSubgroupId');
+            subgroupSelect.value = id;
+            subgroupSelect.dispatchEvent(new Event('change'));
+        } else if (currentSubgroupTarget === 'modal') {
+            document.getElementById('modalSubgroupId').value = id;
+            document.getElementById('modalSubgroupDisplay').value = displayName;
+        }
+        closeSubgroupPicker();
+    }
+
+    const subgroupFamilyCounts = [];
+    const familiesIndexUrl = "http:\/\/localhost\/bhw\/families";
+
+    function applyFamilySubgroupFilter(subgroupId, displayName) {
+        window.location.href = `${familiesIndexUrl}?subgroup_id=${encodeURIComponent(subgroupId)}`;
+    }
+
+    function resetFamilySubgroupFilter() {
+        window.location.href = familiesIndexUrl;
+    }
+
+    // Citizen Picker Controls
+    function openCitizenPicker() {
+        filteredCitizens = [...allAvailableCitizens];
+        currentCitizenPage = 1;
+        renderPickerTable();
+        document.getElementById('citizenSearch').value = '';
+        document.getElementById('citizenPickerModal').showModal();
+    }
+
+    function closeCitizenPicker() {
+        document.getElementById('citizenPickerModal').close();
+    }
+
+    function filterCitizens() {
+        const query = document.getElementById('citizenSearch').value.toLowerCase();
+        filteredCitizens = allAvailableCitizens.filter(c => {
+            const fullName = `${c.Citizen_FName} ${c.Citizen_LName}`.toLowerCase();
+            return fullName.includes(query);
+        });
+        currentCitizenPage = 1;
+        renderPickerTable();
+    }
+
+    function renderPickerTable() {
+        const tbody = document.getElementById('pickerTableBody');
+        tbody.innerHTML = '';
+
+        const start = (currentCitizenPage - 1) * citizenPageSize;
+        const end = start + citizenPageSize;
+        const paginatedItems = filteredCitizens.slice(start, end);
+
+        if (paginatedItems.length > 0) {
+            paginatedItems.forEach(citizen => {
+                const tr = document.createElement('tr');
+                const nameCell = document.createElement('td');
+                const fullName = `${citizen.Citizen_FName} ${citizen.Citizen_LName}`;
+                nameCell.textContent = fullName;
+                const ageCell = document.createElement('td');
+                ageCell.textContent = citizen.Citizen_Age ?? 'N/A';
+                const actionCell = document.createElement('td');
+                actionCell.style.textAlign = 'right';
+                const selectButton = document.createElement('button');
+                selectButton.type = 'button';
+                selectButton.className = 'btn btn-sm';
+                selectButton.dataset.uiAction = 'secondary';
+                selectButton.textContent = 'Select';
+                selectButton.addEventListener('click', () => selectCitizen(citizen.id, fullName));
+                actionCell.appendChild(selectButton);
+                tr.append(nameCell, ageCell, actionCell);
+                tbody.appendChild(tr);
+            });
+        } else {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="3" style="text-align: center; color: #7f8c8d; font-style: italic;">No citizens found.</td>
+                </tr>
+            `;
+        }
+
+        const totalPages = Math.ceil(filteredCitizens.length / citizenPageSize) || 1;
+        document.getElementById('citizenPageInfo').textContent = `Page ${currentCitizenPage} of ${totalPages}`;
+        document.getElementById('prevPageBtn').disabled = currentCitizenPage === 1;
+        document.getElementById('nextPageBtn').disabled = currentCitizenPage >= totalPages;
+    }
+
+    function changeCitizenPage(direction) {
+        const totalPages = Math.ceil(filteredCitizens.length / citizenPageSize) || 1;
+        currentCitizenPage += direction;
+        if (currentCitizenPage < 1) currentCitizenPage = 1;
+        if (currentCitizenPage > totalPages) currentCitizenPage = totalPages;
+        renderPickerTable();
+    }
+
+    function selectCitizen(id, fullName) {
+        document.getElementById('selectedCitizenId').value = id;
+        document.getElementById('selectedCitizenDisplay').value = fullName;
+        closeCitizenPicker();
+    }
+</script>
+<script nonce="C/xXaJRjzLBTFkwyn9fntg4G43Ng96K4zsUoeu/xKaY=" src="http://localhost/js/bhw/families/show-inline-2.js?v=1794629070"></script>
+    </div>
+
+</div>
+
+<style nonce="C/xXaJRjzLBTFkwyn9fntg4G43Ng96K4zsUoeu/xKaY=">
+    .app-confirm-modal {
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        max-height: none;
+        margin: 0;
+        padding: 20px;
+        box-sizing: border-box;
+        border: 0;
+        overflow: auto;
+        background: transparent;
+        color: inherit;
+    }
+
+    .app-confirm-modal[open] {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .app-confirm-modal::backdrop {
+        background: rgba(15, 23, 42, .55);
+        backdrop-filter: blur(3px);
+    }
+
+    .app-confirm-dialog {
+        width: min(400px, 100%);
+        padding: 24px;
+        border-radius: 12px;
+        background: #fff;
+        color: #1e293b;
+        box-shadow: 0 20px 50px rgba(15, 23, 42, .25);
+    }
+
+    .app-confirm-dialog h2 {
+        margin: 0 0 8px;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .app-confirm-dialog p {
+        margin: 0;
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .app-confirm-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .app-confirm-actions button {
+        border: 0;
+        border-radius: 7px;
+        padding: 9px 14px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .app-confirm-cancel {
+        background: #e2e8f0;
+        color: #334155;
+    }
+
+    .app-confirm-submit {
+        background: #dc2626;
+        color: #fff;
+    }
+</style>
+
+<dialog id="appConfirmModal" class="app-confirm-modal" aria-labelledby="appConfirmTitle">
+    <div class="app-confirm-dialog">
+        <h2 id="appConfirmTitle">Please confirm</h2>
+        <p id="appConfirmMessage"></p>
+        <div class="app-confirm-actions">
+            <button type="button" class="app-confirm-cancel" data-ui-action="secondary">Cancel</button>
+            <button type="button" class="app-confirm-submit" data-ui-action="danger">Confirm</button>
+        </div>
+    </div>
+</dialog>
+
+<script nonce="C/xXaJRjzLBTFkwyn9fntg4G43Ng96K4zsUoeu/xKaY=" src="http://localhost/js/templates/partials/logout-modal-inline-1.js?v=1794629070"></script>
+
+
+<div id="session-timeout-modal" data-session-lifetime="120" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); z-index: 99999; justify-content: center; align-items: center; backdrop-filter: blur(3px);">
+    <div style="background: white; padding: 30px; border-radius: 12px; width: 400px; max-width: 90%; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+        <div style="font-size: 40px; margin-bottom: 10px;">⏰</div>
+        <h2 style="font-size: 20px; font-weight: 700; color: #111827; margin-bottom: 10px;">Session Expired</h2>
+        <p style="font-size: 14px; color: #6b7280; margin-bottom: 20px;">Your session has timed out due to inactivity or expiration. Please log back in to continue.</p>
+        <a href="http://localhost/login" style="display: block; width: 100%; padding: 12px; background: #2563eb; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 14px; box-sizing: border-box;">Log Back In</a>
+    </div>
+</div>
+
+
+<script nonce="C/xXaJRjzLBTFkwyn9fntg4G43Ng96K4zsUoeu/xKaY=" src="http://localhost/js/templates/session-timeout.js?v=1794629070"></script>
+
+<script nonce="C/xXaJRjzLBTFkwyn9fntg4G43Ng96K4zsUoeu/xKaY=" src="http://localhost/js/password-toggle.js?v=1796288757"></script>
+</body>
+</html>

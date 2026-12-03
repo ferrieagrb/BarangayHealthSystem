@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-dark" data-theme="dark" data-font="normal">
+<head>
+<meta name="csp-nonce" content="F/02J7p4Gnr1+yr124xgn69y/koh9wAlpMUyEl5Li+I=">
+<script nonce="F/02J7p4Gnr1+yr124xgn69y/koh9wAlpMUyEl5Li+I=" src="http://localhost/js/security-runtime.js?v=1796288753"></script>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="http://localhost/css/layout.css?v=1794328027">
+    <script nonce="F/02J7p4Gnr1+yr124xgn69y/koh9wAlpMUyEl5Li+I=" src="http://localhost/js/ui-motion.js" defer></script>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" integrity="sha384-42kyIPf7HDYLkGffmxDhSx/3Z/53wGBs3nD6wEFxsbeDc7rMO6mkYbkAcpRsnMU2" crossorigin="anonymous" rel='stylesheet'>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="any" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+<link rel="shortcut icon" type="image/png" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+<link rel="apple-touch-icon" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+    <link rel="manifest" href="http://localhost/manifest.webmanifest?v=1795566236">
+<meta name="theme-color" content="#173b82">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="BHEAMS">
+    <link rel="stylesheet" href="http://localhost/css/admin/responsive.css">
+    <link rel="stylesheet" href="http://localhost/css/admin/admin-ui.css">
+    <link rel="stylesheet" href="http://localhost/css/theme.css?v=1796269052">
+<link rel="stylesheet" href="http://localhost/css/form-layout.css?v=1794971906">
+<script nonce="F/02J7p4Gnr1+yr124xgn69y/koh9wAlpMUyEl5Li+I=" src="http://localhost/js/appearance.js?v=1794971906" defer></script>
+<link rel="stylesheet" href="http://localhost/css/pagination.css?v=1794061109">
+<script nonce="F/02J7p4Gnr1+yr124xgn69y/koh9wAlpMUyEl5Li+I=" src="http://localhost/js/pagination.js?v=1794061109" defer></script>
+<script nonce="F/02J7p4Gnr1+yr124xgn69y/koh9wAlpMUyEl5Li+I=" src="http://localhost/js/input-autocomplete.js"></script>
+<script nonce="F/02J7p4Gnr1+yr124xgn69y/koh9wAlpMUyEl5Li+I=" type="application/json" data-input-capitalization>{"title":["Citizen_FName","Citizen_MName","Citizen_LName","first_name","middle_name","last_name","family_name","address","referred_by","supplier"],"words":["name","title","batch_title","description","details","comments","notes","requests_for","location","venue","diagnosis","medicine_name","vaccine_name","treatment_given","medication_given","self_medication","maintenance_schedule"],"preserve_words":["mg","mcg","\u00b5g","g","kg","ml","mL","L","mm","cm","mmol","mmHg","bpm","pH","mEq","IU"]}</script>
+<script nonce="F/02J7p4Gnr1+yr124xgn69y/koh9wAlpMUyEl5Li+I=" src="http://localhost/js/input-capitalization.js?v=1795056283" defer></script>
+<link rel="stylesheet" href="http://localhost/css/action-controls.css">
+<script nonce="F/02J7p4Gnr1+yr124xgn69y/koh9wAlpMUyEl5Li+I=" src="http://localhost/js/button-actions.js?v=1795919305" defer></script>
+    <meta name="medical-terminology-search-url" content="http://localhost/medical-terminology/search">
+<meta name="csrf-token" content="VNKheAaNYH0potFzVLs4YHwAkWogNi7uEj1UPoU3">
+<link rel="stylesheet" href="http://localhost/css/bhw/medical-autocomplete.css?v=1794061109">
+<script nonce="F/02J7p4Gnr1+yr124xgn69y/koh9wAlpMUyEl5Li+I=" src="http://localhost/js/medical-autocomplete.js?v=1794629070" defer></script>
+    <link rel="stylesheet" href="http://localhost/css/typography.css?v=1796269052">
+    <link rel="stylesheet" href="http://localhost/css/sidebar-scroll.css?v=1794629070">
+    <link rel="stylesheet" href="http://localhost/css/admin/admin_analytics.css">
+</head>
+
+<body data-appearance-role="admin" class="theme-dark font-normal">
+<link rel="stylesheet" href="http://localhost/css/global-loader.css?v=1795566236">
+<div id="global-loader" class="active gl-boot" role="status" aria-live="polite">
+    <div class="logo-spinner-wrapper">
+        <div class="spinner-ring-blue"></div>
+        <div class="spinner-ring-white"></div>
+        <img src="http://localhost/images/barangay-amuyong.png" alt="" class="spinner-logo">
+    </div>
+    <span class="loader-status-text">Loading...</span>
+</div>
+<script nonce="F/02J7p4Gnr1+yr124xgn69y/koh9wAlpMUyEl5Li+I=" src="http://localhost/js/global-loader.js?v=1795566236"></script>
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="adminSidebar" role="navigation" aria-label="Primary navigation">
+
+        <div class="top sidebar-header">
+            <a class="sidebar-brand" href="/admin/home" aria-label="BHEAMS home">
+                <img src="http://localhost/images/barangay-amuyong.png" alt="">
+                <span>BHEAMS</span>
+            </a>
+            <button type="button" class="topbutton sidebar-toggle" aria-label="Collapse sidebar" aria-controls="adminSidebar" aria-expanded="true">
+                <i class="bx bx-chevron-left" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <div class="sidebar-nav" tabindex="0" aria-label="Navigation links">
+        <ul>
+            <li>
+                <a href="/admin/home">
+                    <i class="bx bx-home-alt"></i>
+                    <span class="nav-item">Home</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin/users">
+                    <i class="bx bx-group"></i>
+                    <span class="nav-item">Users</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin/analytics">
+                    <i class="bx bx-bar-chart-alt-2"></i>
+                    <span class="nav-item">Reports</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://localhost/admin/supplies">
+                    <i class="bx bx-package"></i>
+                    <span class="nav-item">Supplies</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://localhost/admin/demographics">
+                    <i class="bx bx-pie-chart-alt-2"></i>
+                    <span class="nav-item">Demographics</span>
+                </a>
+            </li>
+            
+            <li>
+                <a href="http://localhost/admin/permissions">
+                    <i class="bx bx-shield-quarter"></i>
+                    <span class="nav-item">Permissions</span>
+                </a>
+            </li>
+            
+            <li>
+                <a href="http://localhost/admin/logs">
+                    <i class="bx bx-history"></i>
+                    <span class="nav-item">Audit Logs</span>
+                </a>
+            </li>    
+
+            <li>
+                <a href="http://localhost/admin/archive">
+                    <i class="bx bx-archive"></i>
+                    <span class="nav-item">Archive</span>
+                </a>
+            </li>
+
+        </ul>
+        </div>
+
+        <div class="sidebar-bottom" style="margin-top: auto; border-top: 1px solid rgba(255,255,255,0.1);">
+            <ul style="list-style: none; padding: 0; margin: 0;">
+                <li>
+                    <a href="/settings">
+                        <i class="bx bx-cog"></i>
+                        <span class="nav-item">Settings</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-account">
+    <span class="sidebar-avatar" aria-hidden="true">
+        <i class="bx bx-user"></i>
+    </span>
+    <span class="sidebar-account-copy">
+        <span class="sidebar-account-name">Admin Theme Test</span>
+        <span class="sidebar-account-role">Admin User</span>
+    </span>
+    <form method="POST" action="http://localhost/logout" class="logout-form sidebar-account-logout" data-no-loader="true">
+        <input type="hidden" name="_token" value="VNKheAaNYH0potFzVLs4YHwAkWogNi7uEj1UPoU3" autocomplete="off">        <button type="submit" aria-label="Log out" title="Log out">
+            <i class="bx bx-log-out" aria-hidden="true"></i>
+        </button>
+    </form>
+</div>
+        </div>
+
+    </div>
+
+    <!-- MAIN -->
+    <div class="main-content">
+        <div class="top-bar" id="accountHeader">
+            <div class="header-user" style="margin-left:auto; font-weight:500; color:#334155;">Admin Theme Test</div>
+        </div>
+        <div class="reports-page">
+    <div class="page-top">
+        <div class="page-title-group">
+            <h1>Reports Operations</h1>
+            <p>Operational overview of residents, health services, inventory, and scheduled distributions.</p>
+        </div>
+    </div>
+
+    <div class="reports-grid">
+        <div class="report-card"><span>Registered Citizens</span><strong class="report-counter" data-count="0">0</strong><small>Resident profiles</small></div>
+        <div class="report-card"><span>Health Records</span><strong class="report-counter" data-count="0">0</strong><small><span class="report-counter" data-count="0">0</span> active maintenance</small></div>
+        <div class="report-card"><span>Inventory Units</span><strong class="report-counter" data-count="0">0</strong><small><span class="report-counter" data-count="0">0</span> low stock, <span class="report-counter" data-count="0">0</span> empty</small></div>
+        <div class="report-card"><span>Today</span><strong class="report-counter" data-count="0">0</strong><small>Page views</small></div>
+    </div>
+
+    <div class="reports-grid">
+        <div class="report-card"><span>System Users</span><strong class="report-counter" data-count="0">0</strong><small><span class="report-counter" data-count="0">0</span> BHW accounts</small></div>
+        <div class="report-card"><span>Total Referrals</span><strong class="report-counter" data-count="0">0</strong><small>Recorded referral forms</small></div>
+        <div class="report-card"><span>Upcoming Events</span><strong class="report-counter" data-count="[]">0</strong><small>From today onward</small></div>
+        <div class="report-card"><span>Supply Releases</span><strong class="report-counter" data-count="0">0</strong><small><span class="report-counter" data-count="0">0</span> claimed</small></div>
+    </div>
+
+    <div class="report-layout">
+        <section class="report-panel chart-panel">
+            <h2>Health Records Trend</h2>
+            <p>New health records created during the last six months.</p>
+            <div id="healthTrendChart" class="chart-container"></div>
+        </section>
+
+        <section class="report-panel chart-panel">
+            <h2>Citizens by Purok</h2>
+            <div id="purokChart" class="chart-container"></div>
+        </section>
+    </div>
+
+    <section class="report-panel chart-panel workload-forecast-panel">
+        <div class="workload-forecast-heading">
+            <div>
+                <h2>Diagnosis-record workload forecast</h2>
+                <p>Monthly diagnosis entries by consultation date. Forecasts cover the next three months and are not counts of confirmed new disease cases.</p>
+            </div>
+            <span class="workload-forecast-status insufficient">
+                Insufficient history
+            </span>
+        </div>
+
+                    <div class="empty-report">No health records with a consultation date are available to chart.</div>
+        
+                    <p class="workload-forecast-note">At least 12 completed months are required; only 0 are available. Only completed months with a recorded date are used for model fitting; the current month is partial and excluded. No undated health records are currently excluded.</p>
+            </section>
+
+    <div class="report-layout">
+        <section class="report-panel chart-panel">
+            <h2>Inventory Depletion Risk</h2>
+            <p>Current stock compared with each item’s minimum threshold. Items at or below the threshold need review.</p>
+            <div id="inventoryRiskChart" class="chart-container"></div>
+        </section>
+
+        <section class="report-panel chart-panel">
+            <h2>Referrals per Month</h2>
+            <div id="referralWorkloadChart" class="chart-container"></div>
+        </section>
+    </div>
+
+    <section class="report-panel chart-panel" style="margin-bottom: 18px;">
+        <h2>Inventory by Category</h2>
+        <div id="inventoryCategoryChart" class="chart-container"></div>
+    </section>
+
+    <div class="report-layout">
+        <section class="report-panel">
+            <h2>Inventory by Category</h2>
+            <table class="report-table">
+                <thead><tr><th>Category</th><th>Total Units</th><th>Risk</th></tr></thead>
+                <tbody>
+                                            <tr><td colspan="3" class="empty-report">No inventory data.</td></tr>
+                                    </tbody>
+            </table>
+        </section>
+
+        <section class="report-panel">
+            <h2>Upcoming Schedule</h2>
+            <p>Next community and distribution events.</p>
+            <table class="report-table">
+                <thead><tr><th>Date</th><th>Event</th></tr></thead>
+                <tbody>
+                                            <tr><td colspan="2" class="empty-report">No upcoming events.</td></tr>
+                                    </tbody>
+            </table>
+        </section>
+    </div>
+
+    <section class="report-panel">
+        <h2>Recent Supply Activity</h2>
+        <p>Latest inventory movements for administrative review.</p>
+        <table class="report-table">
+            <thead><tr><th>Date</th><th>Action</th><th>Supply</th><th>Quantity</th><th>Citizen</th></tr></thead>
+            <tbody>
+                                    <tr><td colspan="5" class="empty-report">No supply activity recorded.</td></tr>
+                            </tbody>
+        </table>
+    </section>
+</div>
+
+<script nonce="F/02J7p4Gnr1+yr124xgn69y/koh9wAlpMUyEl5Li+I=" src="http://localhost/vendor/apexcharts.min.js" integrity="sha384-cJlvWpbmoXz6e0KOjuGvRvPAmpbT2/pv/487Wnp9XYCilJSYY343+MEW4+Ivil2k" crossorigin="anonymous"></script>
+<script nonce="F/02J7p4Gnr1+yr124xgn69y/koh9wAlpMUyEl5Li+I=">
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.report-counter').forEach(function (counter) {
+        const target = Number(counter.dataset.count || 0);
+        const duration = 1800;
+        const started = performance.now();
+
+        function tick(now) {
+            const progress = Math.min((now - started) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            counter.textContent = Math.round(target * eased).toLocaleString();
+            if (progress < 1) requestAnimationFrame(tick);
+        }
+
+        counter.classList.add('counter-ready');
+        requestAnimationFrame(tick);
+    });
+
+    if (typeof ApexCharts === 'undefined') return;
+
+    new ApexCharts(document.querySelector('#healthTrendChart'), {
+        chart: { type: 'area', height: 280, toolbar: { show: false } },
+        series: [{ name: 'Health records', data: [] }],
+        xaxis: { categories: [] },
+        colors: ['#2563eb'],
+        stroke: { curve: 'smooth', width: 3 },
+        dataLabels: { enabled: false },
+        grid: { borderColor: '#e5e7eb' },
+        yaxis: { min: 0, forceNiceScale: true }
+    }).render();
+
+    const workloadForecastElement = document.querySelector('#diagnosisWorkloadForecastChart');
+    if (workloadForecastElement) {
+        const workloadCategories = [];
+        const recordedValues = [];
+        const forecastValues = [];
+        new ApexCharts(workloadForecastElement, {
+            chart: { type: 'line', height: 320, toolbar: { show: false } },
+            series: [
+                { name: 'Recorded diagnosis entries', type: 'column', data: recordedValues },
+                { name: 'Three-month workload estimate', type: 'line', data: forecastValues }
+            ],
+            colors: ['#2563eb', '#d97706'],
+            stroke: { width: [0, 3], curve: 'straight', dashArray: [0, 6] },
+            plotOptions: { bar: { columnWidth: '55%', borderRadius: 3 } },
+            xaxis: { categories: workloadCategories, labels: { rotate: -35 } },
+            yaxis: { min: 0, forceNiceScale: true, decimalsInFloat: 0, title: { text: 'Diagnosis records' } },
+            dataLabels: { enabled: false },
+            markers: { size: [0, 4], hover: { size: 6 } },
+            tooltip: { shared: true, intersect: false },
+            legend: { position: 'top', horizontalAlign: 'right' },
+            grid: { borderColor: '#e5e7eb' },
+            noData: { text: 'No dated diagnosis records are available.' }
+        }).render();
+    }
+
+    new ApexCharts(document.querySelector('#purokChart'), {
+        chart: { type: 'donut', height: 280 },
+        series: [],
+        labels: [],
+        colors: ['#2563eb', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4'],
+        legend: { position: 'bottom' },
+        dataLabels: { enabled: true }
+    }).render();
+
+    new ApexCharts(document.querySelector('#inventoryRiskChart'), {
+        chart: { type: 'bar', height: 280, toolbar: { show: false } },
+        series: [
+            { name: 'Current quantity', data: [] },
+            { name: 'Minimum threshold', data: [] }
+        ],
+        xaxis: { categories: [] },
+        colors: ['#ef4444', '#94a3b8'],
+        plotOptions: { bar: { horizontal: true, borderRadius: 4 } },
+        dataLabels: { enabled: false },
+        legend: { position: 'bottom' },
+        grid: { borderColor: '#e5e7eb' }
+    }).render();
+
+    new ApexCharts(document.querySelector('#referralWorkloadChart'), {
+        chart: { type: 'bar', height: 280, toolbar: { show: false } },
+        series: [{ name: 'Referrals', data: [] }],
+        xaxis: { categories: [] },
+        colors: ['#f59e0b', '#2563eb', '#10b981', '#ef4444', '#64748b'],
+        legend: { position: 'bottom' },
+        dataLabels: { enabled: true }
+    }).render();
+
+    new ApexCharts(document.querySelector('#inventoryCategoryChart'), {
+        chart: { type: 'bar', height: 280, toolbar: { show: false } },
+        series: [{ name: 'Units', data: [] }],
+        colors: ['#0e42b1'],
+        plotOptions: { bar: { borderRadius: 5, horizontal: true } },
+        dataLabels: { enabled: false },
+        grid: { borderColor: '#e5e7eb' },
+        xaxis: { categories: [], min: 0 }
+    }).render();
+});
+</script>
+    </div>
+
+</div>
+
+<style nonce="F/02J7p4Gnr1+yr124xgn69y/koh9wAlpMUyEl5Li+I=">
+    .app-confirm-modal {
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        max-height: none;
+        margin: 0;
+        padding: 20px;
+        box-sizing: border-box;
+        border: 0;
+        overflow: auto;
+        background: transparent;
+        color: inherit;
+    }
+
+    .app-confirm-modal[open] {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .app-confirm-modal::backdrop {
+        background: rgba(15, 23, 42, .55);
+        backdrop-filter: blur(3px);
+    }
+
+    .app-confirm-dialog {
+        width: min(400px, 100%);
+        padding: 24px;
+        border-radius: 12px;
+        background: #fff;
+        color: #1e293b;
+        box-shadow: 0 20px 50px rgba(15, 23, 42, .25);
+    }
+
+    .app-confirm-dialog h2 {
+        margin: 0 0 8px;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .app-confirm-dialog p {
+        margin: 0;
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .app-confirm-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .app-confirm-actions button {
+        border: 0;
+        border-radius: 7px;
+        padding: 9px 14px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .app-confirm-cancel {
+        background: #e2e8f0;
+        color: #334155;
+    }
+
+    .app-confirm-submit {
+        background: #dc2626;
+        color: #fff;
+    }
+</style>
+
+<dialog id="appConfirmModal" class="app-confirm-modal" aria-labelledby="appConfirmTitle">
+    <div class="app-confirm-dialog">
+        <h2 id="appConfirmTitle">Please confirm</h2>
+        <p id="appConfirmMessage"></p>
+        <div class="app-confirm-actions">
+            <button type="button" class="app-confirm-cancel" data-ui-action="secondary">Cancel</button>
+            <button type="button" class="app-confirm-submit" data-ui-action="danger">Confirm</button>
+        </div>
+    </div>
+</dialog>
+
+<script nonce="F/02J7p4Gnr1+yr124xgn69y/koh9wAlpMUyEl5Li+I=" src="http://localhost/js/templates/partials/logout-modal-inline-1.js?v=1794629070"></script>
+
+<div id="session-timeout-modal" data-session-lifetime="120" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); z-index: 99999; justify-content: center; align-items: center; backdrop-filter: blur(3px);">
+    <div style="background: white; padding: 30px; border-radius: 12px; width: 400px; max-width: 90%; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+        <div style="font-size: 40px; margin-bottom: 10px;">⏰</div>
+        <h2 style="font-size: 20px; font-weight: 700; color: #111827; margin-bottom: 10px;">Session Expired</h2>
+        <p style="font-size: 14px; color: #6b7280; margin-bottom: 20px;">Your session has timed out due to inactivity or expiration. Please log back in to continue.</p>
+        <a href="http://localhost/login" style="display: block; width: 100%; padding: 12px; background: #2563eb; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 14px; box-sizing: border-box;">Log Back In</a>
+    </div>
+</div>
+
+<!-- JS -->
+<script nonce="F/02J7p4Gnr1+yr124xgn69y/koh9wAlpMUyEl5Li+I=" src="http://localhost/js/templates/admin-inline-1.js?v=1794629070"></script>
+
+<script nonce="F/02J7p4Gnr1+yr124xgn69y/koh9wAlpMUyEl5Li+I=" src="http://localhost/js/templates/session-timeout.js?v=1794629070"></script>
+
+<script nonce="F/02J7p4Gnr1+yr124xgn69y/koh9wAlpMUyEl5Li+I=" src="http://localhost/js/password-toggle.js?v=1796288757"></script>
+</body>
+</html>

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+@include('partials.security-runtime')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Barangay Amuyong Calendar</title>
@@ -10,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
     
     <!-- Theme Stylesheets -->
     <link rel="stylesheet" href="{{ asset('css/citizenhome.css') }}">
@@ -68,8 +69,8 @@
     @include('public.partials.footer')
 
     <!-- FullCalendar JS Script -->
-    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
-    <script src="{{ asset('js/citizencalendar-inline-1.js') }}?v={{ filemtime(public_path('js/citizencalendar-inline-1.js')) }}"></script>
+    <script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('vendor/fullcalendar.min.js') }}" integrity="sha384-B1OFx8Gy9GjPu8UbUyXbGQpzll9ubAUQ9agInFJ8NnD7nYG1u/CLR+Sqr5yifl4q" crossorigin="anonymous"></script>
+    <script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/citizencalendar-inline-1.js') }}?v={{ filemtime(public_path('js/citizencalendar-inline-1.js')) }}"></script>
 
 </body>
 </html>

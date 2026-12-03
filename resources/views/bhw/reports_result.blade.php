@@ -11,7 +11,7 @@
         <p>Generated on {{ date('F d, Y') }}</p>
     </div>
     <div style="display: flex; gap: 10px;">
-        <button onclick="window.print()" class="btn-secondary" data-ui-action="secondary">Print / Save PDF</button>
+        <button data-csp-action="printPage" class="btn-secondary" data-ui-action="secondary">Print / Save PDF</button>
     </div>
 </div>
 

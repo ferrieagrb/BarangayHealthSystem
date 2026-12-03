@@ -1,7 +1,7 @@
 @extends('templates.citizen')
 @section('CSSown')
 <link rel="stylesheet" href="{{ asset('css/bhw/health-card.css') }}">
-<style>
+<style nonce="{{ request()->attributes->get('csp_nonce') }}">
 /* =========================================================
    CITIZEN DASHBOARD
    ========================================================= */
@@ -1920,11 +1920,11 @@ body.theme-dark .c-home {
 </div>
 
 
-<script src="{{ asset('js/citizen/dashboard-inline-1.js') }}?v={{ filemtime(public_path('js/citizen/dashboard-inline-1.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/citizen/dashboard-inline-1.js') }}?v={{ filemtime(public_path('js/citizen/dashboard-inline-1.js')) }}"></script>
 
-<script src="{{ asset('js/citizen/dashboard-inline-2.js') }}?v={{ filemtime(public_path('js/citizen/dashboard-inline-2.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/citizen/dashboard-inline-2.js') }}?v={{ filemtime(public_path('js/citizen/dashboard-inline-2.js')) }}"></script>
 
-<style>
+<style nonce="{{ request()->attributes->get('csp_nonce') }}">
 /* Only the dashboard health card is styled here; other dashboard sections are untouched. */
 .c-home .c-id-card-scroll {
     width: 100%;
@@ -2056,5 +2056,5 @@ body.theme-dark .c-home {
 }
 </style>
 
-<script src="{{ asset('js/ecard-fit.js') }}?v={{ filemtime(public_path('js/ecard-fit.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/ecard-fit.js') }}?v={{ filemtime(public_path('js/ecard-fit.js')) }}"></script>
 @endsection

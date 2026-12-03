@@ -62,7 +62,7 @@
                             <button
                                 type="button"
                                 class="edit-button"
-                                onclick="openPermissionModal('permission-modal-{{ $bhw->id }}')"
+                                data-csp-action="openPermissionModal" data-csp-arg="permission-modal-{{ $bhw->id }}"
                                 aria-haspopup="dialog"
                                 aria-controls="permission-modal-{{ $bhw->id }}"
                              data-ui-action="secondary">
@@ -93,7 +93,7 @@
         aria-modal="true"
         aria-labelledby="modal-title-{{ $bhw->id }}"
         aria-hidden="true"
-        onclick="handleModalBackdrop(event, 'permission-modal-{{ $bhw->id }}')"
+        data-csp-action="handleModalBackdrop" data-csp-arg="permission-modal-{{ $bhw->id }}"
     >
 
         <div class="permission-modal-content">
@@ -112,7 +112,7 @@
                 <button
                     type="button"
                     class="close-modal-button"
-                    onclick="closePermissionModal('permission-modal-{{ $bhw->id }}')"
+                    data-csp-action="closePermissionModal" data-csp-arg="permission-modal-{{ $bhw->id }}"
                     aria-label="Close permissions dialog"
                  data-ui-action="secondary">
                     &times;
@@ -230,7 +230,7 @@
                     <button
                         type="button"
                         class="cancel-button"
-                        onclick="closePermissionModal('permission-modal-{{ $bhw->id }}')"
+                        data-csp-action="closePermissionModal" data-csp-arg="permission-modal-{{ $bhw->id }}"
                      data-ui-action="secondary">
                         Cancel
                     </button>
@@ -321,6 +321,6 @@
 </div>
 
 
-<script src="{{ asset('js/admin/permissions-inline-1.js') }}?v={{ filemtime(public_path('js/admin/permissions-inline-1.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/admin/permissions-inline-1.js') }}?v={{ filemtime(public_path('js/admin/permissions-inline-1.js')) }}"></script>
 
 @endsection

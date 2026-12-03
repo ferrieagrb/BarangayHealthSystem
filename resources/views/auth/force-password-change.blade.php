@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+@include('partials.security-runtime')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Update Password Required</title>
@@ -11,7 +12,7 @@
     @include('partials.input-autocomplete-assets')
 
     <!-- Additional Password Reset UI Styles -->
-    <style>
+    <style nonce="{{ request()->attributes->get('csp_nonce') }}">
         :root {
             --primary-color: #173B7C;
             --primary-hover: #102D61;
@@ -699,7 +700,7 @@
     </main>
 
     <!-- Password Visibility and Matching -->
-    <script src="{{ asset('js/auth/force-password-change-inline-1.js') }}?v={{ filemtime(public_path('js/auth/force-password-change-inline-1.js')) }}"></script>
+    <script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/auth/force-password-change-inline-1.js') }}?v={{ filemtime(public_path('js/auth/force-password-change-inline-1.js')) }}"></script>
 
 </body>
 </html>

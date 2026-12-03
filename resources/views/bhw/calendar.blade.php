@@ -1,9 +1,8 @@
 @extends('templates.layout')
 
 @section('CSSown')
-<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.css" rel="stylesheet">
 
-<style>
+<style nonce="{{ request()->attributes->get('csp_nonce') }}">
 #calendar {
     background: white;
     padding: 20px;
@@ -707,7 +706,7 @@ EDIT MODAL
             </button>
 
             <button
-                onclick="closeModal()"
+                data-csp-action="closeModal"
                 class="btn-secondary"
              data-ui-action="secondary">
                 Close
@@ -761,7 +760,7 @@ ADD MODAL
             </button>
 
             <button
-                onclick="closeAddModal()"
+                data-csp-action="closeAddModal"
                 class="btn-secondary"
              data-ui-action="secondary">
                 Close
@@ -874,9 +873,9 @@ DELETE EVENT CONFIRMATION MODAL
 
 @section('scripts')
 
-<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('vendor/fullcalendar.min.js') }}" integrity="sha384-B1OFx8Gy9GjPu8UbUyXbGQpzll9ubAUQ9agInFJ8NnD7nYG1u/CLR+Sqr5yifl4q" crossorigin="anonymous"></script>
 
-<script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}">
 
 document.addEventListener('DOMContentLoaded', function () {
 

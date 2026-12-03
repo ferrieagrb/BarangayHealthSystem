@@ -1,0 +1,1470 @@
+<style nonce="HZh7emGEdu2LrZ+qXXDyZAq7hAEIhIQPCD1hTxqA1TQ=">
+/* Family information fields stay grouped during view and edit states. */
+#citizenForm .family-info-field {
+    grid-column: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+    min-width: 0;
+}
+#citizenForm .family-info-field label {
+    display: block;
+    margin: 0;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+#citizenForm .family-info-field input {
+    width: 100%;
+    min-width: 0;
+    min-height: 43px;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #64748b;
+    font: inherit;
+    font-size: 13px;
+}
+#citizenForm #familyEditContainer {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    margin: 8px 0 0;
+    padding: 18px;
+    border: 1px solid var(--theme-border, #e2e8f0);
+    border-radius: 12px;
+    background: var(--theme-raised, #f8fafc);
+}
+#citizenForm #familyEditContainer label {
+    margin: 0 0 8px;
+    color: #334155;
+    font-weight: 600;
+}
+#citizenForm #familyEditContainer > div {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+#citizenForm #openEditFamilyPicker,
+#citizenForm #openEditManualPicker {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 43px;
+    padding: 10px 18px;
+    border: 1px solid #dbe3ef;
+    border-radius: 9px;
+    background: #e2e8f0;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+#citizenForm #openEditFamilyPicker:hover,
+#citizenForm #openEditManualPicker:hover { background: #cbd5e1; }
+#citizenForm #familyEditContainer input[type="hidden"] { display: none !important; }
+
+/* Keep the diagnosis actions aligned on the same baseline. */
+#diagnosisForm .diagnosis-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+}
+#diagnosisForm .diagnosis-actions button {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    width: auto;
+    margin: 0;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.4;
+    font-weight: 600;
+}
+#diagnosisForm #saveDiagnosisBtn {
+    justify-self: auto;
+    min-width: 125px;
+    margin: 0;
+    border-color: #1d4ed8;
+    background: #1d4ed8;
+}
+#diagnosisForm #saveDiagnosisBtn:hover {
+    border-color: #1e40af;
+    background: #1e40af;
+}
+#diagnosisForm #clearDiagnosisBtn {
+    border-color: #bfdbfe;
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+#diagnosisForm #clearDiagnosisBtn:hover {
+    border-color: #93c5fd;
+    background: #dbeafe;
+}
+#maintenanceForm .record-form-actions .btn-primary {
+    border-color: #2563eb;
+    background: #2563eb;
+    color: #fff;
+}
+#maintenanceForm .record-form-actions .btn-primary:hover {
+    border-color: #1d4ed8;
+    background: #1d4ed8;
+}
+@media (max-width: 640px) {
+    #citizenForm #familyEditContainer { padding: 14px; }
+    #citizenForm #openEditFamilyPicker,
+    #citizenForm #openEditManualPicker { width: 100%; }
+    #diagnosisForm .diagnosis-actions { justify-content: flex-start; flex-direction: row; }
+    #diagnosisForm .diagnosis-actions button { flex: 0 0 auto; width: auto; }
+}
+</style>
+
+
+<!DOCTYPE html>
+<html lang="en" class="theme-dark" data-theme="dark" data-font="normal">
+<head>
+<meta name="csp-nonce" content="HZh7emGEdu2LrZ+qXXDyZAq7hAEIhIQPCD1hTxqA1TQ=">
+<script nonce="HZh7emGEdu2LrZ+qXXDyZAq7hAEIhIQPCD1hTxqA1TQ=" src="http://localhost/js/security-runtime.js?v=1796288753"></script>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="http://localhost/css/layout.css?v=1794328027">
+    <link rel="stylesheet" href="http://localhost/css/bhw/home.css">
+    <script nonce="HZh7emGEdu2LrZ+qXXDyZAq7hAEIhIQPCD1hTxqA1TQ=" src="http://localhost/js/ui-motion.js" defer></script>
+
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" integrity="sha384-42kyIPf7HDYLkGffmxDhSx/3Z/53wGBs3nD6wEFxsbeDc7rMO6mkYbkAcpRsnMU2" crossorigin="anonymous" rel='stylesheet'>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="any" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+<link rel="shortcut icon" type="image/png" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+<link rel="apple-touch-icon" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+    <link rel="manifest" href="http://localhost/manifest.webmanifest?v=1795566236">
+<meta name="theme-color" content="#173b82">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="BHEAMS">
+
+    <style nonce="HZh7emGEdu2LrZ+qXXDyZAq7hAEIhIQPCD1hTxqA1TQ=">
+        /* CSS para sa pantay at maayos na alignment ng sidebar icons at text */
+        .sidebar ul li a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            white-space: nowrap;
+        }
+        .sidebar ul li a i {
+            font-size: 20px;
+            min-width: 25px;
+            text-align: center;
+        }
+        .sidebar ul li .logout-form button {
+            gap: 12px;
+        }
+        .sidebar ul li .logout-form button i {
+            font-size: 20px;
+            width: 40px;
+            min-width: 25px;
+        }
+        .sidebar .nav-dropdown-toggle {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            width: 100%;
+            height: 60px;
+            gap: 12px;
+            padding: 0 25px;
+            border: 0;
+            background: transparent;
+            color: #fff;
+            cursor: pointer;
+            font: inherit;
+            white-space: nowrap;
+        }
+        .sidebar .nav-dropdown-toggle i:first-child { display: flex; align-items: center; justify-content: center; width: 40px; min-width: 40px; font-size: 22px; text-align: center; }
+        .sidebar .nav-dropdown-toggle .nav-item { opacity: 1; transform: translateX(0); }
+        .sidebar .nav-dropdown-toggle .nav-chevron { margin-left: auto; font-size: 16px; transition: transform 0.24s ease; }
+        .sidebar .nav-dropdown.is-open .nav-dropdown-toggle .nav-chevron { transform: rotate(180deg); }
+        .sidebar ul li:has(.nav-dropdown.is-open) { height: auto; }
+        .sidebar .nav-dropdown-menu { position: static; display: block; width: 100%; max-height: 0; overflow: hidden; padding: 0 0 0 65px; background: #3e5894; border: 0; border-radius: 0; box-shadow: none; opacity: 0; transform: translateY(-6px); transition: max-height 0.28s ease, padding 0.28s ease, opacity 0.2s ease, transform 0.28s ease; }
+        .sidebar .nav-dropdown.is-open .nav-dropdown-menu { max-height: 96px; padding: 4px 0 8px 65px; opacity: 1; transform: translateY(0); }
+        .sidebar .nav-dropdown-menu a { height: 40px; padding: 0 12px; gap: 12px; color: #fff; background: #3e5894; border-radius: 6px; font-size: 13px; }
+        .sidebar .nav-dropdown-menu a:hover { background: #334b82; color: #fff; }
+        .sidebar .nav-dropdown-menu a i { width: 25px; min-width: 25px; font-size: 19px; color: #fff; }
+        .sidebar.collapsed .nav-dropdown-toggle { justify-content: center; padding: 0; }
+        .sidebar.collapsed .nav-dropdown-toggle .nav-item,
+        .sidebar.collapsed .nav-dropdown-toggle .nav-chevron { display: none; }
+        .sidebar.collapsed .nav-dropdown-menu { position: absolute; top: 0; left: 80px; width: 220px; max-height: 0; padding: 0 8px; background: #fff; border: 1px solid #dce4ee; border-radius: 8px; box-shadow: 0 8px 18px rgba(15,23,42,.18); }
+        .sidebar.collapsed .nav-dropdown.is-open .nav-dropdown-menu { max-height: 96px; padding: 6px 8px; }
+        .sidebar.collapsed .nav-dropdown-menu a { color: #334155; background: #fff; }
+        .sidebar.collapsed .nav-dropdown-menu a:hover { background: #eff6ff; color: #173b82; }
+        .sidebar.collapsed .nav-dropdown-menu a i { color: #334155; }
+    </style>
+
+    
+<link rel="stylesheet" href="http://localhost/css/bhw/citizenfields.css?v=1796269052">
+
+<link rel="stylesheet" href="http://localhost/css/bhw/shared-ui.css">
+<style nonce="HZh7emGEdu2LrZ+qXXDyZAq7hAEIhIQPCD1hTxqA1TQ=">
+    #familyPlanningSection { display: contents; }
+    #familyPlanningSection[hidden], #pillsField[hidden] { display: none !important; }
+</style>
+    <link rel="stylesheet" href="http://localhost/css/theme.css?v=1796269052">
+<link rel="stylesheet" href="http://localhost/css/form-layout.css?v=1794971906">
+<script nonce="HZh7emGEdu2LrZ+qXXDyZAq7hAEIhIQPCD1hTxqA1TQ=" src="http://localhost/js/appearance.js?v=1794971906" defer></script>
+<link rel="stylesheet" href="http://localhost/css/pagination.css?v=1794061109">
+<script nonce="HZh7emGEdu2LrZ+qXXDyZAq7hAEIhIQPCD1hTxqA1TQ=" src="http://localhost/js/pagination.js?v=1794061109" defer></script>
+<script nonce="HZh7emGEdu2LrZ+qXXDyZAq7hAEIhIQPCD1hTxqA1TQ=" src="http://localhost/js/input-autocomplete.js"></script>
+<script nonce="HZh7emGEdu2LrZ+qXXDyZAq7hAEIhIQPCD1hTxqA1TQ=" type="application/json" data-input-capitalization>{"title":["Citizen_FName","Citizen_MName","Citizen_LName","first_name","middle_name","last_name","family_name","address","referred_by","supplier"],"words":["name","title","batch_title","description","details","comments","notes","requests_for","location","venue","diagnosis","medicine_name","vaccine_name","treatment_given","medication_given","self_medication","maintenance_schedule"],"preserve_words":["mg","mcg","\u00b5g","g","kg","ml","mL","L","mm","cm","mmol","mmHg","bpm","pH","mEq","IU"]}</script>
+<script nonce="HZh7emGEdu2LrZ+qXXDyZAq7hAEIhIQPCD1hTxqA1TQ=" src="http://localhost/js/input-capitalization.js?v=1795056283" defer></script>
+<link rel="stylesheet" href="http://localhost/css/action-controls.css">
+<script nonce="HZh7emGEdu2LrZ+qXXDyZAq7hAEIhIQPCD1hTxqA1TQ=" src="http://localhost/js/button-actions.js?v=1795919305" defer></script>
+    <meta name="medical-terminology-search-url" content="http://localhost/medical-terminology/search">
+<meta name="csrf-token" content="VNKheAaNYH0potFzVLs4YHwAkWogNi7uEj1UPoU3">
+<link rel="stylesheet" href="http://localhost/css/bhw/medical-autocomplete.css?v=1794061109">
+<script nonce="HZh7emGEdu2LrZ+qXXDyZAq7hAEIhIQPCD1hTxqA1TQ=" src="http://localhost/js/medical-autocomplete.js?v=1794629070" defer></script>
+    <link rel="stylesheet" href="http://localhost/css/bhw/sidebar.css?v=1793755559">
+    <link rel="stylesheet" href="http://localhost/css/bhw/mobile.css" media="screen and (max-width: 768px)">
+    <link rel="stylesheet" href="http://localhost/css/sidebar-scroll.css?v=1794629070">
+    <script nonce="HZh7emGEdu2LrZ+qXXDyZAq7hAEIhIQPCD1hTxqA1TQ=" src="http://localhost/js/bhw-mobile.js" defer></script>
+    <script nonce="HZh7emGEdu2LrZ+qXXDyZAq7hAEIhIQPCD1hTxqA1TQ=" src="http://localhost/js/sidebar-navigation.js?v=1793755559" defer></script>
+    <link rel="stylesheet" href="http://localhost/css/typography.css?v=1796269052">
+</head>
+<body data-appearance-role="bhw" class="theme-dark font-normal">
+<link rel="stylesheet" href="http://localhost/css/global-loader.css?v=1795566236">
+<div id="global-loader" class="active gl-boot" role="status" aria-live="polite">
+    <div class="logo-spinner-wrapper">
+        <div class="spinner-ring-blue"></div>
+        <div class="spinner-ring-white"></div>
+        <img src="http://localhost/images/barangay-amuyong.png" alt="" class="spinner-logo">
+    </div>
+    <span class="loader-status-text">Loading...</span>
+</div>
+<script nonce="HZh7emGEdu2LrZ+qXXDyZAq7hAEIhIQPCD1hTxqA1TQ=" src="http://localhost/js/global-loader.js?v=1795566236"></script>
+
+
+<script nonce="HZh7emGEdu2LrZ+qXXDyZAq7hAEIhIQPCD1hTxqA1TQ=" src="http://localhost/js/vaccination-eligibility.js?v=1793755559" defer></script>
+
+<script nonce="HZh7emGEdu2LrZ+qXXDyZAq7hAEIhIQPCD1hTxqA1TQ=" src="http://localhost/js/bhw/citizen_show-inline-2.js?v=1794629070"></script>
+
+<script nonce="HZh7emGEdu2LrZ+qXXDyZAq7hAEIhIQPCD1hTxqA1TQ=" src="http://localhost/js/bhw/citizen_show-inline-3.js?v=1794629070"></script>
+
+    <div class="dashboard">
+
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="bhwSidebar" role="navigation" aria-label="Primary navigation" tabindex="0" style="display: flex; flex-direction: column; height: 100vh;">
+        
+        <div class="top sidebar-header">
+            <a class="sidebar-brand" href="/home" aria-label="BHEAMS home">
+                <img src="http://localhost/images/barangay-amuyong.png" alt="">
+                <span>BHEAMS</span>
+            </a>
+            <button type="button" class="topbutton sidebar-toggle" aria-label="Toggle sidebar" aria-controls="bhwSidebar" aria-expanded="true">
+                <i class="bx bx-chevron-left" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <!-- MAIN NAVIGATION LINKS -->
+        <div class="sidebar-nav" tabindex="0" aria-label="Navigation links">
+        <ul style="flex-grow: 1; list-style: none; padding: 0; margin: 0;">
+            <li>
+                <a href="/home">
+                    <i class="bx bx-home"></i>
+                    <span class="nav-item">Home</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/citizenlist">
+                    <i class="bx bx-user"></i>
+                    <span class="nav-item">Citizen</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/bhw/families">
+                    <i class="bx bx-group"></i>
+                    <span class="nav-item">Families</span>
+                </a>
+            </li>
+
+            
+            <li>
+                <a href="/supplies">
+                    <i class="bx bx-package"></i>
+                    <span class="nav-item">Supplies</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/calendar">
+                    <i class="bx bx-calendar"></i>
+                    <span class="nav-item">Calendar</span>
+                </a>
+            </li>
+
+            
+            <li>
+                <a href="/referrals">
+                    <i class="bx bx-export"></i>
+                    <span class="nav-item">Referrals</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/announcements">
+                    <i class="bx bxs-megaphone"></i>
+                    <span class="nav-item">Announcements</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/qr-scanner">
+                    <i class="bx bx-scan"></i>
+                    <span class="nav-item">QR Checker</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost/archive">
+                    <i class="bx bx-archive"></i>
+                    <span class="nav-item">Archive</span>
+                </a>
+            </li>
+        </ul>
+        </div>
+
+        <div class="sidebar-bottom" style="margin-top: auto; border-top: 1px solid rgba(255,255,255,0.1);">
+            <ul style="list-style: none; padding: 0; margin: 0;">
+                <li>
+                    <a href="/settings">
+                        <i class="bx bx-cog"></i>
+                        <span class="nav-item">Settings</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-account">
+    <span class="sidebar-avatar" aria-hidden="true">
+        <i class="bx bx-user"></i>
+    </span>
+    <span class="sidebar-account-copy">
+        <span class="sidebar-account-name">Bhw Theme Test</span>
+        <span class="sidebar-account-role">BHW User</span>
+    </span>
+    <form method="POST" action="http://localhost/logout" class="logout-form sidebar-account-logout" data-no-loader="true">
+        <input type="hidden" name="_token" value="VNKheAaNYH0potFzVLs4YHwAkWogNi7uEj1UPoU3" autocomplete="off">        <button type="submit" aria-label="Log out" title="Log out">
+            <i class="bx bx-log-out" aria-hidden="true"></i>
+        </button>
+    </form>
+</div>
+        </div>
+
+    </div>
+
+    <!-- MAIN -->
+    <div class="main-content">
+        <div class="top-bar" id="accountHeader">
+            <div class="header-user" style="margin-left:auto; font-weight:500; color:#334155;">Bhw Theme Test</div>
+        </div>
+        
+<div class="page-top">
+
+    <div class="page-title">
+
+        <h1>Citizen Details</h1>
+
+        <p>View and update citizen information</p>
+
+    </div>
+
+    <div class="right">
+        <a href="http://localhost/citizenlist" class="btn-secondary" style="text-decoration: none !important;" data-ui-action="secondary" data-citizen-list-back>&larr; Back</a>
+                    <button type="button" class="btn-primary" id="editBtn" data-csp-action="enableEdit" data-ui-action="secondary">Edit</button>
+            </div>
+</div>
+
+<div class="info-card">
+    <div class="card">
+        <form id="vaccinationForm" method="POST" action="http://localhost/citizen/1/vaccination" data-citizen-birth-date="1990-01-01">
+            <input type="hidden" name="_token" value="VNKheAaNYH0potFzVLs4YHwAkWogNi7uEj1UPoU3" autocomplete="off">            <input type="hidden" id="vaccineSelectionToken" name="vaccine_selection_token" value="">
+        </form>
+
+        <form id="citizen-photo-form" method="POST" action="http://localhost/citizen/1/photo" enctype="multipart/form-data">
+        <input type="hidden" name="_token" value="VNKheAaNYH0potFzVLs4YHwAkWogNi7uEj1UPoU3" autocomplete="off">        <input type="hidden" name="_method" value="PUT">    </form>
+        <form method="POST"
+
+              action="http://localhost/citizen/1"
+
+              id="citizenForm">
+
+            <input type="hidden" name="_token" value="VNKheAaNYH0potFzVLs4YHwAkWogNi7uEj1UPoU3" autocomplete="off">
+            <input type="hidden" name="_method" value="PUT">
+            <input type="hidden" name="citizen_edit_form" value="1">
+
+            
+            <h2>
+
+                Sample Resident
+
+            </h2>
+
+            
+
+            <h3 class="citizen-section-title">Basic Information</h3>
+
+            <div class="citizen-photo-section">
+            <input id="photo" class="citizen-photo-input" name="photo" type="file" form="citizen-photo-form" accept="image/jpeg,image/png,image/webp" required disabled data-auto-confirm aria-label="Choose a citizen photo">
+        <label class="citizen-photo-frame" for="photo">
+                    <span class="citizen-photo-empty">No photo</span>
+                            <span class="citizen-photo-overlay">Add photo</span>
+            </label>
+    <button type="button" class="btn-secondary" id="openEditManualPicker" style="display:none;" data-ui-action="secondary">Assign without family</button>
+
+        
+            <p id="photo-preview-error" class="citizen-photo-error" role="alert" hidden></p>
+
+        <dialog class="citizen-photo-dialog" id="photo-confirm-dialog" aria-labelledby="photo-confirm-title" aria-describedby="photo-confirm-description">
+            <h2 id="photo-confirm-title">Confirm photo change</h2>
+            <p id="photo-confirm-description">Review the new photo before saving it to the citizen's health ID.</p>
+            <div class="citizen-photo-previews">
+                <figure>
+                    <figcaption>Current photo</figcaption>
+                                            <p>No current photo.</p>
+                                    </figure>
+                <figure>
+                    <figcaption>New photo</figcaption>
+                    <img class="citizen-photo-image" id="confirm-photo-image" alt="Preview of new citizen photo">
+                </figure>
+            </div>
+            <div class="citizen-photo-actions">
+                <button class="btn-secondary" id="photo-confirm-cancel" type="button" autofocus>Cancel</button>
+                <button class="btn-primary" id="photo-confirm-save" type="button">Confirm change</button>
+            </div>
+        </dialog>
+        <script nonce="HZh7emGEdu2LrZ+qXXDyZAq7hAEIhIQPCD1hTxqA1TQ=" src="http://localhost/js/citizen-photo-settings.js"></script>
+    </div>
+
+            <label for="Citizen_FName">First Name</label>
+
+            <input type="text"
+
+                   id="Citizen_FName"
+
+                   name="Citizen_FName"
+
+                   value="Sample"
+
+                   disabled>
+
+            <label for="Citizen_MName">Middle Name</label>
+
+            <input type="text"
+
+                    id="Citizen_MName"
+
+                    name="Citizen_MName"
+
+                    value=""
+
+                    placeholder="Enter middle name"
+
+                    disabled>
+
+            <label for="Citizen_LName">Last Name</label>
+
+            <input type="text"
+
+                   id="Citizen_LName"
+
+                   name="Citizen_LName"
+
+                   value="Resident"
+
+                   disabled>
+
+            <label for="Citizen_Age">Age</label>
+
+            <input type="number"
+
+                   id="Citizen_Age"
+
+                   name="Citizen_Age"
+
+                   min="0"
+
+                   value=""
+
+                   disabled>
+
+            <label for="Citizen_BirthDate">Birthdate</label>
+
+            <input type="date"
+
+                   id="Citizen_BirthDate"
+
+                   name="Citizen_BirthDate"
+
+                   value="1990-01-01"
+
+                   disabled>
+
+            <label for="Citizen_ContactNo">Contact Number</label>
+
+            <input type="text"
+
+                   id="Citizen_ContactNo"
+
+                   name="Citizen_ContactNo"
+
+                   value=""
+
+                   disabled>
+
+            <label for="Citizen_Purok">Purok</label>
+
+            <input type="text"
+                   id="Citizen_Purok"
+                   name="Citizen_Purok"
+                   value="Purok 1"
+                   disabled
+                   readonly>
+
+                 <label for="Citizen_Subgroup">Purok Subgroup</label>
+                 <input type="text"
+                     id="Citizen_Subgroup"
+                     value="Not assigned"
+                     disabled
+                     readonly>
+
+            <hr class="citizen-section-divider">
+
+            
+
+            <h3 class="citizen-section-title">Family Information</h3>
+
+            <div class="family-info-row">
+                <div class="family-info-field">
+                    <label for="displayFamilyId">Family ID</label>
+                    <input type="text" id="displayFamilyId" value="None" disabled>
+                </div>
+
+                <div class="family-info-field" id="displayFamilyNameField">
+                    <label for="displayFamilyName">Family Name</label>
+                    <input type="text" id="displayFamilyName" value="No Family Assigned" disabled>
+                </div>
+
+                <div class="family-info-field">
+                    <label for="displaySubgroupName">Subgroup / Purok Section</label>
+                    <input type="text" id="displaySubgroupName" value="None" disabled>
+                </div>
+            </div>
+
+            <div id="familyEditContainer" style="display: none;">
+
+                <input type="hidden" name="family_id" id="familySelect" value="">
+
+                <input type="hidden" name="subgroup_id" id="editSubgroupId" value="">
+
+                <label>Assignment</label>
+
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+
+                    <button type="button" class="btn btn-secondary" id="openEditFamilyPicker" data-ui-action="secondary">Select Family</button>
+
+                </div>
+
+            </div>
+
+            <hr class="citizen-section-divider">
+
+            
+
+            <h3 class="citizen-section-title">Physical Information</h3>
+
+                 <label for="Citizen_Height">Height (cm)</label>
+                 <input type="number" id="Citizen_Height" name="Citizen_Height" min="0" step="0.01" value="" placeholder="e.g. 165.50" disabled>
+
+                 <label for="Citizen_Weight">Weight (kg)</label>
+                 <input type="number" id="Citizen_Weight" name="Citizen_Weight" min="0" step="0.01" value="" placeholder="e.g. 55.50" disabled>
+
+            <label for="Citizen_Sex">Sex</label>
+
+            <select id="Citizen_Sex" name="Citizen_Sex" disabled>
+
+                <option value="">Select Sex</option>
+
+                <option value="Male"
+
+                    >
+
+                    Male
+
+                </option>
+
+                <option value="Female"
+
+                    >
+
+                    Female
+
+                </option>
+
+            </select>
+
+            <hr class="citizen-section-divider">
+
+            
+
+            <h3 class="citizen-section-title">Housing Status</h3>
+
+            <label for="Citizen_HousingStatus">Residence Type</label>
+
+            <select id="Citizen_HousingStatus"
+
+                    name="Citizen_HousingStatus"
+
+                    disabled>
+
+                <option value="">Select Housing Status</option>
+
+                <option value="Permanent Resident"
+
+                    >
+
+                    Permanent Resident
+
+                </option>
+
+                <option value="Renter"
+
+                    >
+
+                    Renter
+
+                </option>
+
+            </select>
+
+            <hr class="citizen-section-divider">
+
+
+            
+
+            <div id="familyPlanningSection"  hidden >
+            <h3 class="citizen-section-title">Health &amp; Family Planning</h3>
+            <p id="familyPlanningAgeNotice"  hidden >Pregnancy can be edited from age 15; birth control pills from age 16.</p>
+
+            <div class="citizen-status-field">
+
+                <label for="Citizen_Pregnant">Pregnant</label>
+
+                <select id="Citizen_Pregnant" name="Citizen_Pregnant" disabled>
+
+                    <option value="0"
+
+                        selected>
+
+                        No
+
+                    </option>
+
+                    <option value="1"
+
+                        >
+
+                        Yes
+
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="citizen-status-field" id="pillsField"  hidden >
+
+                <label for="Citizen_InPills">Using Birth Control Pills</label>
+
+                <select id="Citizen_InPills" name="Citizen_InPills" disabled>
+
+                    <option value="0"
+
+                        selected>
+
+                        No
+
+                    </option>
+
+                    <option value="1"
+
+                        >
+
+                        Yes
+
+                    </option>
+
+                </select>
+
+            </div>
+            </div>
+
+            <hr class="citizen-section-divider">
+
+            
+
+            <h3 class="citizen-section-title">Vital Status</h3>
+
+            <label>Resident Status</label>
+
+            <input type="text"
+
+                   id="displayDeceasedStatus"
+
+                   value="Living"
+
+                   disabled>
+
+            
+
+            <input type="hidden"
+
+                   id="Citizen_IsDeceased"
+
+                   name="Citizen_IsDeceased"
+
+                   value="0">
+
+            <hr class="citizen-section-divider">
+
+            <hr class="citizen-section-divider">
+
+            
+
+            <div class="deceased-section-box">
+
+                <h3 class="citizen-section-title" style="color: #991b1b; margin-top: 0;">Deceased Registry Status</h3>
+
+                <p style="font-size: 13px; color: #b91c1c; margin-bottom: 12px;">
+
+                    Marking this resident as deceased will archive their active status across barangay tracking records.
+
+                </p>
+
+                <label style="display: flex; align-items: center; gap: 8px; font-weight: bold; cursor: pointer;">
+
+                    <input type="checkbox" id="markDeceasedCheckbox" disabled style="width: 18px; height: 18px;">
+
+                    <span>Mark this resident as Deceased</span>
+
+                </label>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- IMMUNIZATION / VACCINATION -->
+            <section class="immunization-section diagnosis-panel" aria-labelledby="immunizationTitle">
+                <div class="immunization-heading diagnosis-panel-head">
+                    <div>
+                        <h3 id="immunizationTitle">Immunization / Vaccination</h3>
+                        <p>Select a vaccine, record the dose/booster, date and save it to this citizen's history.</p>
+                    </div>
+                    <span class="diagnosis-count">0 Records</span>
+                </div>
+
+                                
+                
+                                    <div class="immunization-form-grid edit-gated-form" id="vaccinationEntryForm" style="display:none;">
+                        <div class="immunization-field">
+                            <label for="vaccine_name">Vaccine Name</label>
+                            <select id="vaccine_name" name="vaccine_name" form="vaccinationForm" data-medical-autocomplete="vaccine" required>
+                                <option value="" disabled selected>-- Select Vaccine --</option>
+                                                            </select>
+                        </div>
+
+                        <div class="immunization-field">
+                            <label for="dose_number">Dose / Booster</label>
+                            <select id="dose_number" name="dose_number" form="vaccinationForm" required>
+                                <option value="" disabled selected>-- Select Dose/Booster --</option>
+                                                                <option value="Booster">Booster</option>
+                                <option value="Dose not specified">Dose not specified</option>
+                            </select>
+                        </div>
+
+                        <div class="immunization-field">
+                            <label for="date_administered">Date Administered</label>
+                            <input type="date" id="date_administered" name="date_administered" value="2026-12-04" max="2026-12-04" form="vaccinationForm" required>
+                        </div>
+
+                        <label class="immunization-field historical-vaccination-option" style="grid-column: 1 / -1;">
+                            <span>
+                                <input type="checkbox" id="historical_recording" name="historical_recording" value="1" form="vaccinationForm">
+                                Record a vaccine that was already administered (clinical age eligibility not confirmed)
+                            </span>
+                        </label>
+
+                        <input type="hidden" id="administered_by" name="administered_by" value="Bhw Theme Test" form="vaccinationForm">
+
+                        <div class="immunization-action-wrapper diagnosis-actions record-form-actions">
+                            <button type="button" class="diagnosis-clear" id="clearVaccinationBtn" data-ui-action="reset">Clear</button>
+                            <button type="submit" class="btn-primary" form="vaccinationForm" data-ui-action="primary">Add Vaccination</button>
+                        </div>
+                    </div>
+                    <p id="vaccinationEligibilityMessage" class="immunization-preview-note" role="status" aria-live="polite">
+                        Available status uses configured vaccine-specific age rules on the administration date. Other recognized vaccines require historical recording.
+                    </p>
+                
+                                    <div class="immunization-history" style="margin-bottom: 18px;">
+                        <h4>Scheduled Immunizations</h4>
+                                                    <p>No pending immunization schedules.</p>
+                                            </div>
+                
+                <div class="immunization-history">
+                    <h4>Immunization History</h4>
+                                            <div class="diagnosis-empty">No immunization records yet.</div>
+                                    </div>
+            </section>
+            
+<!-- ================================================================
+
+     MAINTENANCE MEDICINE
+
+     ================================================================ -->
+
+<section class="maintenance-container-box diagnosis-panel" aria-labelledby="maintenanceTitle">
+    <div class="diagnosis-panel-head">
+        <div>
+            <h3 id="maintenanceTitle">Maintenance Medicines</h3>
+            <p class="diagnosis-subtitle">Recorded maintenance medicines and medication details</p>
+        </div>
+        <span class="diagnosis-count">0 Records</span>
+    </div>
+
+    
+    
+    
+        <div class="diagnosis-empty">
+            <strong style="display:block;color:#334155">No Maintenance Medicines Recorded</strong>
+            <span>Add a new record using the entry form below.</span>
+        </div>
+
+    
+    <form id="maintenanceForm" class="maintenance-form edit-gated-form" method="POST" action="http://localhost/health-record/maintenance" style="display:none;">
+        <input type="hidden" name="_token" value="VNKheAaNYH0potFzVLs4YHwAkWogNi7uEj1UPoU3" autocomplete="off">        <input type="hidden" name="citizen_id" value="1">
+
+        <div class="maintenance-form-grid">
+            <div class="maintenance-form-field">
+                <label for="maintenance_medicine_name">Medicine Name</label>
+                <input type="text" name="medicine_name" id="maintenance_medicine_name" class="maintenance-field" data-medical-autocomplete="medicine" value="" placeholder="Enter medicine name" maxlength="255" required>
+            </div>
+            <div class="maintenance-form-field">
+                <label for="maintenance_quantity">Quantity</label>
+                <input type="number" name="quantity_dispensed" id="maintenance_quantity" class="maintenance-field" value="1" min="1" max="100000" step="1" placeholder="e.g. 30" required>
+            </div>
+            <div class="maintenance-form-field">
+                <label for="maintenance_dosage">Dosage</label>
+                <input type="text" name="dosage" id="maintenance_dosage" class="maintenance-field" value="" placeholder="e.g. 500 mg" maxlength="100" required>
+            </div>
+            <div class="maintenance-form-field">
+                <label for="maintenance_frequency">Frequency</label>
+                <input type="text" name="frequency" id="maintenance_frequency" class="maintenance-field" value="" placeholder="e.g. Once daily" maxlength="100" required>
+            </div>
+            <div class="maintenance-form-field">
+                <label for="maintenance_start_date">Start Date</label>
+                <input type="date" name="start_date" id="maintenance_start_date" class="maintenance-field" value="2026-12-04" required>
+            </div>
+            <div class="maintenance-form-field">
+                <label for="maintenance_end_date">End Date (Optional)</label>
+                <input type="date" name="end_date" id="maintenance_end_date" class="maintenance-field" value="">
+            </div>
+            <div class="maintenance-form-field maintenance-form-field-full">
+                <label for="maintenance_notes">Notes</label>
+                <textarea name="notes" id="maintenance_notes" class="maintenance-field" maxlength="2000" placeholder="Additional instructions or notes..."></textarea>
+            </div>
+        </div>
+        <div class="diagnosis-actions record-form-actions">
+            <button type="button" class="diagnosis-clear" id="clearMaintenanceBtn" data-ui-action="reset">Clear</button>
+            <button type="submit" class="btn-primary" data-ui-action="primary">Add Maintenance</button>
+        </div>
+    </form>
+
+    <div id="medicinePickerModal" class="medicine-picker-modal" role="dialog" aria-modal="true" aria-labelledby="medicinePickerTitle" aria-hidden="true">
+
+        <div class="medicine-picker-dialog">
+
+            <div class="medicine-picker-header">
+
+                <div>
+
+                    <h3 id="medicinePickerTitle">Select Existing Medicine</h3>
+
+                    <p>Showing 10 medicines per page.</p>
+
+                </div>
+
+                <button type="button" id="closeMedicinePicker" class="medicine-picker-close" aria-label="Close medicine picker" data-ui-action="secondary">&times;</button>
+
+            </div>
+
+            <div>
+
+                
+                    <p>No medicines are currently available in supplies.</p>
+
+                
+            </div>
+
+            
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Diagnosis history first, followed by the clinical diagnosis form -->
+<section class="diagnosis-page" aria-labelledby="diagnosisHistoryTitle">
+<style nonce="HZh7emGEdu2LrZ+qXXDyZAq7hAEIhIQPCD1hTxqA1TQ=">
+.diagnosis-page{display:grid;gap:24px;margin:24px 0;color:#0f172a}.diagnosis-panel{background:#fff;border:1px solid #dbe4ef;border-radius:16px;padding:24px;box-shadow:0 1px 3px #0f172a0b}.diagnosis-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;margin-bottom:20px;border-bottom:1px solid #edf2f7}.diagnosis-panel h3{font-size:20px;font-weight:700;margin:0;color:#0f172a}.diagnosis-subtitle{font-size:12px;color:#64748b;margin:4px 0 0}.diagnosis-count{font-size:12px;border:1px solid #dbe4ef;border-radius:999px;background:#f1f5f9;padding:5px 12px;white-space:nowrap}.diagnosis-history-card{border:1px solid #dbe4ef;border-radius:12px;margin-bottom:14px;overflow:hidden;box-shadow:0 1px 2px #0f172a0a}.diagnosis-history-card:last-child{margin-bottom:0}.diagnosis-history-card:before{content:"";display:block;height:4px;background:#3b82f6}.diagnosis-history-inner{padding:18px 20px}.diagnosis-history-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.diagnosis-history-title{font-weight:700;font-size:15px}.diagnosis-pill{display:inline-block;font-size:11px;color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;border-radius:999px;padding:3px 10px;margin-left:6px}.diagnosis-meta{font-size:12px;color:#8190a5;margin-top:5px}.diagnosis-vitals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;background:#f8fafc;border:1px solid #edf2f7;border-radius:12px;padding:14px;margin-top:14px}.diagnosis-vitals span{display:block;font-size:10px;color:#8190a5;text-transform:uppercase;letter-spacing:.04em}.diagnosis-vitals strong{font-size:12px;color:#0f172a}.diagnosis-notes{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;font-size:12px;background:#f8fafc;border:1px solid #edf2f7;border-radius:9px;padding:11px;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-height:110px;overflow-y:auto;overflow-x:hidden;line-height:1.5}.diagnosis-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.diagnosis-field{display:flex;flex-direction:column;gap:7px;min-width:0}.diagnosis-field.full{grid-column:1/-1}.diagnosis-field label{font-size:12px;font-weight:600;color:#334155}.diagnosis-field input,.diagnosis-field select,.diagnosis-field textarea{box-sizing:border-box;width:100%;padding:11px 13px;border:1px solid #dbe4ef;border-radius:10px;background:#f8fafc;color:#0f172a;font:inherit;font-size:13px}.diagnosis-field textarea{resize:vertical}.diagnosis-vitals-panel{background:#f8fafc;border:1px solid #dbe4ef;border-radius:12px;padding:16px;margin-top:18px}.diagnosis-vitals-head{display:flex;justify-content:space-between;gap:10px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid #e2e8f0;font-size:12px;font-weight:700;text-transform:uppercase}.diagnosis-bmi{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid #dbe4ef;border-radius:10px;padding:12px;margin-top:14px;font-size:12px}.diagnosis-bmi-status{display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:8px;padding:5px 11px;font-size:12px;font-weight:600;white-space:nowrap}.diagnosis-bmi-empty{color:#64748b;background:#f1f5f9;border-color:#e2e8f0}.diagnosis-bmi-underweight{color:#1d4ed8;background:#eff6ff;border-color:#bfdbfe}.diagnosis-bmi-normal{color:#047857;background:#ecfdf5;border-color:#a7f3d0}.diagnosis-bmi-overweight{color:#b45309;background:#fffbeb;border-color:#fde68a}.diagnosis-bmi-obese{color:#b91c1c;background:#fef2f2;border-color:#fecaca}.diagnosis-actions{display:flex;align-items:center;justify-content:flex-start;gap:10px;margin-top:20px}.diagnosis-actions button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;width:auto;border:1px solid transparent;border-radius:8px;padding:9px 16px;font-size:13px;line-height:1.4;font-weight:600;cursor:pointer}.diagnosis-clear{background:#f1f5f9;color:#334155;border-color:#e2e8f0}.diagnosis-save{background:#2563eb;color:#fff;flex:0 0 auto;box-shadow:0 2px 5px #2563eb20}.diagnosis-empty{border:2px dashed #dbe4ef;border-radius:12px;background:#f8fafc;text-align:center;padding:32px 16px;color:#64748b;font-size:13px}.diagnosis-delete{font-size:11px;color:#94a3b8;background:#f1f5f9;border:1px solid #dbe4ef;padding:5px 10px;border-radius:8px}.diagnosis-error{color:#b91c1c;font-size:12px}.immunization-history-card{margin-top:14px}.immunization-history-card:first-of-type{margin-top:0}.immunization-history>h4{margin:0 0 14px;font-size:15px;font-weight:700;color:#0f172a}.diagnosis-add-section{margin-top:24px;padding-top:22px;border-top:1px solid #e2e8f0}.diagnosis-add-section .diagnosis-panel-head{margin-bottom:18px}@media(max-width:640px){.diagnosis-panel{padding:16px}.diagnosis-vitals{grid-template-columns:repeat(2,minmax(0,1fr))}.diagnosis-form-grid{grid-template-columns:1fr}.diagnosis-field.full{grid-column:auto}.diagnosis-history-top{flex-direction:column}.diagnosis-actions{flex-direction:column}.diagnosis-actions button{width:100%}}
+</style>
+<div class="diagnosis-panel">
+ <div class="diagnosis-panel-head"><div><h3 id="diagnosisHistoryTitle">Diagnosis History</h3><p class="diagnosis-subtitle">Chronological history of diagnoses, vitals, &amp; clinical assessments</p></div><span class="diagnosis-count">0 Records</span></div>
+    <div class="diagnosis-empty"><strong style="display:block;color:#334155">No Diagnosis History Recorded</strong><span>Add a new record using the entry form below.</span></div> <div class="diagnosis-add-section edit-gated-form" style="display:none;">
+ <div class="diagnosis-panel-head"><div><h3>Add Clinical Diagnosis</h3><p class="diagnosis-subtitle">Record a new diagnosis and current patient vitals</p></div></div>
+ <form id="diagnosisForm" method="POST" action="http://localhost/health-record/store"><input type="hidden" name="_token" value="VNKheAaNYH0potFzVLs4YHwAkWogNi7uEj1UPoU3" autocomplete="off"> <input type="hidden" name="citizen_id" value="1">
+ <div class="diagnosis-form-grid">
+  <div class="diagnosis-field full"><label for="diagnosisInput">Primary Diagnosis <span style="color:#ef4444">*</span></label><textarea name="diagnosis" id="diagnosisInput" data-medical-autocomplete="diagnosis" required rows="2" placeholder="e.g. Mild Seasonal Upper Respiratory Infection"></textarea></div>
+  <div class="diagnosis-field"><label for="severityInput">Severity / Status</label><select name="severity" id="severityInput"><option>Low / Mild</option><option>Moderate</option><option>High / Severe</option><option>Critical</option><option>Resolved</option></select></div>
+  <div class="diagnosis-field"><label for="recordDateInput">Assessment Date <span style="color:#ef4444">*</span></label><input type="date" name="record_date" id="recordDateInput" required value="2026-12-04"></div>
+ </div>
+ <div class="diagnosis-vitals-panel"><div class="diagnosis-vitals-head"><span>Record Patient Vitals</span><span style="font-size:10px;color:#2563eb;text-transform:none">Auto-BMI Enabled</span></div>
+ <div class="diagnosis-form-grid">
+  <div class="diagnosis-field"><label for="weightInput">Weight (kg)</label><input type="number" name="weight" id="weightInput" step="0.1" min="1" max="500" placeholder="70"></div>
+  <div class="diagnosis-field"><label for="heightInput">Height (cm)</label><input type="number" name="height" id="heightInput" step="0.1" min="1" max="300" placeholder="178"></div>
+ </div><div class="diagnosis-bmi"><div><span style="display:block;color:#64748b;font-size:10px">Calculated BMI</span><strong id="bmiDisplay" style="font-size:17px">—</strong></div><span id="bmiStatus" class="diagnosis-bmi-status diagnosis-bmi-empty">Enter Height &amp; Weight</span></div>
+ <div class="diagnosis-form-grid" style="margin-top:14px"><div class="diagnosis-field"><label for="temperatureInput">Temp (°C) <span style="font-weight:400;color:#64748b">Optional</span></label><input type="number" name="temperature" id="temperatureInput" step="0.1" min="25" max="45" placeholder="36.6"></div><div class="diagnosis-field"><label for="bloodPressureInput">BP (mmHg)</label><input type="text" name="blood_pressure" id="bloodPressureInput" maxlength="20" placeholder="120/80"></div></div>
+ </div>
+ <div class="diagnosis-field" style="margin-top:18px"><label for="commentsInput">Clinical Comments / Notes</label><textarea name="comments" id="commentsInput" rows="3" placeholder="Enter clinical observations, prescribed medications, or follow-up recommendations..."></textarea></div>
+ <div class="diagnosis-actions"><button type="button" class="diagnosis-clear" id="clearDiagnosisBtn" data-ui-action="reset">Clear</button><button type="submit" class="diagnosis-save" id="saveDiagnosisBtn" data-ui-action="primary">Save Record</button></div>
+</form></div>
+</div>
+</section>
+
+<style nonce="HZh7emGEdu2LrZ+qXXDyZAq7hAEIhIQPCD1hTxqA1TQ=">
+    .record-form-actions { display:flex; align-items:center; justify-content:flex-start; flex-wrap:wrap; gap:10px; margin-top:14px; }
+    .record-form-actions button { display:inline-flex; align-items:center; justify-content:center; width:auto; min-height:40px; padding:9px 16px; border-radius:8px; font-size:13px; line-height:1.4; font-weight:600; cursor:pointer; }
+    .record-form-actions .diagnosis-clear { border:1px solid #e2e8f0; background:#f1f5f9; color:#334155; }
+    .record-form-actions .btn-primary { border:1px solid #0e42b1; background:#0e42b1; color:#fff; }
+    @media(max-width:640px) { .record-form-actions { flex-direction:column; align-items:stretch; } .record-form-actions button { width:100%; } }
+
+    .edit-assignment-modal { display:none; position:fixed; inset:0; z-index:9999; align-items:center; justify-content:center; padding:20px; background:rgba(15,23,42,.55); }
+
+    .edit-assignment-modal.open { display:flex; }
+
+    .edit-assignment-box { width:min(700px,100%); max-height:90vh; overflow:auto; padding:24px; border-radius:12px; background:#fff; box-shadow:0 20px 50px rgba(15,23,42,.25); }
+
+    .edit-assignment-list { display:grid; gap:8px; max-height:55vh; overflow:auto; }
+
+    .edit-assignment-option { display:flex; justify-content:space-between; gap:12px; padding:12px; border:1px solid #dbe3ef; border-radius:7px; background:#fff; cursor:pointer; text-align:left; }
+
+    .edit-assignment-option:hover { border-color:#2563eb; background:#eff6ff; }
+
+</style>
+
+<div class="edit-assignment-modal" id="editFamilyPicker" aria-hidden="true">
+
+    <div class="edit-assignment-box">
+
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+
+            <h2 style="margin:0;">Select Family</h2>
+
+            <button type="button" class="family-picker-close" data-close-edit-modal data-ui-action="secondary">&times;</button>
+
+        </div>
+
+        <input type="search" id="editFamilySearch" class="form-control" placeholder="Search family..." style="margin:16px 0;">
+
+        <div class="edit-assignment-list">
+
+            
+        </div>
+
+    </div>
+
+</div>
+
+<div class="edit-assignment-modal" id="editManualPicker" aria-hidden="true">
+    <div class="edit-assignment-box">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h2 style="margin:0;">Select Purok / Subgroup</h2>
+            <button type="button" class="family-picker-close" data-close-edit-modal data-ui-action="secondary">&times;</button>
+        </div>
+        <div class="edit-assignment-list" style="margin-top:16px;">
+                            <strong style="color:#173b82;">Purok 1</strong>
+                                    <button type="button" class="edit-assignment-option edit-manual-option" data-purok="Purok 1" data-subgroup-id="1" data-subgroup-name="Subgroup A" data-ui-action="secondary"><span>Purok 1 / Subgroup A</span><span>Select</span></button>
+                                    </div>
+    </div>
+</div>
+
+<div class="citizen-form-actions" style="display:flex; justify-content:flex-end; gap:10px; margin:24px 0;">
+    <button type="button" class="btn-primary" id="saveBtn" style="display:none;" data-csp-action="handlePreSaveCheck" data-ui-action="primary">Save Changes</button>
+    <button type="button" class="btn-secondary" id="cancelBtn" style="display:none;" data-csp-action="disableEdit" data-ui-action="secondary">Cancel</button>
+</div>
+
+
+
+<div id="deceasedConfirmModal" class="deceased-modal-overlay">
+
+    <div class="deceased-modal-box">
+
+        <h2 style="color: #991b1b; font-size: 20px; font-weight: bold; margin-bottom: 10px;">
+
+            Mark Citizen as Deceased?
+
+        </h2>
+
+        <p style="color: #4b5563; margin-bottom: 20px; font-size: 14px;">
+
+            Are you sure you want to update <strong>Sample Resident</strong> as deceased? This will change their vital status record.
+
+        </p>
+
+        <div class="deceased-modal-buttons">
+
+            <button type="button" class="btn-secondary" data-csp-action="closeDeceasedModal" data-ui-action="secondary">Cancel</button>
+
+            <button type="button" class="btn-danger" id="confirmDeceasedSaveBtn" style="background: #dc2626; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold;" data-ui-action="danger">Yes, Mark Deceased</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script nonce="HZh7emGEdu2LrZ+qXXDyZAq7hAEIhIQPCD1hTxqA1TQ=">
+
+let originalData = {};
+
+let originalFamilyDatabaseId = "";
+
+let originalFamilyCode = "";
+
+let originalFamilyName = "No Family Assigned";
+
+let originalFamilySubgroup = "None";
+
+function enableEdit() {
+
+    const form = document.getElementById('citizenForm');
+    const photoField = document.getElementById('photo');
+    if (photoField) photoField.disabled = false;
+
+    const inputs = form.querySelectorAll('input:not([type="hidden"]), select');
+
+    originalData = {};
+
+    inputs.forEach(field => {
+
+        if (field.name) {
+
+            originalData[field.name] = field.value;
+
+            field.disabled = false;
+
+        }
+
+    });
+
+    const subgroupField = document.getElementById('Citizen_Subgroup');
+    if (subgroupField) {
+        subgroupField.readOnly = true;
+        subgroupField.disabled = true;
+        subgroupField.setAttribute('aria-readonly', 'true');
+    }
+
+    const deceasedInput = document.getElementById('Citizen_IsDeceased');
+
+    const markCheckbox = document.getElementById('markDeceasedCheckbox');
+
+    markCheckbox.disabled = false;
+
+    markCheckbox.checked = deceasedInput.value === '1';
+
+    ['displayFamilyId', 'displayFamilyName', 'displaySubgroupName', 'displayDeceasedStatus'].forEach(id => {
+
+        document.getElementById(id).disabled = true;
+
+    });
+
+    document.getElementById('displayFamilyNameField').style.display = 'none';
+
+    document.getElementById('familyEditContainer').style.display = 'block';
+
+    document.getElementById('openEditManualPicker').style.display = 'inline-block';
+
+    document.getElementById('openEditManualPicker').disabled = Boolean(originalFamilyDatabaseId);
+
+    document.getElementById('saveBtn').style.display = 'inline-block';
+
+    document.getElementById('cancelBtn').style.display = 'inline-block';
+
+    document.getElementById('editBtn').style.display = 'none';
+    setEditGatedState(true);
+    if (window.updateVaccinationEligibility) window.updateVaccinationEligibility();
+
+
+    const vaccinationEntryForm = document.getElementById('vaccinationEntryForm');
+    if (vaccinationEntryForm) vaccinationEntryForm.style.display = 'grid';
+    updateFamilyPlanningEligibility();
+}
+
+function disableEdit() {
+
+    const form = document.getElementById('citizenForm');
+    const photoInput = document.getElementById('photo');
+    if (photoInput) {
+        photoInput.value = '';
+        photoInput.dispatchEvent(new Event('change'));
+        photoInput.disabled = true;
+    }
+
+    const fields = form.querySelectorAll('input:not([type="hidden"]), select');
+
+    fields.forEach(field => {
+
+        if (field.name && Object.prototype.hasOwnProperty.call(originalData, field.name)) {
+
+            field.value = originalData[field.name];
+
+        }
+
+        field.disabled = true;
+
+    });
+
+    document.getElementById('markDeceasedCheckbox').disabled = true;
+
+    document.getElementById('displayDeceasedStatus').value = document.getElementById('Citizen_IsDeceased').value === '1' ? 'Deceased' : 'Living';
+
+    document.getElementById('familySelect').value = originalFamilyDatabaseId;
+
+    document.getElementById('displayFamilyId').value = originalFamilyCode || 'None';
+
+    document.getElementById('displayFamilyName').value = originalFamilyName;
+
+    document.getElementById('displaySubgroupName').value = originalFamilySubgroup;
+
+    document.getElementById('displayFamilyNameField').style.display = 'flex';
+
+    document.getElementById('familyEditContainer').style.display = 'none';
+
+    document.getElementById('openEditManualPicker').style.display = 'none';
+
+    document.getElementById('saveBtn').style.display = 'none';
+
+    document.getElementById('cancelBtn').style.display = 'none';
+
+    document.getElementById('editBtn').style.display = 'inline-block';
+    setEditGatedState(false);
+    if (window.updateVaccinationEligibility) window.updateVaccinationEligibility();
+    updateFamilyPlanningEligibility();
+
+}
+
+function updateFamilyPlanningEligibility() {
+    const sexInput = document.getElementById('Citizen_Sex');
+    const birthDateInput = document.getElementById('Citizen_BirthDate');
+    const pregnancyInput = document.getElementById('Citizen_Pregnant');
+    const pillsInput = document.getElementById('Citizen_InPills');
+    const section = document.getElementById('familyPlanningSection');
+    const pillsField = document.getElementById('pillsField');
+    const female = sexInput.value === 'Female';
+    const birthDate = birthDateInput.value ? new Date(`${birthDateInput.value}T00:00:00`) : null;
+    const today = new Date();
+    let age = null;
+
+    if (birthDate && !Number.isNaN(birthDate.getTime())) {
+        age = today.getFullYear() - birthDate.getFullYear();
+        if (today.getMonth() < birthDate.getMonth()
+            || (today.getMonth() === birthDate.getMonth() && today.getDate() < birthDate.getDate())) {
+            age--;
+        }
+    }
+
+    const editing = !sexInput.disabled;
+    const pregnancyEligible = female && age !== null && age >= 15;
+    const pillsEligible = female && age !== null && age >= 16;
+    section.hidden = !female;
+    document.getElementById('familyPlanningAgeNotice').hidden = pillsEligible;
+    pregnancyInput.disabled = !pregnancyEligible || !editing;
+    pillsField.hidden = !pillsEligible;
+    pillsInput.disabled = !pillsEligible || !editing;
+    if (!female) pregnancyInput.value = '0';
+    if (!pillsEligible) pillsInput.value = '0';
+}
+
+document.getElementById('Citizen_Sex').addEventListener('change', updateFamilyPlanningEligibility);
+document.getElementById('Citizen_BirthDate').addEventListener('change', updateFamilyPlanningEligibility);
+updateFamilyPlanningEligibility();
+
+function setEditGatedState(enabled) {
+    document.querySelectorAll('.edit-gated-form').forEach(function (form) {
+        form.style.display = enabled ? 'block' : 'none';
+    });
+
+    document.querySelectorAll('#maintenanceForm input, #maintenanceForm select, #maintenanceForm textarea, #maintenanceForm button, #diagnosisForm input, #diagnosisForm textarea, #diagnosisForm button, [form="vaccinationForm"]').forEach(function (field) {
+        if (field.type !== 'hidden') {
+            field.disabled = !enabled;
+        }
+    });
+}
+
+document.getElementById('markDeceasedCheckbox').addEventListener('change', function() {
+
+    const deceasedInput = document.getElementById('Citizen_IsDeceased');
+
+    const displayStatus = document.getElementById('displayDeceasedStatus');
+
+    deceasedInput.value = this.checked ? '1' : '0';
+
+    displayStatus.value = this.checked ? 'Deceased' : 'Living';
+
+});
+
+function handlePreSaveCheck() {
+
+    const deceasedInput = document.getElementById('Citizen_IsDeceased');
+
+    const wasAlreadyDeceased = "" === '1';
+
+    if (deceasedInput.value === '1' && !wasAlreadyDeceased) {
+
+        document.getElementById('deceasedConfirmModal').classList.add('active');
+
+    } else {
+
+        document.getElementById('citizenForm').requestSubmit();
+
+    }
+
+}
+
+function closeDeceasedModal() {
+
+    document.getElementById('deceasedConfirmModal').classList.remove('active');
+
+}
+
+document.getElementById('confirmDeceasedSaveBtn').addEventListener('click', function() {
+
+    document.getElementById('citizenForm').requestSubmit();
+
+});
+
+function toggleEditAssignmentModal(id, open) {
+
+    const modal = document.getElementById(id);
+
+    modal.classList.toggle('open', open);
+
+    modal.setAttribute('aria-hidden', String(!open));
+
+}
+
+document.getElementById('openEditFamilyPicker').addEventListener('click', () => toggleEditAssignmentModal('editFamilyPicker', true));
+
+document.getElementById('openEditManualPicker').addEventListener('click', () => toggleEditAssignmentModal('editManualPicker', true));
+
+document.querySelectorAll('[data-close-edit-modal]').forEach(button => button.addEventListener('click', () => {
+
+    toggleEditAssignmentModal('editFamilyPicker', false);
+
+    toggleEditAssignmentModal('editManualPicker', false);
+
+}));
+
+document.querySelectorAll('.edit-family-option').forEach(option => option.addEventListener('click', function () {
+
+    document.getElementById('familySelect').value = option.dataset.familyId;
+
+    document.getElementById('editSubgroupId').value = option.dataset.subgroupId;
+
+    document.getElementById('Citizen_Purok').value = option.dataset.purok;
+
+    document.getElementById('Citizen_Subgroup').value = option.dataset.subgroupName;
+
+    document.getElementById('displayFamilyId').value = option.dataset.familyCode;
+
+    document.getElementById('displayFamilyName').value = option.dataset.familyName;
+
+    document.getElementById('displaySubgroupName').value = option.dataset.subgroupName;
+
+    document.getElementById('openEditManualPicker').disabled = true;
+
+    toggleEditAssignmentModal('editFamilyPicker', false);
+
+}));
+
+document.querySelectorAll('.edit-manual-option').forEach(option => option.addEventListener('click', function () {
+
+    document.getElementById('familySelect').value = '';
+
+    document.getElementById('editSubgroupId').value = option.dataset.subgroupId;
+
+    document.getElementById('Citizen_Purok').value = option.dataset.purok;
+
+    document.getElementById('Citizen_Subgroup').value = option.dataset.subgroupName;
+
+    document.getElementById('displayFamilyId').value = 'None';
+
+    document.getElementById('displayFamilyName').value = 'No Family Assigned';
+
+    document.getElementById('displaySubgroupName').value = option.dataset.subgroupName;
+
+    document.getElementById('openEditManualPicker').disabled = false;
+
+    toggleEditAssignmentModal('editManualPicker', false);
+
+}));
+
+document.getElementById('editFamilySearch').addEventListener('input', function () {
+
+    const search = this.value.toLowerCase();
+
+    document.querySelectorAll('.edit-family-option').forEach(option => {
+
+        option.hidden = !option.textContent.toLowerCase().includes(search);
+
+    });
+
+});
+
+setEditGatedState(false);
+
+</script>
+
+    </div>
+
+</div>
+
+<style nonce="HZh7emGEdu2LrZ+qXXDyZAq7hAEIhIQPCD1hTxqA1TQ=">
+    .app-confirm-modal {
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        max-height: none;
+        margin: 0;
+        padding: 20px;
+        box-sizing: border-box;
+        border: 0;
+        overflow: auto;
+        background: transparent;
+        color: inherit;
+    }
+
+    .app-confirm-modal[open] {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .app-confirm-modal::backdrop {
+        background: rgba(15, 23, 42, .55);
+        backdrop-filter: blur(3px);
+    }
+
+    .app-confirm-dialog {
+        width: min(400px, 100%);
+        padding: 24px;
+        border-radius: 12px;
+        background: #fff;
+        color: #1e293b;
+        box-shadow: 0 20px 50px rgba(15, 23, 42, .25);
+    }
+
+    .app-confirm-dialog h2 {
+        margin: 0 0 8px;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .app-confirm-dialog p {
+        margin: 0;
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .app-confirm-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .app-confirm-actions button {
+        border: 0;
+        border-radius: 7px;
+        padding: 9px 14px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .app-confirm-cancel {
+        background: #e2e8f0;
+        color: #334155;
+    }
+
+    .app-confirm-submit {
+        background: #dc2626;
+        color: #fff;
+    }
+</style>
+
+<dialog id="appConfirmModal" class="app-confirm-modal" aria-labelledby="appConfirmTitle">
+    <div class="app-confirm-dialog">
+        <h2 id="appConfirmTitle">Please confirm</h2>
+        <p id="appConfirmMessage"></p>
+        <div class="app-confirm-actions">
+            <button type="button" class="app-confirm-cancel" data-ui-action="secondary">Cancel</button>
+            <button type="button" class="app-confirm-submit" data-ui-action="danger">Confirm</button>
+        </div>
+    </div>
+</dialog>
+
+<script nonce="HZh7emGEdu2LrZ+qXXDyZAq7hAEIhIQPCD1hTxqA1TQ=" src="http://localhost/js/templates/partials/logout-modal-inline-1.js?v=1794629070"></script>
+
+
+<div id="session-timeout-modal" data-session-lifetime="120" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); z-index: 99999; justify-content: center; align-items: center; backdrop-filter: blur(3px);">
+    <div style="background: white; padding: 30px; border-radius: 12px; width: 400px; max-width: 90%; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+        <div style="font-size: 40px; margin-bottom: 10px;">⏰</div>
+        <h2 style="font-size: 20px; font-weight: 700; color: #111827; margin-bottom: 10px;">Session Expired</h2>
+        <p style="font-size: 14px; color: #6b7280; margin-bottom: 20px;">Your session has timed out due to inactivity or expiration. Please log back in to continue.</p>
+        <a href="http://localhost/login" style="display: block; width: 100%; padding: 12px; background: #2563eb; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 14px; box-sizing: border-box;">Log Back In</a>
+    </div>
+</div>
+
+
+<script nonce="HZh7emGEdu2LrZ+qXXDyZAq7hAEIhIQPCD1hTxqA1TQ=" src="http://localhost/js/templates/session-timeout.js?v=1794629070"></script>
+
+<script nonce="HZh7emGEdu2LrZ+qXXDyZAq7hAEIhIQPCD1hTxqA1TQ=" src="http://localhost/js/password-toggle.js?v=1796288757"></script>
+</body>
+</html>

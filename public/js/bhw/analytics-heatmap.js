@@ -35,14 +35,13 @@
         const dots = L.layerGroup().addTo(map);
         const types = new Map();
         areas.forEach(area => {
-            const center = heat.location(area);
-            if (!center) return;
             const entries = (area.diagnoses || []).filter(entry => Number(entry.count) > 0)
                 .sort((a, b) => a.diagnosis.localeCompare(b.diagnosis));
             if (!entries.length) return;
-            const group = document.createElement('div');
-            group.className = 'diagnosis-dot-group';
-            entries.forEach(entry => {
+            const positions = heat.scatterLocations(area, entries.length);
+            entries.forEach((entry, index) => {
+                const position = positions[index];
+                if (!position) return;
                 const name = entry.diagnosis.trim();
                 types.set(name.toLowerCase(), name);
                 const dot = document.createElement('button');
@@ -59,16 +58,15 @@
                     const details = document.createElement('div');
                     details.textContent = `${area.label || area.name}: ${entry.count} diagnosis records`;
                     const note = document.createElement('small');
-                    note.textContent = 'Saved area location; not an individual household.';
+                    note.textContent = 'Representative position within this area; not an individual household.';
                     popup.append(title, details, note);
-                    L.popup().setLatLng([center.lat, center.lng]).setContent(popup).openOn(map);
+                    L.popup().setLatLng([position.lat, position.lng]).setContent(popup).openOn(map);
                 });
-                group.append(dot);
+                L.marker([position.lat, position.lng], {
+                    icon: L.divIcon({ html: dot, className: 'diagnosis-dot-marker', iconSize: [16, 16], iconAnchor: [8, 8] }),
+                    keyboard: false, zIndexOffset: 500
+                }).addTo(dots);
             });
-            L.marker([center.lat, center.lng], {
-                icon: L.divIcon({ html: group, className: 'diagnosis-dot-marker', iconSize: [0, 0], iconAnchor: [0, 0] }),
-                keyboard: false, zIndexOffset: 500
-            }).addTo(dots);
         });
         const legend = document.getElementById(prefix + 'DiagnosisLegend');
         if (legend) {

@@ -1,7 +1,7 @@
 @extends('templates.citizen')
 
 @section('CSSown')
-<style>
+<style nonce="{{ request()->attributes->get('csp_nonce') }}">
 .announcements-page{max-width:1100px;margin:0 auto;padding:clamp(18px,3vw,36px);color:#172033}
 .announcements-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
 .announcements-top h1{margin:0;color:#173b82;font-size:clamp(24px,3vw,32px);font-weight:600}
@@ -41,5 +41,5 @@
         @endforelse
     </div>
 </main>
-<script src="{{ asset('js/citizen/announcements-inline-1.js') }}?v={{ filemtime(public_path('js/citizen/announcements-inline-1.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/citizen/announcements-inline-1.js') }}?v={{ filemtime(public_path('js/citizen/announcements-inline-1.js')) }}"></script>
 @endsection

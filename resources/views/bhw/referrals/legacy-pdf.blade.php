@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Barangay Health Referral Form</title>
-    <style>
+    <style nonce="{{ request()->attributes->get('csp_nonce') }}">
         @page { margin: 14mm; }
         body { color: #20382e; font-family: DejaVu Sans, sans-serif; font-size: 10px; line-height: 1.4; }
         h1 { color: #07573e; font-size: 20px; }

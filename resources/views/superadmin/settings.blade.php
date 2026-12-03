@@ -334,5 +334,5 @@
 @endsection
 
 @section('scripts')
-<script src="{{ asset('js/superadmin/settings-inline-1.js') }}?v={{ filemtime(public_path('js/superadmin/settings-inline-1.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/superadmin/settings-inline-1.js') }}?v={{ filemtime(public_path('js/superadmin/settings-inline-1.js')) }}"></script>
 @endsection

@@ -1,7 +1,7 @@
 @extends('templates.citizen')
 
 @section('CSSown')
-<style>
+<style nonce="{{ request()->attributes->get('csp_nonce') }}">
 .announcement-detail-page {
     max-width: 1050px;
     margin: 0 auto;

@@ -82,6 +82,7 @@ class CitizenRecordReviewTest extends TestCase
         });
         Schema::create('supplies', function (Blueprint $table): void {
             $table->id();
+            $table->string('dosage_form')->nullable(); $table->string('strength')->nullable();
             $table->string('name');
             $table->integer('quantity')->default(0);
             $table->softDeletes();

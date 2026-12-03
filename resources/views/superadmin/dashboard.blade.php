@@ -202,7 +202,7 @@
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/apexcharts" defer></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('vendor/apexcharts.min.js') }}" integrity="sha384-cJlvWpbmoXz6e0KOjuGvRvPAmpbT2/pv/487Wnp9XYCilJSYY343+MEW4+Ivil2k" crossorigin="anonymous" defer></script>
 
-<script src="{{ asset('js/superadmin/dashboard-inline-1.js') }}?v={{ filemtime(public_path('js/superadmin/dashboard-inline-1.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/superadmin/dashboard-inline-1.js') }}?v={{ filemtime(public_path('js/superadmin/dashboard-inline-1.js')) }}"></script>
 @endsection

@@ -86,7 +86,7 @@ class BhwAnalyticsController extends Controller
             $dailyUsage = $withdrawnLast14Days / 14;
             $daysRemaining = $dailyUsage > 0 ? (int) floor($supply->quantity / $dailyUsage) : null;
             return [
-                'name' => $supply->name,
+                'name' => $supply->display_name,
                 'quantity' => (int) $supply->quantity,
                 'min_stock' => (int) $supply->min_stock,
                 'daily_usage' => round($dailyUsage, 1),

@@ -1,7 +1,7 @@
 @extends('templates.layout')
 
 @section('CSSown')
-<style>
+<style nonce="{{ request()->attributes->get('csp_nonce') }}">
     .batch-release-page {
         padding: 28px;
     }

@@ -47,6 +47,80 @@
         return 156543.03392 * Math.cos(latitude * Math.PI / 180) / Math.pow(2, zoom);
     }
 
+    function inRing(point, ring) {
+        let inside = false;
+        for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+            const a = ring[j], b = ring[i];
+            if ((a[1] > point.lat) !== (b[1] > point.lat)
+                && point.lng < (b[0] - a[0]) * (point.lat - a[1]) / (b[1] - a[1]) + a[0]) inside = !inside;
+        }
+        return inside;
+    }
+
+    function inPolygon(point, polygon) {
+        return inRing(point, polygon[0]) && !polygon.slice(1).some(hole => inRing(point, hole));
+    }
+
+    // These are representative area positions, never patient coordinates.
+    // Seeded sampling keeps the scatter fixed across reloads, panning and zooming.
+    function scatterLocations(area, count) {
+        if (!count) return [];
+        const dotBoundary = area.boundary || area.dot_boundary;
+        const shapes = polygons(dotBoundary).filter(polygon => polygon?.[0]?.length >= 4
+            && polygon.every(ring => ring.every(coordinate => coordinate.length >= 2
+                && Number.isFinite(coordinate[0]) && Number.isFinite(coordinate[1]))));
+        let seed = 2166136261;
+        const key = JSON.stringify([area.type, area.id, area.label || area.name, dotBoundary, area.location]);
+        for (const character of key) seed = Math.imul(seed ^ character.charCodeAt(0), 16777619) >>> 0;
+        const random = () => {
+            seed = (seed + 0x6D2B79F5) >>> 0;
+            let value = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+            value ^= value + Math.imul(value ^ (value >>> 7), 61 | value);
+            return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+        };
+        if (!shapes.length) {
+            // Pin-only areas have no containment boundary; use a small radial spread.
+            const center = location(area);
+            if (!center) return [];
+            const phase = random() * Math.PI * 2;
+            return Array.from({ length: count }, (_, index) => {
+                const angle = phase + index * 2.399963229728653;
+                const radius = count === 1 ? 0 : 25 * Math.sqrt(index + 1);
+                return {
+                    lat: center.lat + Math.sin(angle) * radius / 111320,
+                    lng: center.lng + Math.cos(angle) * radius / (111320 * Math.max(0.01, Math.cos(center.lat * Math.PI / 180))),
+                };
+            });
+        }
+        const candidates = [];
+        shapes.forEach(polygon => {
+            const outer = polygon[0];
+            const west = Math.min(...outer.map(point => point[0]));
+            const east = Math.max(...outer.map(point => point[0]));
+            const south = Math.min(...outer.map(point => point[1]));
+            const north = Math.max(...outer.map(point => point[1]));
+            const target = Math.max(128, count * 24);
+            let accepted = 0;
+            for (let attempt = 0; attempt < 8192 && accepted < target; attempt++) {
+                const point = { lat: south + random() * (north - south), lng: west + random() * (east - west) };
+                if (inPolygon(point, polygon)) { candidates.push(point); accepted++; }
+            }
+        });
+        if (!candidates.length) return [];
+        const positions = [candidates.splice(Math.floor(random() * candidates.length), 1)[0]];
+        const longitudeScale = Math.cos(positions[0].lat * Math.PI / 180);
+        while (positions.length < count && candidates.length) {
+            let bestIndex = 0, bestDistance = -1;
+            candidates.forEach((point, index) => {
+                const distance = Math.min(...positions.map(other => (point.lat - other.lat) ** 2
+                    + ((point.lng - other.lng) * longitudeScale) ** 2));
+                if (distance > bestDistance) { bestDistance = distance; bestIndex = index; }
+            });
+            positions.push(candidates.splice(bestIndex, 1)[0]);
+        }
+        return positions;
+    }
+
     // Add weighted Gaussian kernels BEFORE applying the palette. Overlapping cases
     // increase intensity instead of painting one area's colour over another.
     function density(width, height, points, radius) {
@@ -110,5 +184,5 @@
         return state;
     }
 
-    root.DiagnosisHeatmap = { polygons, location, metersPerPixel, density, render, controls, diagnosisColor };
+    root.DiagnosisHeatmap = { polygons, location, scatterLocations, metersPerPixel, density, render, controls, diagnosisColor };
 })(typeof window === 'undefined' ? globalThis : window);

@@ -532,5 +532,5 @@
 @endsection
 
 @section('scripts')
-<script src="{{ asset('js/superadmin/users-inline-2.js') }}?v={{ filemtime(public_path('js/superadmin/users-inline-2.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/superadmin/users-inline-2.js') }}?v={{ filemtime(public_path('js/superadmin/users-inline-2.js')) }}"></script>
 @endsection

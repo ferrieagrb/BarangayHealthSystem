@@ -3,7 +3,7 @@
 @section('CSSown')
 <link rel="stylesheet" href="{{ asset('css/bhw/announcements.css') }}">
 <link rel="stylesheet" href="{{ asset('css/bhw/shared-ui.css') }}">
-<style>
+<style nonce="{{ request()->attributes->get('csp_nonce') }}">
     .announcement-card { cursor: pointer; }
     .announcement-card[hidden] { display: none !important; }
     .announcement-card-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:14px; }
@@ -108,7 +108,7 @@
 
             <div class="announcement-card-actions">
                 <button type="button" class="btn-secondary announcement-view-button" data-ui-action="secondary">View Details</button>
-                <form method="POST" action="{{ route('announcements.destroy', $a->id) }}" onclick="event.stopPropagation();" data-confirm-message="Delete this announcement? It will also be removed from Facebook. This cannot be undone.">
+                <form method="POST" action="{{ route('announcements.destroy', $a->id) }}" data-csp-stop-click data-confirm-message="Delete this announcement? It will also be removed from Facebook. This cannot be undone.">
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="btn-danger" data-ui-action="danger">Delete</button>
@@ -157,7 +157,7 @@
 </div>
 <input type="file" id="pictureChooser" accept="image/jpeg,image/png,image/gif,image/webp" hidden>
 
-<script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}">
 document.addEventListener('DOMContentLoaded', function () {
     const modal = document.getElementById('announcementDetailModal');
     const searchInput = document.getElementById('announcementSearch');
