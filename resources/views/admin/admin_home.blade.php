@@ -60,7 +60,7 @@
 
         <header class="admin-logs-header">
             <h3>Recent Permission Changes</h3>
-            <p>Latest recorded changes to user permissions.</p>
+            <p>Latest recorded user creations, role changes, and permission updates.</p>
         </header>
 
         <div class="admin-table-wrapper">
@@ -85,12 +85,12 @@
 
                                 <td>
                                     <strong>
-                                        {{ $log->admin->name ?? 'System' }}
+                                        {{ $log->admin_name ?? 'System' }}
                                     </strong>
                                 </td>
 
                                 <td>
-                                    {{ $log->targetUser->name ?? 'Unknown' }}
+                                    {{ $log->target_name ?? 'Deleted user' }}
                                 </td>
 
                                 <td class="log-changes">

@@ -166,6 +166,8 @@ public function update(Request $request, $id)
         ]);
     }
 
+    $oldRole = $user->role;
+
     $user->update([
         'name' => $data['name'],
         'email' => $data['email'],
@@ -173,7 +175,17 @@ public function update(Request $request, $id)
         'role' => $data['role'],
     ]);
 
-    $this->logAdminActivity('user.updated', "Updated user {$user->name}.", 'governance', $user);
+    $roleChanged = $oldRole !== $user->role;
+    $this->logAdminActivity(
+        'user.updated',
+        $roleChanged
+            ? "Changed role for {$user->name} from {$oldRole} to {$user->role}."
+            : "Updated user {$user->name}.",
+        'governance',
+        $user,
+        $roleChanged ? ['role' => $oldRole] : null,
+        $roleChanged ? ['role' => $user->role] : null
+    );
 
     return back()->with('success', 'User updated successfully.');
 }
