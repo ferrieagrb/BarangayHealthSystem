@@ -596,6 +596,46 @@ class AdminSettings extends Controller
         $readCount = UserPermission::where('access', 'read')->count();
         $noneCount = UserPermission::where('access', 'none')->count();
 
+        $recentLogs = DB::table('admin_activity_logs as logs')
+            ->leftJoin('users as admins', 'logs.admin_id', '=', 'admins.id')
+            ->leftJoin('users as targets', 'logs.target_id', '=', 'targets.id')
+            ->where('logs.target_type', User::class)
+            ->where(function ($query) {
+                $query->whereIn('logs.action', ['permissions.updated', 'user.created'])
+                    ->orWhere(function ($query) {
+                        $query->where('logs.action', 'user.updated')
+                            ->whereColumn('logs.old_values->role', '!=', 'logs.new_values->role');
+                    });
+            })
+            ->select('logs.*', 'admins.name as admin_name', 'targets.name as target_name')
+            ->orderByDesc('logs.created_at')
+            ->orderByDesc('logs.id')
+            ->limit(10)
+            ->get()
+            ->map(function ($log) {
+                $log->created_at = \Illuminate\Support\Carbon::parse($log->created_at);
+                $log->changes = $log->description;
+
+                if ($log->action === 'permissions.updated') {
+                    $old = json_decode($log->old_values ?? '{}', true) ?? [];
+                    $new = json_decode($log->new_values ?? '{}', true) ?? [];
+                    $changes = [];
+                    $levels = ['none' => 'No Access', 'read' => 'Read Only', 'write' => 'Read / Write'];
+
+                    foreach ($new as $feature => $access) {
+                        $previous = $old[$feature] ?? 'none';
+                        if ($previous !== $access) {
+                            $label = AdminPermissionController::$availableFeatures[$feature] ?? $feature;
+                            $changes[] = $label.': '.($levels[$previous] ?? $previous).' → '.($levels[$access] ?? $access);
+                        }
+                    }
+
+                    $log->changes = $changes ? implode('; ', $changes) : 'Permissions saved with no access changes.';
+                }
+
+                return $log;
+            });
+
         return view('admin.admin_home', compact(
             'bhwCount',
             'lowStockCount',
@@ -603,8 +643,9 @@ class AdminSettings extends Controller
             'categoryValues',
             'writeCount',
             'readCount',
-            'noneCount'
-            , 'dashboardDiagnosis'
+            'noneCount',
+            'dashboardDiagnosis',
+            'recentLogs'
         ));
     }
 }
