@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-dark" data-theme="dark" data-font="normal">
+<head>
+<meta name="csp-nonce" content="8MWoGXWX6j7obQwDW+sKqEZUsaRno2NYy/HfJgeWhPs=">
+<script nonce="8MWoGXWX6j7obQwDW+sKqEZUsaRno2NYy/HfJgeWhPs=" src="http://localhost/js/security-runtime.js?v=1796337715"></script>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="http://localhost/css/layout.css?v=1794328027">
+    <link rel="stylesheet" href="http://localhost/css/bhw/home.css">
+    <script nonce="8MWoGXWX6j7obQwDW+sKqEZUsaRno2NYy/HfJgeWhPs=" src="http://localhost/js/ui-motion.js" defer></script>
+
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" integrity="sha384-42kyIPf7HDYLkGffmxDhSx/3Z/53wGBs3nD6wEFxsbeDc7rMO6mkYbkAcpRsnMU2" crossorigin="anonymous" rel='stylesheet'>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="any" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+<link rel="shortcut icon" type="image/png" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+<link rel="apple-touch-icon" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+    <link rel="manifest" href="http://localhost/manifest.webmanifest?v=1795566236">
+<meta name="theme-color" content="#173b82">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="BHEAMS">
+
+    <style nonce="8MWoGXWX6j7obQwDW+sKqEZUsaRno2NYy/HfJgeWhPs=">
+        /* CSS para sa pantay at maayos na alignment ng sidebar icons at text */
+        .sidebar ul li a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            white-space: nowrap;
+        }
+        .sidebar ul li a i {
+            font-size: 20px;
+            min-width: 25px;
+            text-align: center;
+        }
+        .sidebar ul li .logout-form button {
+            gap: 12px;
+        }
+        .sidebar ul li .logout-form button i {
+            font-size: 20px;
+            width: 40px;
+            min-width: 25px;
+        }
+        .sidebar .nav-dropdown-toggle {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            width: 100%;
+            height: 60px;
+            gap: 12px;
+            padding: 0 25px;
+            border: 0;
+            background: transparent;
+            color: #fff;
+            cursor: pointer;
+            font: inherit;
+            white-space: nowrap;
+        }
+        .sidebar .nav-dropdown-toggle i:first-child { display: flex; align-items: center; justify-content: center; width: 40px; min-width: 40px; font-size: 22px; text-align: center; }
+        .sidebar .nav-dropdown-toggle .nav-item { opacity: 1; transform: translateX(0); }
+        .sidebar .nav-dropdown-toggle .nav-chevron { margin-left: auto; font-size: 16px; transition: transform 0.24s ease; }
+        .sidebar .nav-dropdown.is-open .nav-dropdown-toggle .nav-chevron { transform: rotate(180deg); }
+        .sidebar ul li:has(.nav-dropdown.is-open) { height: auto; }
+        .sidebar .nav-dropdown-menu { position: static; display: block; width: 100%; max-height: 0; overflow: hidden; padding: 0 0 0 65px; background: #3e5894; border: 0; border-radius: 0; box-shadow: none; opacity: 0; transform: translateY(-6px); transition: max-height 0.28s ease, padding 0.28s ease, opacity 0.2s ease, transform 0.28s ease; }
+        .sidebar .nav-dropdown.is-open .nav-dropdown-menu { max-height: 96px; padding: 4px 0 8px 65px; opacity: 1; transform: translateY(0); }
+        .sidebar .nav-dropdown-menu a { height: 40px; padding: 0 12px; gap: 12px; color: #fff; background: #3e5894; border-radius: 6px; font-size: 13px; }
+        .sidebar .nav-dropdown-menu a:hover { background: #334b82; color: #fff; }
+        .sidebar .nav-dropdown-menu a i { width: 25px; min-width: 25px; font-size: 19px; color: #fff; }
+        .sidebar.collapsed .nav-dropdown-toggle { justify-content: center; padding: 0; }
+        .sidebar.collapsed .nav-dropdown-toggle .nav-item,
+        .sidebar.collapsed .nav-dropdown-toggle .nav-chevron { display: none; }
+        .sidebar.collapsed .nav-dropdown-menu { position: absolute; top: 0; left: 80px; width: 220px; max-height: 0; padding: 0 8px; background: #fff; border: 1px solid #dce4ee; border-radius: 8px; box-shadow: 0 8px 18px rgba(15,23,42,.18); }
+        .sidebar.collapsed .nav-dropdown.is-open .nav-dropdown-menu { max-height: 96px; padding: 6px 8px; }
+        .sidebar.collapsed .nav-dropdown-menu a { color: #334155; background: #fff; }
+        .sidebar.collapsed .nav-dropdown-menu a:hover { background: #eff6ff; color: #173b82; }
+        .sidebar.collapsed .nav-dropdown-menu a i { color: #334155; }
+    </style>
+
+    
+<link rel="stylesheet" href="http://localhost/css/bhw/addcitizen.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css" integrity="sha384-6LFfkTKLRlzFtgx8xsWyBdKGpcMMQTkv+dB7rAbugeJAu1Ym2q1Aji1cjHBG12Xh" crossorigin="anonymous">
+
+<style nonce="8MWoGXWX6j7obQwDW+sKqEZUsaRno2NYy/HfJgeWhPs=">
+    .photo-crop-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: rgba(15, 23, 42, .65);
+    }
+
+    .photo-crop-modal.open { display: flex; }
+    .photo-crop-dialog { width: min(720px, 100%); padding: 24px; border-radius: 14px; background: #fff; box-shadow: 0 24px 70px rgba(15, 23, 42, .3); }
+    .photo-crop-stage { height: min(58vh, 480px); margin-top: 16px; overflow: hidden; background: #0f172a; }
+    .photo-crop-stage img { display: block; max-width: 100%; }
+    .photo-crop-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+    #familyPlanningSection { display: contents; }
+    #familyPlanningSection[hidden], #pillsField[hidden] { display: none !important; }
+</style>
+
+<link rel="stylesheet" href="http://localhost/css/bhw/shared-ui.css">
+    <link rel="stylesheet" href="http://localhost/css/theme.css?v=1796269052">
+<link rel="stylesheet" href="http://localhost/css/form-layout.css?v=1794971906">
+<script nonce="8MWoGXWX6j7obQwDW+sKqEZUsaRno2NYy/HfJgeWhPs=" src="http://localhost/js/appearance.js?v=1794971906" defer></script>
+<link rel="stylesheet" href="http://localhost/css/pagination.css?v=1794061109">
+<script nonce="8MWoGXWX6j7obQwDW+sKqEZUsaRno2NYy/HfJgeWhPs=" src="http://localhost/js/pagination.js?v=1794061109" defer></script>
+<script nonce="8MWoGXWX6j7obQwDW+sKqEZUsaRno2NYy/HfJgeWhPs=" src="http://localhost/js/input-autocomplete.js"></script>
+<script nonce="8MWoGXWX6j7obQwDW+sKqEZUsaRno2NYy/HfJgeWhPs=" type="application/json" data-input-capitalization>{"title":["Citizen_FName","Citizen_MName","Citizen_LName","first_name","middle_name","last_name","family_name","address","referred_by","supplier"],"words":["name","title","batch_title","description","details","comments","notes","requests_for","location","venue","diagnosis","medicine_name","vaccine_name","treatment_given","medication_given","self_medication","maintenance_schedule"],"preserve_words":["mg","mcg","\u00b5g","g","kg","ml","mL","L","mm","cm","mmol","mmHg","bpm","pH","mEq","IU"]}</script>
+<script nonce="8MWoGXWX6j7obQwDW+sKqEZUsaRno2NYy/HfJgeWhPs=" src="http://localhost/js/input-capitalization.js?v=1795056283" defer></script>
+<link rel="stylesheet" href="http://localhost/css/action-controls.css">
+<script nonce="8MWoGXWX6j7obQwDW+sKqEZUsaRno2NYy/HfJgeWhPs=" src="http://localhost/js/button-actions.js?v=1795919305" defer></script>
+    <meta name="medical-terminology-search-url" content="http://localhost/medical-terminology/search">
+<meta name="csrf-token" content="Xjzorkt2xAyuzVVtBOmA3oDfUqtwJZqbnRw2rXNG">
+<link rel="stylesheet" href="http://localhost/css/bhw/medical-autocomplete.css?v=1794061109">
+<script nonce="8MWoGXWX6j7obQwDW+sKqEZUsaRno2NYy/HfJgeWhPs=" src="http://localhost/js/medical-autocomplete.js?v=1794629070" defer></script>
+    <link rel="stylesheet" href="http://localhost/css/bhw/sidebar.css?v=1793755559">
+    <link rel="stylesheet" href="http://localhost/css/bhw/mobile.css" media="screen and (max-width: 768px)">
+    <link rel="stylesheet" href="http://localhost/css/sidebar-scroll.css?v=1794629070">
+    <script nonce="8MWoGXWX6j7obQwDW+sKqEZUsaRno2NYy/HfJgeWhPs=" src="http://localhost/js/bhw-mobile.js" defer></script>
+    <script nonce="8MWoGXWX6j7obQwDW+sKqEZUsaRno2NYy/HfJgeWhPs=" src="http://localhost/js/sidebar-navigation.js?v=1793755559" defer></script>
+    <link rel="stylesheet" href="http://localhost/css/typography.css?v=1796269052">
+</head>
+<body data-appearance-role="bhw" class="theme-dark font-normal">
+<link rel="stylesheet" href="http://localhost/css/global-loader.css?v=1795566236">
+<div id="global-loader" class="active gl-boot" role="status" aria-live="polite">
+    <div class="logo-spinner-wrapper">
+        <div class="spinner-ring-blue"></div>
+        <div class="spinner-ring-white"></div>
+        <img src="http://localhost/images/barangay-amuyong.png" alt="" class="spinner-logo">
+    </div>
+    <span class="loader-status-text">Loading...</span>
+</div>
+<script nonce="8MWoGXWX6j7obQwDW+sKqEZUsaRno2NYy/HfJgeWhPs=" src="http://localhost/js/global-loader.js?v=1795566236"></script>
+
+    <div class="dashboard">
+
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="bhwSidebar" role="navigation" aria-label="Primary navigation" tabindex="0" style="display: flex; flex-direction: column; height: 100vh;">
+        
+        <div class="top sidebar-header">
+            <a class="sidebar-brand" href="/home" aria-label="BHEAMS home">
+                <img src="http://localhost/images/barangay-amuyong.png" alt="">
+                <span>BHEAMS</span>
+            </a>
+            <button type="button" class="topbutton sidebar-toggle" aria-label="Toggle sidebar" aria-controls="bhwSidebar" aria-expanded="true">
+                <i class="bx bx-chevron-left" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <!-- MAIN NAVIGATION LINKS -->
+        <div class="sidebar-nav" tabindex="0" aria-label="Navigation links">
+        <ul style="flex-grow: 1; list-style: none; padding: 0; margin: 0;">
+            <li>
+                <a href="/home">
+                    <i class="bx bx-home"></i>
+                    <span class="nav-item">Home</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/citizenlist">
+                    <i class="bx bx-user"></i>
+                    <span class="nav-item">Citizen</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/bhw/families">
+                    <i class="bx bx-group"></i>
+                    <span class="nav-item">Families</span>
+                </a>
+            </li>
+
+            
+            <li>
+                <a href="/supplies">
+                    <i class="bx bx-package"></i>
+                    <span class="nav-item">Supplies</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/calendar">
+                    <i class="bx bx-calendar"></i>
+                    <span class="nav-item">Calendar</span>
+                </a>
+            </li>
+
+            
+            <li>
+                <a href="/referrals">
+                    <i class="bx bx-export"></i>
+                    <span class="nav-item">Referrals</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/announcements">
+                    <i class="bx bxs-megaphone"></i>
+                    <span class="nav-item">Announcements</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/qr-scanner">
+                    <i class="bx bx-scan"></i>
+                    <span class="nav-item">QR Checker</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost/archive">
+                    <i class="bx bx-archive"></i>
+                    <span class="nav-item">Archive</span>
+                </a>
+            </li>
+        </ul>
+        </div>
+
+        <div class="sidebar-bottom" style="margin-top: auto; border-top: 1px solid rgba(255,255,255,0.1);">
+            <ul style="list-style: none; padding: 0; margin: 0;">
+                <li>
+                    <a href="/settings">
+                        <i class="bx bx-cog"></i>
+                        <span class="nav-item">Settings</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-account">
+    <span class="sidebar-avatar" aria-hidden="true">
+        <i class="bx bx-user"></i>
+    </span>
+    <span class="sidebar-account-copy">
+        <span class="sidebar-account-name">Bhw Theme Test</span>
+        <span class="sidebar-account-role">BHW User</span>
+    </span>
+    <form method="POST" action="http://localhost/logout" class="logout-form sidebar-account-logout" data-no-loader="true">
+        <input type="hidden" name="_token" value="Xjzorkt2xAyuzVVtBOmA3oDfUqtwJZqbnRw2rXNG" autocomplete="off">        <button type="submit" aria-label="Log out" title="Log out">
+            <i class="bx bx-log-out" aria-hidden="true"></i>
+        </button>
+    </form>
+</div>
+        </div>
+
+    </div>
+
+    <!-- MAIN -->
+    <div class="main-content">
+        <div class="top-bar" id="accountHeader">
+            <div class="header-user" style="margin-left:auto; font-weight:500; color:#334155;">Bhw Theme Test</div>
+        </div>
+        
+
+<div class="page-top">
+
+
+    <div class="page-title-group">
+        <h1>Add Citizen & Account</h1>
+        <p>Register a new barangay resident and generate their portal login credentials.</p>
+    </div>
+
+
+    
+
+    <a
+        href="http://localhost/citizenlist"
+        class="btn-secondary btn-page-back"
+     data-ui-action="secondary">
+        ← Back
+    </a>
+
+
+</div>
+
+
+
+<div class="form-container">
+    <form method="POST"
+          action="http://localhost/citizen-store"
+          id="citizen-form"
+          data-quick-family-url="http://localhost/bhw/families/quick-store"
+          data-old-family-id=""
+          data-old-subgroup-id=""
+          novalidate
+          enctype="multipart/form-data">
+        <input type="hidden" name="_token" value="Xjzorkt2xAyuzVVtBOmA3oDfUqtwJZqbnRw2rXNG" autocomplete="off">
+        
+        
+        
+        
+        <div class="form-grid">
+
+            
+            <h3 class="citizen-section-title" style="grid-column: 1 / -1;">Basic Information</h3>
+
+            <div class="form-group">
+                <label for="first_name">First Name</label>
+                <input
+                    type="text"
+                    name="Citizen_FName"
+                    id="first_name"
+                    required
+                    maxlength="255"
+                    value=""
+                    autocomplete="off"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="middle_name">Middle Name</label>
+                <input
+                    type="text"
+                    name="Citizen_MName"
+                    id="middle_name"
+                    maxlength="255"
+                    value=""
+                    placeholder="Enter middle name"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="last_name">Last Name</label>
+                <input
+                    type="text"
+                    name="Citizen_LName"
+                    id="last_name"
+                    required
+                    maxlength="255"
+                    value=""
+                    autocomplete="off"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="birthdate">Date of Birth</label>
+                <input
+                    type="date"
+                    name="Citizen_BirthDate"
+                    id="birthdate"
+                    required
+                    value=""
+                >
+                <small id="birthdate-error" class="validation-message">
+                    Date of birth must be before today.
+                </small>
+            </div>
+
+            <div class="form-group">
+                <label>Age</label>
+                <input type="number" name="Citizen_Age" id="age" readonly required value="">
+            </div>
+
+            <div class="form-group">
+                <label for="contact">Contact Number (Optional)</label>
+                <input
+                    type="text"
+                    name="Citizen_ContactNo"
+                    id="contact"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    maxlength="11"
+                    minlength="11"
+                    pattern="[0-9]{11}"
+                    placeholder="09XXXXXXXXX"
+                    value=""
+                >
+                <small id="contact-error" class="validation-message">
+                    Contact number must contain exactly 11 digits.
+                </small>
+            </div>
+
+            <div class="form-group" style="grid-column: 1 / -1;">
+                <label for="citizenFamilyDisplay">Family</label>
+                <input type="hidden" name="family_id" id="citizenFamilyId" value="">
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <input type="text" id="citizenFamilyDisplay" class="form-control" value="" placeholder="Select a family or use manual assignment" readonly>
+                    <button type="button" class="btn-secondary" id="openFamilyPicker" data-ui-action="secondary">Select Family</button>
+                </div>
+                <small id="assignmentStatus">The citizen's Purok and subgroup will come from the selected family.</small>
+            </div>
+
+            <div class="form-group">
+                <label for="citizenPurokDisplay">Purok</label>
+                <input type="hidden" name="Citizen_Purok" id="citizenPurok">
+                <input type="text" id="citizenPurokDisplay" class="form-control" placeholder="Selected from family or manual assignment" readonly>
+            </div>
+
+            <div class="form-group">
+                <label for="citizenSubgroupDisplay">Purok Subgroup</label>
+                <input type="hidden" name="subgroup_id" id="citizenSubgroup">
+                <input type="text" id="citizenSubgroupDisplay" class="form-control" placeholder="Selected from family or manual assignment" readonly>
+                <button type="button" class="btn-secondary" id="openManualAssignment" data-ui-action="secondary">Assign without family</button>
+            </div>
+
+            <div class="form-group photo-upload-group">
+                <label for="photo">Citizen Photo</label>
+                <input
+                    type="file"
+                    name="photo"
+                    id="photo"
+                    accept="image/jpeg,image/png,image/webp"
+                >
+                <small>Optional. JPG, PNG, or WEBP; maximum 2 MB.</small>
+            </div>
+
+            <div class="photo-preview-panel" aria-live="polite">
+                <span id="photoPreviewEmpty">Photo preview</span>
+                <img id="photoPreview" alt="Citizen photo preview" hidden>
+            </div>
+
+
+            
+            <h3 class="citizen-section-title" style="grid-column: 1 / -1;">Physical Information</h3>
+
+            <div class="form-group">
+                <label for="Citizen_Height">Height (cm)</label>
+                <input type="number"
+                       id="Citizen_Height"
+                       name="Citizen_Height"
+                       min="0"
+                       step="0.01"
+                       value=""
+                       placeholder="e.g. 165.50">
+            </div>
+
+            <div class="form-group">
+                <label for="Citizen_Weight">Weight (kg)</label>
+                <input type="number"
+                       id="Citizen_Weight"
+                       name="Citizen_Weight"
+                       min="0"
+                       step="0.01"
+                       value=""
+                       placeholder="e.g. 55.50">
+            </div>
+
+            <div class="form-group">
+                <label for="Citizen_Sex">Sex</label>
+                <select id="Citizen_Sex" name="Citizen_Sex" required>
+                    <option value="">Select Sex</option>
+                    <option value="Male" >Male</option>
+                    <option value="Female" >Female</option>
+                </select>
+            </div>
+
+            
+            <h3 class="citizen-section-title" style="grid-column: 1 / -1;">Housing Status</h3>
+
+            <div class="form-group">
+                <label for="Citizen_HousingStatus">Residence Type</label>
+                <select id="Citizen_HousingStatus" name="Citizen_HousingStatus">
+                    <option value="">Select Housing Status</option>
+                    <option value="Permanent Resident" >Permanent Resident</option>
+                    <option value="Renter" >Renter</option>
+                </select>
+            </div>
+
+
+            <div id="familyPlanningSection" hidden>
+                <h3 class="citizen-section-title" style="grid-column: 1 / -1;">Health &amp; Family Planning</h3>
+
+                <div class="form-group">
+                    <label for="Citizen_Pregnant">Pregnant</label>
+                    <select id="Citizen_Pregnant" name="Citizen_Pregnant">
+                        <option value="0" selected>No</option>
+                        <option value="1" >Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="pillsField">
+                    <label for="Citizen_InPills">Using Birth Control Pills</label>
+                    <select id="Citizen_InPills" name="Citizen_InPills">
+                        <option value="0" selected>No</option>
+                        <option value="1" >Yes</option>
+                    </select>
+                </div>
+            </div>
+
+
+
+            
+            <h3 class="citizen-section-title" style="grid-column: 1 / -1;">Vital Status</h3>
+
+            <div class="form-group">
+                <label for="Citizen_IsDeceased">Resident Status</label>
+                <select id="Citizen_IsDeceased" name="Citizen_IsDeceased">
+                    <option value="0" >Living</option>
+                    <option value="1" >Deceased</option>
+                </select>
+            </div>
+
+
+            
+            <h3 class="citizen-section-title" style="grid-column: 1 / -1;">Portal Login Credentials</h3>
+
+            <div class="form-group">
+                <label for="email">Email Address (Optional)</label>
+                <input
+                    type="email"
+                    name="email"
+                    id="email"
+                    placeholder="resident@email.com"
+                    value=""
+                    autocomplete="off"
+                >
+            </div>
+
+        </div>
+
+
+        
+
+        <div class="form-actions">
+            <button type="submit" class="btn-primary" data-ui-action="primary">Save Citizen & Create Account</button>
+            <a href="http://localhost/citizenlist" class="btn-secondary" data-ui-action="secondary">Cancel</a>
+        </div>
+        <p id="citizenSaveError" role="alert" hidden style="margin:12px 0 0;color:#b91c1c;"></p>
+
+
+    </form>
+
+
+</div>
+
+<!-- Custom centered confirmation modal window with separated backdrop and box layers -->
+<div id="confirmation-modal" style="display: none;">
+    <div class="custom-modal-box">
+        <h3 style="margin-top: 0; color: #111827; font-size: 18px;">Confirm Citizen Registration</h3>
+        <p id="modal-message" style="color: #4b5563; font-size: 14px; margin: 15px 0;">Are you sure you want to save this record?</p>
+        <div class="custom-modal-actions">
+            <button type="button" id="modal-cancel-btn" class="btn-modal-cancel" data-ui-action="secondary">Cancel</button>
+            <button type="button" id="modal-confirm-btn" class="btn-modal-confirm" data-ui-action="primary">Yes, Save</button>
+        </div>
+    </div>
+</div>
+
+<style nonce="8MWoGXWX6j7obQwDW+sKqEZUsaRno2NYy/HfJgeWhPs=">
+    .family-picker-modal { display:none; position:fixed; inset:0; z-index:9999; align-items:center; justify-content:center; padding:20px; background:rgba(15,23,42,.55); }
+    .family-picker-modal.open { display:flex; }
+    .family-picker-box { width:min(760px,100%); max-height:90vh; overflow:auto; padding:24px; border-radius:12px; background:#fff; box-shadow:0 20px 50px rgba(15,23,42,.25); }
+    .family-picker-header { display:flex; justify-content:space-between; gap:12px; align-items:center; margin-bottom:16px; }
+    .family-picker-list { display:grid; gap:8px; max-height:360px; overflow:auto; }
+    .family-option { display:flex; justify-content:space-between; gap:12px; align-items:center; padding:12px; border:1px solid #dbe3ef; border-radius:8px; background:#fff; text-align:left; cursor:pointer; }
+    .family-option:hover { border-color:#2563eb; background:#eff6ff; }
+    .family-picker-close { border:0; background:transparent; font-size:24px; cursor:pointer; }
+    .family-create-form { display:grid; gap:12px; margin-top:20px; padding-top:20px; border-top:1px solid #e5e7eb; }
+    #familyPickerModal .family-picker-box { width:min(600px,100%); padding:24px; background:var(--theme-surface,#fff); color:var(--theme-text,#172b4d); }
+    #familyPickerModal .family-picker-header { align-items:flex-start; margin-bottom:20px; }
+    #familyPickerTitle { font-size:22px; line-height:1.4; }
+    .family-picker-description { margin:5px 0 0; color:var(--theme-muted,#64748b); font-size:13px; line-height:1.5; }
+    #familyPickerModal #familySearch { display:block; width:100%; height:46px; margin:0 0 16px; padding:10px 14px; box-sizing:border-box; border:1px solid var(--theme-border,#dce4ee); border-radius:9px; background:var(--theme-surface,#fff); color:var(--theme-text,#172b4d); font:inherit; font-size:14px; }
+    #familyPickerModal #familySearch:focus { outline:2px solid #93b6ed; outline-offset:2px; }
+    #familyPickerModal .family-option { display:flex !important; justify-content:space-between !important; width:100%; min-height:76px; padding:14px 16px !important; gap:16px; border:1px solid var(--theme-border,#dce4ee) !important; border-radius:10px; background:var(--theme-surface,#fff) !important; color:var(--theme-text,#172b4d) !important; text-align:left !important; box-shadow:none !important; }
+    #familyPickerModal .family-option[hidden] { display:none !important; }
+    #familyPickerModal .family-option:hover,
+    #familyPickerModal .family-option:focus-visible { background:var(--theme-hover,#e8eef7) !important; border-color:#7298cf !important; }
+    #familyPickerModal .family-option > span:first-child { flex:1; min-width:0; overflow-wrap:anywhere; }
+    #familyPickerModal .family-option strong { display:block; font-size:14px; font-weight:600; line-height:1.5; }
+    #familyPickerModal .family-option small { display:block; margin-top:4px; color:var(--theme-muted,#64748b); font-size:12px; }
+    #familyPickerModal .family-option > span:last-child { flex:none; padding:6px 10px; border-radius:6px; background:var(--theme-raised,#f1f5f9); color:var(--theme-link,#234f9b); font-size:12px; font-weight:600; }
+    #familyPickerModal .family-picker-close { flex:none; width:36px; min-height:36px; padding:0 !important; }
+    .family-picker-footer { display:flex; justify-content:flex-end; margin-top:20px; padding-top:16px; border-top:1px solid var(--theme-border,#dce4ee); }
+    #familyPickerEmpty { padding:24px 12px; margin:0; text-align:center; color:var(--theme-muted,#64748b); font-size:14px; }
+    #familyPickerEmpty[hidden] { display:none; }
+    @media(max-width:480px) { #familyPickerModal .family-picker-box { padding:18px; } #familyPickerModal .family-option { padding:12px !important; gap:10px; } }
+</style>
+
+<div class="family-picker-modal" id="familyPickerModal" aria-hidden="true">
+    <div class="family-picker-box" role="dialog" aria-modal="true" aria-labelledby="familyPickerTitle">
+        <div class="family-picker-header">
+            <div>
+                <h2 id="familyPickerTitle" style="margin:0;">Select Family</h2>
+                <p class="family-picker-description">Choose the citizen's household.</p>
+            </div>
+            <button type="button" class="family-picker-close" id="closeFamilyPicker" aria-label="Close" data-ui-action="secondary">&times;</button>
+        </div>
+        <input type="search" id="familySearch" class="form-control" placeholder="Search family name or ID..." aria-label="Search family name or ID" autocomplete="off">
+        <div class="family-picker-list" id="familyPickerList">
+                    </div>
+        <p id="familyPickerEmpty" role="status" >No families found.</p>
+        <div class="family-picker-footer">
+            <button type="button" class="btn-primary" id="openNewFamilyModal" data-ui-action="primary">+ Add New Family</button>
+        </div>
+    </div>
+</div>
+
+<div class="family-picker-modal" id="manualAssignmentModal" aria-hidden="true">
+    <div class="family-picker-box" role="dialog" aria-modal="true" aria-labelledby="manualAssignmentTitle">
+        <div class="family-picker-header">
+            <h2 id="manualAssignmentTitle" style="margin:0;">Choose Purok and Subgroup</h2>
+            <button type="button" class="family-picker-close" id="closeManualAssignment" aria-label="Close" data-ui-action="secondary">&times;</button>
+        </div>
+        <div id="manualAssignmentList" class="family-picker-list">
+                            <strong style="margin-top:8px; color:#173b82;">Purok 1</strong>
+                                    <button type="button" class="family-option manual-assignment-option" data-purok="Purok 1" data-subgroup-id="1" data-subgroup-name="Subgroup A" data-ui-action="secondary">
+                        <span>Purok 1 / Subgroup A</span><span>Select</span>
+                    </button>
+                                    </div>
+    </div>
+</div>
+
+<div class="family-picker-modal" id="newFamilyModal" aria-hidden="true">
+    <div class="family-picker-box" role="dialog" aria-modal="true" aria-labelledby="newFamilyTitle">
+        <div class="family-picker-header">
+            <h2 id="newFamilyTitle" style="margin:0;">Register New Family</h2>
+            <button type="button" class="family-picker-close close-new-family" aria-label="Close" data-ui-action="secondary">&times;</button>
+        </div>
+        <form id="quickFamilyForm" class="family-create-form" data-no-loader="true">
+            <input type="hidden" name="_token" value="Xjzorkt2xAyuzVVtBOmA3oDfUqtwJZqbnRw2rXNG" autocomplete="off">            <input type="text" name="family_name" class="form-control" placeholder="Family name" required>
+            <select name="subgroup_id" class="form-control" required>
+                <option value="">-- Select Purok Subgroup --</option>
+                                                            <option value="1">Purok 1 / Subgroup A</option>
+                                                </select>
+            <div id="quickFamilyError" style="color:#b91c1c;"></div>
+            <button type="submit" class="btn-primary" data-ui-action="primary">Create and Select Family</button>
+        </form>
+    </div>
+</div>
+
+<div id="photoCropModal" class="photo-crop-modal" role="dialog" aria-modal="true" aria-labelledby="photoCropTitle">
+    <div class="photo-crop-dialog">
+        <h2 id="photoCropTitle" style="margin:0; color:#172033;">Crop Citizen Photo</h2>
+        <p style="margin:6px 0 0; color:#64748b; font-size:13px;">Adjust the square 2×2 crop before saving the citizen.</p>
+        <div class="photo-crop-stage">
+            <img id="photoCropImage" alt="Photo crop preview">
+        </div>
+        <div class="photo-crop-actions">
+            <button type="button" id="cancelPhotoCrop" class="btn-secondary" data-ui-action="secondary">Cancel</button>
+            <button type="button" id="confirmPhotoCrop" class="btn-primary" data-ui-action="primary">Use Cropped Photo</button>
+        </div>
+    </div>
+</div>
+
+<script nonce="8MWoGXWX6j7obQwDW+sKqEZUsaRno2NYy/HfJgeWhPs=" src="http://localhost/vendor/cropper.min.js" integrity="sha384-jrOgQzBlDeUNdmQn3rUt/PZD+pdcRBdWd/HWRqRo+n2OR2QtGyjSaJC0GiCeH+ir" crossorigin="anonymous"></script>
+<script nonce="8MWoGXWX6j7obQwDW+sKqEZUsaRno2NYy/HfJgeWhPs=" src="http://localhost/js/bhw/addcitizen.js?v=1794629070"></script>
+
+    </div>
+
+</div>
+
+<style nonce="8MWoGXWX6j7obQwDW+sKqEZUsaRno2NYy/HfJgeWhPs=">
+    .app-confirm-modal {
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        max-height: none;
+        margin: 0;
+        padding: 20px;
+        box-sizing: border-box;
+        border: 0;
+        overflow: auto;
+        background: transparent;
+        color: inherit;
+    }
+
+    .app-confirm-modal[open] {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .app-confirm-modal::backdrop {
+        background: rgba(15, 23, 42, .55);
+        backdrop-filter: blur(3px);
+    }
+
+    .app-confirm-dialog {
+        width: min(400px, 100%);
+        padding: 24px;
+        border-radius: 12px;
+        background: #fff;
+        color: #1e293b;
+        box-shadow: 0 20px 50px rgba(15, 23, 42, .25);
+    }
+
+    .app-confirm-dialog h2 {
+        margin: 0 0 8px;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .app-confirm-dialog p {
+        margin: 0;
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .app-confirm-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .app-confirm-actions button {
+        border: 0;
+        border-radius: 7px;
+        padding: 9px 14px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .app-confirm-cancel {
+        background: #e2e8f0;
+        color: #334155;
+    }
+
+    .app-confirm-submit {
+        background: #dc2626;
+        color: #fff;
+    }
+</style>
+
+<dialog id="appConfirmModal" class="app-confirm-modal" aria-labelledby="appConfirmTitle">
+    <div class="app-confirm-dialog">
+        <h2 id="appConfirmTitle">Please confirm</h2>
+        <p id="appConfirmMessage"></p>
+        <div class="app-confirm-actions">
+            <button type="button" class="app-confirm-cancel" data-ui-action="secondary">Cancel</button>
+            <button type="button" class="app-confirm-submit" data-ui-action="danger">Confirm</button>
+        </div>
+    </div>
+</dialog>
+
+<script nonce="8MWoGXWX6j7obQwDW+sKqEZUsaRno2NYy/HfJgeWhPs=" src="http://localhost/js/templates/partials/logout-modal-inline-1.js?v=1794629070"></script>
+
+
+<div id="session-timeout-modal" data-session-lifetime="120" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); z-index: 99999; justify-content: center; align-items: center; backdrop-filter: blur(3px);">
+    <div style="background: white; padding: 30px; border-radius: 12px; width: 400px; max-width: 90%; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+        <div style="font-size: 40px; margin-bottom: 10px;">⏰</div>
+        <h2 style="font-size: 20px; font-weight: 700; color: #111827; margin-bottom: 10px;">Session Expired</h2>
+        <p style="font-size: 14px; color: #6b7280; margin-bottom: 20px;">Your session has timed out due to inactivity or expiration. Please log back in to continue.</p>
+        <a href="http://localhost/login" style="display: block; width: 100%; padding: 12px; background: #2563eb; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 14px; box-sizing: border-box;">Log Back In</a>
+    </div>
+</div>
+
+
+<script nonce="8MWoGXWX6j7obQwDW+sKqEZUsaRno2NYy/HfJgeWhPs=" src="http://localhost/js/templates/session-timeout.js?v=1794629070"></script>
+
+<script nonce="8MWoGXWX6j7obQwDW+sKqEZUsaRno2NYy/HfJgeWhPs=" src="http://localhost/js/password-toggle.js?v=1796337715"></script>
+</body>
+</html>

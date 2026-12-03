@@ -162,6 +162,17 @@ class CitizenRecordReviewTest extends TestCase
         }
     }
 
+    public function test_citizen_list_does_not_depend_on_the_inventory_schema(): void
+    {
+        Schema::drop('supplies');
+        $user = User::create(['name' => 'Review Worker', 'role' => 'bhw']);
+        DB::table('user_permissions')->insert(['user_id' => $user->id, 'feature' => 'view_all_citizens', 'access' => 'read']);
+        $citizenId = $this->citizen();
+
+        $response = $this->actingAs($user)->get(route('citizenlist'))->assertOk();
+        $this->assertSame([$citizenId], $response->viewData('citizens')->pluck('id')->all());
+    }
+
     public function test_flagged_records_with_bad_dates_can_still_open_for_correction(): void
     {
         foreach (['vaccination_records', 'vaccination_schedules'] as $tableName) {

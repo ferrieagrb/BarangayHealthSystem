@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-dark" data-theme="dark" data-font="normal">
+<head>
+<meta name="csp-nonce" content="X2ICtvvg7r1IxerlX3YAfDWpE1o6dsNEctbUvPUsrx4=">
+<script nonce="X2ICtvvg7r1IxerlX3YAfDWpE1o6dsNEctbUvPUsrx4=" src="http://localhost/js/security-runtime.js?v=1796337715"></script>
+    <meta charset="UTF-8">
+    <title>User Management | BHEAMS</title>
+
+    <link rel="stylesheet" href="http://localhost/css/layout.css?v=1794328027">
+    <script nonce="X2ICtvvg7r1IxerlX3YAfDWpE1o6dsNEctbUvPUsrx4=" src="http://localhost/js/ui-motion.js" defer></script>
+    <script nonce="X2ICtvvg7r1IxerlX3YAfDWpE1o6dsNEctbUvPUsrx4=" src="http://localhost/js/superadmin/request.js?v=1796269052" defer></script>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" integrity="sha384-42kyIPf7HDYLkGffmxDhSx/3Z/53wGBs3nD6wEFxsbeDc7rMO6mkYbkAcpRsnMU2" crossorigin="anonymous" rel='stylesheet'>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="any" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+<link rel="shortcut icon" type="image/png" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+<link rel="apple-touch-icon" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+    <link rel="manifest" href="http://localhost/manifest.webmanifest?v=1795566236">
+<meta name="theme-color" content="#173b82">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="BHEAMS">
+    <style nonce="X2ICtvvg7r1IxerlX3YAfDWpE1o6dsNEctbUvPUsrx4=">
+        .main-content .page-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .main-content .page-title-group h1 {
+            margin: 0;
+            color: #0f172a;
+            font-size: 30px;
+            font-weight: 500;
+            line-height: 1.35;
+        }
+        .main-content .page-title-group p {
+            margin: 6px 0 0;
+            color: #64748b;
+            font-size: 14px;
+        }
+    </style>
+    <link rel="stylesheet" href="http://localhost/css/superadmin/users.css?v=1793781766">
+    <link rel="stylesheet" href="http://localhost/css/admin/responsive.css">
+    <link rel="stylesheet" href="http://localhost/css/theme.css?v=1796269052">
+<link rel="stylesheet" href="http://localhost/css/form-layout.css?v=1794971906">
+<script nonce="X2ICtvvg7r1IxerlX3YAfDWpE1o6dsNEctbUvPUsrx4=" src="http://localhost/js/appearance.js?v=1794971906" defer></script>
+<link rel="stylesheet" href="http://localhost/css/pagination.css?v=1794061109">
+<script nonce="X2ICtvvg7r1IxerlX3YAfDWpE1o6dsNEctbUvPUsrx4=" src="http://localhost/js/pagination.js?v=1794061109" defer></script>
+<script nonce="X2ICtvvg7r1IxerlX3YAfDWpE1o6dsNEctbUvPUsrx4=" src="http://localhost/js/input-autocomplete.js"></script>
+<script nonce="X2ICtvvg7r1IxerlX3YAfDWpE1o6dsNEctbUvPUsrx4=" type="application/json" data-input-capitalization>{"title":["Citizen_FName","Citizen_MName","Citizen_LName","first_name","middle_name","last_name","family_name","address","referred_by","supplier"],"words":["name","title","batch_title","description","details","comments","notes","requests_for","location","venue","diagnosis","medicine_name","vaccine_name","treatment_given","medication_given","self_medication","maintenance_schedule"],"preserve_words":["mg","mcg","\u00b5g","g","kg","ml","mL","L","mm","cm","mmol","mmHg","bpm","pH","mEq","IU"]}</script>
+<script nonce="X2ICtvvg7r1IxerlX3YAfDWpE1o6dsNEctbUvPUsrx4=" src="http://localhost/js/input-capitalization.js?v=1795056283" defer></script>
+<link rel="stylesheet" href="http://localhost/css/action-controls.css">
+<script nonce="X2ICtvvg7r1IxerlX3YAfDWpE1o6dsNEctbUvPUsrx4=" src="http://localhost/js/button-actions.js?v=1795919305" defer></script>
+    <meta name="medical-terminology-search-url" content="http://localhost/medical-terminology/search">
+<meta name="csrf-token" content="Xjzorkt2xAyuzVVtBOmA3oDfUqtwJZqbnRw2rXNG">
+<link rel="stylesheet" href="http://localhost/css/bhw/medical-autocomplete.css?v=1794061109">
+<script nonce="X2ICtvvg7r1IxerlX3YAfDWpE1o6dsNEctbUvPUsrx4=" src="http://localhost/js/medical-autocomplete.js?v=1794629070" defer></script>
+    <link rel="stylesheet" href="http://localhost/css/typography.css?v=1796269052">
+    <link rel="stylesheet" href="http://localhost/css/sidebar-scroll.css?v=1794629070">
+    <link rel="stylesheet" href="http://localhost/css/superadmin/shared-ui.css?v=1796269052">
+</head>
+
+
+
+<body data-appearance-role="superadmin" class="theme-dark font-normal">
+<link rel="stylesheet" href="http://localhost/css/global-loader.css?v=1795566236">
+<div id="global-loader" class="active gl-boot" role="status" aria-live="polite">
+    <div class="logo-spinner-wrapper">
+        <div class="spinner-ring-blue"></div>
+        <div class="spinner-ring-white"></div>
+        <img src="http://localhost/images/barangay-amuyong.png" alt="" class="spinner-logo">
+    </div>
+    <span class="loader-status-text">Loading...</span>
+</div>
+<script nonce="X2ICtvvg7r1IxerlX3YAfDWpE1o6dsNEctbUvPUsrx4=" src="http://localhost/js/global-loader.js?v=1795566236"></script>
+<script nonce="X2ICtvvg7r1IxerlX3YAfDWpE1o6dsNEctbUvPUsrx4=" src="http://localhost/js/superadmin/users-inline-2.js?v=1796269052"></script>
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="adminSidebar" role="navigation" aria-label="Primary navigation">
+
+        <div class="top sidebar-header">
+            <a class="sidebar-brand" href="http://localhost/superadmin/dashboard" aria-label="BHEAMS home">
+                <img src="http://localhost/images/barangay-amuyong.png?v=d472e73375aeb2f8" alt="Barangay Amuyong logo">
+                <span>BHEAMS</span>
+            </a>
+            <button type="button" class="topbutton sidebar-toggle" aria-label="Collapse sidebar" aria-controls="adminSidebar" aria-expanded="true">
+                <i class="bx bx-chevron-left" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <div class="sidebar-nav" tabindex="0" aria-label="Navigation links">
+        <ul>
+            <li>
+                <a href="http://localhost/superadmin/dashboard" aria-label="Dashboard" >
+                    <i class="bx bx-home"></i>
+                    <span class="nav-item">Home</span>
+                </a>
+            </li>
+
+            <li class="">
+                <a href="http://localhost/superadmin/users" aria-label="User Management" >
+                    <i class="bx bx-user"></i>
+                    <span class="nav-item">Users</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://localhost/superadmin/system-analytics-page" aria-label="System Analytics" >
+                    <i class="bx bx-network-chart"></i>
+                    <span class="nav-item">System Analytics</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://localhost/superadmin/system-connections" aria-label="System Connections" >
+                    <i class="bx bx-link-alt"></i>
+                    <span class="nav-item">Connections</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://localhost/superadmin/audit-logs" aria-label="System Logs" >
+                    <i class="bx bx-folder"></i>
+                    <span class="nav-item">System Logs</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://localhost/superadmin/system-settings" aria-label="System Settings" >
+                    <i class="bx bx-cog"></i>
+                    <span class="nav-item">System Settings</span>
+                </a>
+            </li>
+
+        </ul>
+        </div>
+
+        <div class="sidebar-bottom" style="margin-top: auto; border-top: 1px solid rgba(255,255,255,0.1);">
+            <ul style="list-style: none; padding: 0; margin: 0;">
+                <li>
+                    <a href="http://localhost/settings" aria-label="Account Settings" >
+                        <i class="bx bx-cog"></i>
+                        <span class="nav-item">Account Settings</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-account">
+    <span class="sidebar-avatar" aria-hidden="true">
+        <i class="bx bx-user"></i>
+    </span>
+    <span class="sidebar-account-copy">
+        <span class="sidebar-account-name">Superadmin Theme Test</span>
+        <span class="sidebar-account-role">Super Admin User</span>
+    </span>
+    <form method="POST" action="http://localhost/logout" class="logout-form sidebar-account-logout" data-no-loader="true">
+        <input type="hidden" name="_token" value="Xjzorkt2xAyuzVVtBOmA3oDfUqtwJZqbnRw2rXNG" autocomplete="off">        <button type="submit" aria-label="Log out" title="Log out">
+            <i class="bx bx-log-out" aria-hidden="true"></i>
+        </button>
+    </form>
+</div>
+        </div>
+
+    </div>
+
+    <!-- MAIN -->
+    <div class="main-content">
+        <header class="sa-topbar">
+            <div class="sa-context"><i class="bx bx-shield-quarter" aria-hidden="true"></i><span>Administration workspace</span></div>
+            <div class="sa-account">
+                <span class="sa-avatar" aria-hidden="true">S</span>
+                <div><strong>Superadmin Theme Test</strong><small>Super Administrator</small></div>
+            </div>
+        </header>
+        <div class="user-management-page">
+    <div class="page-top">
+        <div class="page-title-group">
+            <h1>User Management</h1>
+            <p>Manage system users, update profiles, and control role permissions.</p>
+        </div>
+
+        <span class="sa-subtle-label">0 active accounts</span>
+    </div>
+
+    
+    
+    
+    
+    
+    
+    
+    <section class="card">
+        <div class="card-header">
+            <div>
+                <h3>Registered System Users</h3>
+
+                <p style="margin: 4px 0 0; color: #64748b; font-size: 12px;">
+                    View and manage registered accounts and their assigned roles.
+                </p>
+            </div>
+
+            <div style="display:flex; gap:10px; align-items:center;">
+                            <a href="http://localhost/superadmin/users?archived=1" class="primary-btn" style="text-decoration:none;" data-ui-action="secondary">
+                    <i class="bx bx-archive" aria-hidden="true"></i>
+                    Archive (0)
+                </a>
+                        <button
+                type="button"
+                class="primary-btn"
+                id="openAddUserModal"
+             data-ui-action="primary">
+                <i class="bx bx-user-plus" aria-hidden="true"></i>
+                Add New User
+            </button>
+            </div>
+        </div>
+
+        <form method="GET" action="http://localhost/superadmin/users" class="users-search-form">
+                        <input type="search" name="search" value="" placeholder="Search name, email or username..." aria-label="Search users">
+            <select name="role" aria-label="Filter by role">
+                                    <option value="all" selected>All roles</option>
+                                    <option value="superadmin" >Super Admin</option>
+                                    <option value="admin" >Admin</option>
+                                    <option value="bhw" >Barangay Health Worker</option>
+                                    <option value="citizen" >Citizen</option>
+                            </select>
+            <button type="submit" class="primary-btn" data-ui-action="primary">
+                <i class="bx bx-search" aria-hidden="true"></i>
+                Search
+            </button>
+                    </form>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Name / Email</th>
+                        <th scope="col">Username</th>
+                        <th scope="col">Role</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                                            <tr>
+                            <td colspan="5" style="padding: 32px 14px; text-align: center;">
+                                <i
+                                    class="bx bx-group"
+                                    aria-hidden="true"
+                                    style="display: block; margin-bottom: 10px; color: #94a3b8; font-size: 26px;"
+                                ></i>
+
+                                <strong style="display: block; color: #334155;">
+                                    No users found
+                                </strong>
+
+                                <span style="display: block; margin-top: 5px; color: #64748b; font-size: 12px;">
+                                    Add a new user to get started.
+                                </span>
+                            </td>
+                        </tr>
+                                    </tbody>
+            </table>
+        </div>
+
+            </section>
+</div>
+
+
+<div
+    id="editModal"
+    class="user-management-modals modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="editModalTitle"
+    aria-hidden="true"
+>
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3 id="editModalTitle">Edit User Information</h3>
+
+            <button
+                type="button"
+                class="close-btn"
+                data-close-modal="editModal"
+                aria-label="Close edit user modal"
+             data-ui-action="secondary">
+                &times;
+            </button>
+        </div>
+
+        <form id="editUserForm" method="POST">
+            <input type="hidden" name="_token" value="Xjzorkt2xAyuzVVtBOmA3oDfUqtwJZqbnRw2rXNG" autocomplete="off">            <input type="hidden" name="_method" value="PUT">
+            <div class="modal-body">
+                <div class="input-group">
+                    <label for="edit_name">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="edit_name"
+                        name="name"
+                        maxlength="255"
+                        autocomplete="off"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="edit_email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="edit_email"
+                        name="email"
+                        maxlength="255"
+                        autocomplete="off"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="edit_username">Username</label>
+
+                    <input
+                        type="text"
+                        id="edit_username"
+                        name="username"
+                        maxlength="50"
+                        pattern="[A-Za-z0-9._-]+"
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="edit_role">User Role</label>
+
+                    <select id="edit_role" name="role" required>
+                        <option value="superadmin">Super Admin</option>
+                        <option value="admin">Admin</option>
+                        <option value="bhw">Barangay Health Worker</option>
+                        <option value="citizen">Citizen</option>
+                    </select>
+                </div>
+
+                <div class="input-group" @hidden(! \App\Models\SystemSetting::passwordReentryRequired())>
+                    <label for="edit_confirm_password">Your password <small>(required only when changing the role)</small></label>
+
+                    <input
+                        type="password"
+                        id="edit_confirm_password"
+                        name="confirm_password"
+                        autocomplete="current-password"
+                    >
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    data-close-modal="editModal"
+                 data-ui-action="secondary">
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-btn"
+                    id="saveEditUserButton"
+                 data-ui-action="primary">
+                    <i class="bx bx-save" aria-hidden="true"></i>
+                    Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<div
+    id="resetModal"
+    class="user-management-modals modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="resetModalTitle"
+    aria-hidden="true"
+>
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3 id="resetModalTitle">Reset Password</h3>
+
+            <button type="button" class="close-btn" data-close-modal="resetModal" aria-label="Close reset password modal">
+                &times;
+            </button>
+        </div>
+
+        <form id="resetPasswordForm" method="POST">
+            <input type="hidden" name="_token" value="Xjzorkt2xAyuzVVtBOmA3oDfUqtwJZqbnRw2rXNG" autocomplete="off">            <input type="hidden" name="_method" value="PATCH">
+            <div class="modal-body">
+                <p>The password of <strong id="reset_user_name"></strong> will be reset to the default (TemporaryPassword123! for staff, Barangay123! for citizens). They must change it at next login.</p>
+
+                <div class="input-group" @hidden(! \App\Models\SystemSetting::passwordReentryRequired())>
+                    <label for="reset_confirm_password">Your password</label>
+                    <input type="password" id="reset_confirm_password" name="confirm_password" required autocomplete="current-password">
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="secondary-btn" data-close-modal="resetModal">Cancel</button>
+                <button type="submit" class="primary-btn">Reset Password</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+<div
+    id="addModal"
+    class="user-management-modals modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="addModalTitle"
+    aria-hidden="true"
+>
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3 id="addModalTitle">Add New User</h3>
+
+            <button
+                type="button"
+                class="close-btn"
+                data-close-modal="addModal"
+                aria-label="Close add user modal"
+             data-ui-action="secondary">
+                &times;
+            </button>
+        </div>
+
+        <form
+            id="addUserForm"
+            action="http://localhost/superadmin/users"
+            method="POST"
+        >
+            <input type="hidden" name="_token" value="Xjzorkt2xAyuzVVtBOmA3oDfUqtwJZqbnRw2rXNG" autocomplete="off">
+            <div class="modal-body">
+                <div class="input-group">
+                    <label for="add_name">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="add_name"
+                        name="name"
+                        maxlength="255"
+                        autocomplete="off"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="add_email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="add_email"
+                        name="email"
+                        maxlength="255"
+                        autocomplete="off"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="add_username">Username</label>
+
+                    <input
+                        type="text"
+                        id="add_username"
+                        name="username"
+                        maxlength="50"
+                        pattern="[A-Za-z0-9._-]+"
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="add_password">Password</label>
+
+                    <input
+                        type="password"
+                        id="add_password"
+                        name="password"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="add_role">User Role</label>
+
+                    <select id="add_role" name="role" required>
+                        <option value="superadmin">Super Admin</option>
+                        <option value="admin">Admin</option>
+                        <option value="bhw">Barangay Health Worker</option>
+                        <option value="citizen">Citizen</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    data-close-modal="addModal"
+                 data-ui-action="secondary">
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-btn"
+                    id="createUserButton"
+                 data-ui-action="primary">
+                    <i class="bx bx-user-plus" aria-hidden="true"></i>
+                    Create User
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+    </div>
+
+</div>
+
+<style nonce="X2ICtvvg7r1IxerlX3YAfDWpE1o6dsNEctbUvPUsrx4=">
+    .app-confirm-modal {
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        max-height: none;
+        margin: 0;
+        padding: 20px;
+        box-sizing: border-box;
+        border: 0;
+        overflow: auto;
+        background: transparent;
+        color: inherit;
+    }
+
+    .app-confirm-modal[open] {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .app-confirm-modal::backdrop {
+        background: rgba(15, 23, 42, .55);
+        backdrop-filter: blur(3px);
+    }
+
+    .app-confirm-dialog {
+        width: min(400px, 100%);
+        padding: 24px;
+        border-radius: 12px;
+        background: #fff;
+        color: #1e293b;
+        box-shadow: 0 20px 50px rgba(15, 23, 42, .25);
+    }
+
+    .app-confirm-dialog h2 {
+        margin: 0 0 8px;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .app-confirm-dialog p {
+        margin: 0;
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .app-confirm-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .app-confirm-actions button {
+        border: 0;
+        border-radius: 7px;
+        padding: 9px 14px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .app-confirm-cancel {
+        background: #e2e8f0;
+        color: #334155;
+    }
+
+    .app-confirm-submit {
+        background: #dc2626;
+        color: #fff;
+    }
+</style>
+
+<dialog id="appConfirmModal" class="app-confirm-modal" aria-labelledby="appConfirmTitle">
+    <div class="app-confirm-dialog">
+        <h2 id="appConfirmTitle">Please confirm</h2>
+        <p id="appConfirmMessage"></p>
+        <div class="app-confirm-actions">
+            <button type="button" class="app-confirm-cancel" data-ui-action="secondary">Cancel</button>
+            <button type="button" class="app-confirm-submit" data-ui-action="danger">Confirm</button>
+        </div>
+    </div>
+</dialog>
+
+<script nonce="X2ICtvvg7r1IxerlX3YAfDWpE1o6dsNEctbUvPUsrx4=" src="http://localhost/js/templates/partials/logout-modal-inline-1.js?v=1794629070"></script>
+
+<div id="session-timeout-modal" data-session-lifetime="120" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); z-index: 99999; justify-content: center; align-items: center; backdrop-filter: blur(3px);">
+    <div style="background: white; padding: 30px; border-radius: 12px; width: 400px; max-width: 90%; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+        <div style="font-size: 40px; margin-bottom: 10px;">⏰</div>
+        <h2 style="font-size: 20px; font-weight: 700; color: #111827; margin-bottom: 10px;">Session Expired</h2>
+        <p style="font-size: 14px; color: #6b7280; margin-bottom: 20px;">Your session has timed out due to inactivity or expiration. Please log back in to continue.</p>
+        <a href="http://localhost/login" style="display: block; width: 100%; padding: 12px; background: #2563eb; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 14px; box-sizing: border-box;">Log Back In</a>
+    </div>
+</div>
+
+<!-- JS -->
+<script nonce="X2ICtvvg7r1IxerlX3YAfDWpE1o6dsNEctbUvPUsrx4=" src="http://localhost/js/templates/superadmin-inline-2.js?v=1794629070"></script>
+
+    
+<script nonce="X2ICtvvg7r1IxerlX3YAfDWpE1o6dsNEctbUvPUsrx4=" src="http://localhost/js/templates/session-timeout.js?v=1794629070"></script>
+
+
+<script nonce="X2ICtvvg7r1IxerlX3YAfDWpE1o6dsNEctbUvPUsrx4=" src="http://localhost/js/password-toggle.js?v=1796337715"></script>
+</body>
+</html>

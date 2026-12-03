@@ -70,7 +70,7 @@ async function connect() {
     let browser;
     try {
         browser = await connect();
-        const pages = ['bhw-home', 'bhw-analytics', 'admin-admin_home', 'admin-admin_analytics', 'admin-admin_users', 'admin-admin_supplies', 'bhw-families-show', 'citizen-ecard', 'superadmin-dashboard', 'admin-permissions', 'bhw-calendar', 'citizen-calendar', 'bhw-qr_scanner', 'bhw-addcitizen', 'bhw-citizendetails'];
+        const pages = ['bhw-home', 'bhw-analytics', 'admin-admin_home', 'admin-admin_analytics', 'admin-admin_users', 'admin-admin_supplies', 'bhw-families-show', 'citizen-ecard', 'superadmin-dashboard', 'admin-permissions', 'bhw-calendar', 'citizen-calendar', 'bhw-qr_scanner', 'bhw-addcitizen', 'bhw-citizendetails', 'bhw-supply_create'];
         for (const name of pages) {
             browser.errors.length = 0;
             await browser.send('Page.navigate', { url: `${origin}/${name}.html` });
@@ -97,6 +97,54 @@ async function connect() {
                 assert.equal(await browser.evaluate(`document.getElementById('markDeceasedCheckbox').disabled`), false);
                 assert.equal(await browser.evaluate(`document.getElementById('cancelBtn').click();getComputedStyle(document.getElementById('saveBtn')).display`), 'none');
                 assert.equal(await browser.evaluate(`document.getElementById('markDeceasedCheckbox').disabled`), true);
+            }
+            if (name === 'bhw-supply_create') {
+                const viewports = [[320, 740], [360, 800], [390, 844], [430, 900], [640, 900], [641, 900], [700, 900], [760, 900], [768, 900], [769, 900], [900, 420], [1440, 900]];
+                for (const [theme, width, height] of ['light', 'dark'].flatMap(theme => viewports.map(size => [theme, ...size]))) {
+                    await browser.evaluate(`document.documentElement.dataset.theme='${theme}';document.body.classList.remove('theme-light','theme-dark');document.body.classList.add('theme-${theme}')`);
+                    await browser.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
+                    const layout = await browser.evaluate(`(() => {
+                        const form = document.getElementById('supplyForm');
+                        const grid = form.querySelector('.form-grid').getBoundingClientRect();
+                        const notes = form.querySelector('[name="description"]');
+                        const field = notes.closest('.form-group');
+                        return {
+                            gridWidth:grid.width, fieldWidth:field.getBoundingClientRect().width,
+                            textareaWidth:notes.getBoundingClientRect().width,
+                            labelHeight:field.querySelector('label').getBoundingClientRect().height,
+                            pageWidth:document.documentElement.scrollWidth,
+                            fieldsFit:Array.from(form.querySelectorAll('.form-group')).every(item=>{
+                                const r=item.getBoundingClientRect();return r.left>=grid.left-1 && r.right<=grid.right+1;
+                            })
+                        };
+                    })()`);
+                    assert.ok(layout.fieldWidth >= layout.gridWidth - 2, `Description must span the form at ${width}px (${theme})`);
+                    assert.ok(layout.textareaWidth >= layout.fieldWidth - 30, `Description input must fill its field at ${width}px`);
+                    assert.ok(layout.labelHeight < 60, `Description label must not collapse into a vertical strip at ${width}px`);
+                    assert.ok(layout.fieldsFit && layout.pageWidth <= width + 1, `Supply form must fit the page at ${width}px`);
+                    await browser.evaluate(`document.querySelector('.supply-form-trigger').scrollIntoView({block:'center'})`);
+                    await delay(100);
+                    await browser.evaluate(`document.querySelector('.supply-form-trigger').click()`);
+                    const bounds = await browser.evaluate(`(() => {
+                        const list = document.querySelector('.supply-form-options');
+                        const r = list.getBoundingClientRect();
+                        return {height:r.height, top:r.top, bottom:r.bottom, left:r.left, right:r.right, scrollable:list.scrollHeight>list.clientHeight};
+                    })()`);
+                    assert.ok(bounds.height <= 260 && bounds.height > 0, `Dropdown height at ${width}px`);
+                    assert.ok(bounds.top >= 0 && bounds.bottom <= height && bounds.left >= 0 && bounds.right <= width, 'Dropdown must fit the viewport');
+                    assert.ok(bounds.scrollable, 'Long medicine-form list must scroll');
+                    await browser.evaluate(`Array.from(document.querySelectorAll('.supply-form-option')).find(row=>row.textContent==='Syrup').click()`);
+                    assert.equal(await browser.evaluate(`new FormData(document.getElementById('supplyForm')).get('dosage_form')`), 'Syrup');
+                    await browser.evaluate(`document.querySelector('.supply-form-trigger').click();document.querySelector('[name="strength"]').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))`);
+                    assert.equal(await browser.evaluate(`document.querySelector('.supply-form-options').hidden`), true);
+                    await browser.evaluate(`document.querySelector('.supply-form-trigger').focus()`);
+                    for (const key of ['Home', 'ArrowDown', 'Enter']) {
+                        await browser.send('Input.dispatchKeyEvent', {type:'keyDown', key});
+                        await browser.send('Input.dispatchKeyEvent', {type:'keyUp', key});
+                    }
+                    assert.equal(await browser.evaluate(`document.querySelector('[name="dosage_form"]').value`), 'Tablet', 'Keyboard selection must update the submitted form');
+                }
+                await browser.send('Emulation.clearDeviceMetricsOverride');
             }
             assert.deepEqual(browser.errors, [], `${name}: JavaScript errors after interactions`);
             console.log(`PASS ${name}: no CSP violations or JavaScript errors`);
