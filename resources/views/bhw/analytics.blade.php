@@ -3,8 +3,8 @@
 @section('CSSown')
 <link rel="stylesheet" href="{{ asset('css/bhw/shared-ui.css') }}">
 <link rel="stylesheet" href="{{ asset('css/bhw/diagnosis-heatmap.css') }}?v={{ filemtime(public_path('css/bhw/diagnosis-heatmap.css')) }}">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
+<style nonce="{{ request()->attributes->get('csp_nonce') }}">
     .analytics-period { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-top: 18px; color: #334155; font-size: 13px; font-weight: 600; }
     .analytics-period span { color: #64748b; font-weight: 400; }
     .analytics-scope { color: #64748b; font-size: 13px; line-height: 1.6; margin-bottom: 18px; }
@@ -260,11 +260,11 @@
     </div>
 
 </div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
-<script src="{{ asset('js/bhw/diagnosis-heatmap.js') }}?v={{ filemtime(public_path('js/bhw/diagnosis-heatmap.js')) }}"></script>
-<script src="{{ asset('js/bhw/analytics-heatmap.js') }}?v={{ filemtime(public_path('js/bhw/analytics-heatmap.js')) }}"></script>
-<script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('vendor/leaflet.js') }}" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('vendor/apexcharts.min.js') }}" integrity="sha384-cJlvWpbmoXz6e0KOjuGvRvPAmpbT2/pv/487Wnp9XYCilJSYY343+MEW4+Ivil2k" crossorigin="anonymous"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/bhw/diagnosis-heatmap.js') }}?v={{ filemtime(public_path('js/bhw/diagnosis-heatmap.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/bhw/analytics-heatmap.js') }}?v={{ filemtime(public_path('js/bhw/analytics-heatmap.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}">
 document.addEventListener('DOMContentLoaded', function () {
     const periodSelect = document.getElementById('diseasePeriod');
     const dateRange = document.getElementById('diseaseDateRange');

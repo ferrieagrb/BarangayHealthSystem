@@ -50,6 +50,6 @@
                 <button class="btn-primary" id="photo-confirm-save" type="button">Confirm change</button>
             </div>
         </dialog>
-        <script src="{{ asset('js/citizen-photo-settings.js') }}"></script>
+        <script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/citizen-photo-settings.js') }}"></script>
     @endif
 </div>

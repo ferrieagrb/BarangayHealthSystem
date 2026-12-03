@@ -38,7 +38,7 @@
         @canWrite('supplies')
             <button
                 type="button"
-                onclick="openCategoryModal()"
+                data-csp-action="openCategoryModal"
                 class="inventory-button inventory-button-secondary"
              data-ui-action="secondary">
                 Manage Categories
@@ -47,7 +47,7 @@
             @if(auth()->user()->hasWriteAccess('supplies'))
                 <button
                     type="button"
-                    onclick="openCatalogModal()"
+                    data-csp-action="openCatalogModal"
                     class="btn-primary"
                  data-ui-action="primary">
                     + New Catalog Item
@@ -98,13 +98,14 @@
     </h3>
 
     @php
-        $groupedSupplies = $supplies->groupBy('name');
+        $groupedSupplies = $supplies->groupBy('catalog_key');
     @endphp
 
     @forelse($groupedSupplies as $name => $group)
 
         @php
             $firstItem = $group->first();
+            $name = $firstItem->display_name;
             $totalQty = $group->sum('quantity');
             $category = $firstItem ? $firstItem->category : 'N/A';
             $minThreshold = $firstItem
@@ -159,7 +160,8 @@
                     <div class="inventory-item-actions">
                     <button
                         type="button"
-                        onclick="openDepositModalForItem(@js($name))"
+                        data-csp-action="openDepositModalForItem" data-item-name="{{ $name }}"
+                        data-supply-id="{{ $firstItem->id }}"
                         class="inventory-button inventory-button-deposit"
                      data-ui-action="secondary">
                         + Deposit Stock For This Item
@@ -257,7 +259,7 @@
 
             <button
                 type="button"
-                onclick="closeCategoryModal()"
+                data-csp-action="closeCategoryModal"
                 class="inventory-modal-close"
                 aria-label="Close category modal"
              data-ui-action="secondary">
@@ -315,7 +317,7 @@
                 <button
                     type="button"
                     id="category_cancel_edit_btn"
-                    onclick="resetCategoryForm()"
+                    data-csp-action="resetCategoryForm"
                     class="inventory-button inventory-button-secondary"
                     hidden
                  data-ui-action="secondary">
@@ -346,10 +348,7 @@
 
                                     <button
                                         type="button"
-                                        onclick="editCategory(
-                                            @js($cat->id),
-                                            @js($cat->name)
-                                        )"
+                                        data-csp-action="editCategory" data-category-id="{{ $cat->id }}" data-category-name="{{ $cat->name }}"
                                         class="inventory-link-button"
                                      data-ui-action="secondary">
                                         Edit
@@ -398,7 +397,7 @@
         <div class="inventory-modal-footer">
             <button
                 type="button"
-                onclick="closeCategoryModal()"
+                data-csp-action="closeCategoryModal"
                 class="inventory-button inventory-button-secondary"
              data-ui-action="secondary">
                 Close
@@ -421,7 +420,7 @@
 
             <button
                 type="button"
-                onclick="closeCatalogModal()"
+                data-csp-action="closeCatalogModal"
                 class="inventory-modal-close"
                 aria-label="Close catalog modal"
              data-ui-action="secondary">
@@ -441,6 +440,7 @@
                     name="name"
                     id="catalog_item_name"
                     data-medical-autocomplete="supply"
+                    value="{{ old('name') }}"
                     maxlength="255"
                     placeholder="Select category, then search item name"
                     required
@@ -461,7 +461,7 @@
 
                     @isset($categories)
                         @foreach($categories as $cat)
-                            <option value="{{ $cat->name }}">
+                            <option value="{{ $cat->name }}" @selected(old('category') === $cat->name)>
                                 {{ $cat->name }}
                             </option>
                         @endforeach
@@ -470,11 +470,17 @@
                 </select>
             </div>
 
+            @include('partials.supply-variant-fields', ['fieldPrefix' => 'catalog', 'fieldClass' => 'inventory-form-group'])
+            <div class="inventory-form-group">
+                <label for="catalog_min_stock">Minimum Stock Alert Level</label>
+                <input type="number" id="catalog_min_stock" name="min_stock" value="{{ old('min_stock', 5) }}" min="0" required>
+            </div>
+
             <div class="inventory-modal-footer">
 
                 <button
                     type="button"
-                    onclick="closeCatalogModal()"
+                    data-csp-action="closeCatalogModal"
                     class="inventory-button inventory-button-secondary"
                  data-ui-action="secondary">
                     Cancel
@@ -507,7 +513,7 @@
 
             <button
                 type="button"
-                onclick="closeDepositModal()"
+                data-csp-action="closeDepositModal"
                 class="inventory-modal-close"
                 aria-label="Close deposit modal"
              data-ui-action="secondary">
@@ -527,13 +533,16 @@
                     Main Item Name / Target
                 </label>
 
-                <input
-                    type="text"
-                    name="name"
+                <select
+                    name="supply_id"
                     id="deposit_modal_item_name"
                     required
-                    placeholder="Enter item name"
                 >
+                    <option value="">Select item, form and strength</option>
+                    @foreach($supplies->unique('catalog_key') as $target)
+                        <option value="{{ $target->id }}">{{ $target->display_name }} ({{ $target->category }})</option>
+                    @endforeach
+                </select>
             </div>
 
             <div class="inventory-deposit-table-wrapper">
@@ -637,7 +646,7 @@
 
                 <button
                     type="button"
-                    onclick="closeDepositModal()"
+                    data-csp-action="closeDepositModal"
                     class="inventory-button inventory-button-secondary"
                  data-ui-action="secondary">
                     Cancel
@@ -661,7 +670,7 @@
 {{-- =========================================
      JAVASCRIPT
 ========================================= --}}
-<script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}">
 document.addEventListener('DOMContentLoaded', function () {
 
     const categoryModal = document.getElementById('categoryModal');
@@ -731,8 +740,8 @@ document.addEventListener('DOMContentLoaded', function () {
         depositModal.style.display = 'flex';
     };
 
-    window.openDepositModalForItem = function (itemName) {
-        depositItemName.value = itemName;
+    window.openDepositModalForItem = function (itemName, supplyId) {
+        depositItemName.value = supplyId;
         depositModal.style.display = 'flex';
     };
 

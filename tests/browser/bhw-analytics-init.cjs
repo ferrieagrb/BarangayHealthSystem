@@ -7,7 +7,7 @@ const vm = require('node:vm');
 const { test } = require('node:test');
 
 const view = fs.readFileSync(path.join(__dirname, '../../resources/views/bhw/analytics.blade.php'), 'utf8');
-const initializer = view.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
+const initializer = view.match(/<script[^\n]*>\s*(document\.addEventListener[\s\S]*?)<\/script>/)[1];
 
 function initialize({ empty = false, libraries = true } = {}) {
     const area = { id: 1, purok_id: 1, type: 'purok', name: 'Test area', records_count: 6, citizens_count: 3 };

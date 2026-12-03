@@ -7,4 +7,4 @@
     </div>
     <span class="loader-status-text">Loading...</span>
 </div>
-<script src="{{ asset('js/global-loader.js') }}?v={{ filemtime(public_path('js/global-loader.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/global-loader.js') }}?v={{ filemtime(public_path('js/global-loader.js')) }}"></script>

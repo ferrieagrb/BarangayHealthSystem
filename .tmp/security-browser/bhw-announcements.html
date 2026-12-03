@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-dark" data-theme="dark" data-font="normal">
+<head>
+<meta name="csp-nonce" content="98sVYtAGQcjLWGewINcJlpNX4T7ohyBh1VnTDlpK9R8=">
+<script nonce="98sVYtAGQcjLWGewINcJlpNX4T7ohyBh1VnTDlpK9R8=" src="http://localhost/js/security-runtime.js?v=1796288753"></script>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="http://localhost/css/layout.css?v=1794328027">
+    <link rel="stylesheet" href="http://localhost/css/bhw/home.css">
+    <script nonce="98sVYtAGQcjLWGewINcJlpNX4T7ohyBh1VnTDlpK9R8=" src="http://localhost/js/ui-motion.js" defer></script>
+
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" integrity="sha384-42kyIPf7HDYLkGffmxDhSx/3Z/53wGBs3nD6wEFxsbeDc7rMO6mkYbkAcpRsnMU2" crossorigin="anonymous" rel='stylesheet'>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="any" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+<link rel="shortcut icon" type="image/png" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+<link rel="apple-touch-icon" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+    <link rel="manifest" href="http://localhost/manifest.webmanifest?v=1795566236">
+<meta name="theme-color" content="#173b82">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="BHEAMS">
+
+    <style nonce="98sVYtAGQcjLWGewINcJlpNX4T7ohyBh1VnTDlpK9R8=">
+        /* CSS para sa pantay at maayos na alignment ng sidebar icons at text */
+        .sidebar ul li a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            white-space: nowrap;
+        }
+        .sidebar ul li a i {
+            font-size: 20px;
+            min-width: 25px;
+            text-align: center;
+        }
+        .sidebar ul li .logout-form button {
+            gap: 12px;
+        }
+        .sidebar ul li .logout-form button i {
+            font-size: 20px;
+            width: 40px;
+            min-width: 25px;
+        }
+        .sidebar .nav-dropdown-toggle {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            width: 100%;
+            height: 60px;
+            gap: 12px;
+            padding: 0 25px;
+            border: 0;
+            background: transparent;
+            color: #fff;
+            cursor: pointer;
+            font: inherit;
+            white-space: nowrap;
+        }
+        .sidebar .nav-dropdown-toggle i:first-child { display: flex; align-items: center; justify-content: center; width: 40px; min-width: 40px; font-size: 22px; text-align: center; }
+        .sidebar .nav-dropdown-toggle .nav-item { opacity: 1; transform: translateX(0); }
+        .sidebar .nav-dropdown-toggle .nav-chevron { margin-left: auto; font-size: 16px; transition: transform 0.24s ease; }
+        .sidebar .nav-dropdown.is-open .nav-dropdown-toggle .nav-chevron { transform: rotate(180deg); }
+        .sidebar ul li:has(.nav-dropdown.is-open) { height: auto; }
+        .sidebar .nav-dropdown-menu { position: static; display: block; width: 100%; max-height: 0; overflow: hidden; padding: 0 0 0 65px; background: #3e5894; border: 0; border-radius: 0; box-shadow: none; opacity: 0; transform: translateY(-6px); transition: max-height 0.28s ease, padding 0.28s ease, opacity 0.2s ease, transform 0.28s ease; }
+        .sidebar .nav-dropdown.is-open .nav-dropdown-menu { max-height: 96px; padding: 4px 0 8px 65px; opacity: 1; transform: translateY(0); }
+        .sidebar .nav-dropdown-menu a { height: 40px; padding: 0 12px; gap: 12px; color: #fff; background: #3e5894; border-radius: 6px; font-size: 13px; }
+        .sidebar .nav-dropdown-menu a:hover { background: #334b82; color: #fff; }
+        .sidebar .nav-dropdown-menu a i { width: 25px; min-width: 25px; font-size: 19px; color: #fff; }
+        .sidebar.collapsed .nav-dropdown-toggle { justify-content: center; padding: 0; }
+        .sidebar.collapsed .nav-dropdown-toggle .nav-item,
+        .sidebar.collapsed .nav-dropdown-toggle .nav-chevron { display: none; }
+        .sidebar.collapsed .nav-dropdown-menu { position: absolute; top: 0; left: 80px; width: 220px; max-height: 0; padding: 0 8px; background: #fff; border: 1px solid #dce4ee; border-radius: 8px; box-shadow: 0 8px 18px rgba(15,23,42,.18); }
+        .sidebar.collapsed .nav-dropdown.is-open .nav-dropdown-menu { max-height: 96px; padding: 6px 8px; }
+        .sidebar.collapsed .nav-dropdown-menu a { color: #334155; background: #fff; }
+        .sidebar.collapsed .nav-dropdown-menu a:hover { background: #eff6ff; color: #173b82; }
+        .sidebar.collapsed .nav-dropdown-menu a i { color: #334155; }
+    </style>
+
+    <link rel="stylesheet" href="http://localhost/css/bhw/announcements.css">
+<link rel="stylesheet" href="http://localhost/css/bhw/shared-ui.css">
+<style nonce="98sVYtAGQcjLWGewINcJlpNX4T7ohyBh1VnTDlpK9R8=">
+    .announcement-card { cursor: pointer; }
+    .announcement-card[hidden] { display: none !important; }
+    .announcement-card-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:14px; }
+    #announcementSearchEmpty { padding: 20px; color: #64748b; text-align: center; }
+    .announcement-modal { position:fixed; inset:0; z-index:10000; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(15,23,42,.62); }
+    .announcement-modal.open { display:flex; }
+    .announcement-modal-dialog { width:min(820px,100%); max-height:90vh; overflow:auto; padding:26px; border-radius:14px; background:#fff; box-shadow:0 24px 70px rgba(15,23,42,.3); }
+    .announcement-modal-header { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
+    .announcement-modal-header h2 { margin:0; color:#172033; font-size:24px; }
+    .announcement-modal-close { border:0; background:transparent; color:#64748b; font-size:28px; cursor:pointer; }
+    .announcement-modal-meta { margin-top:6px; color:#64748b; font-size:13px; }
+    .announcement-modal-description { margin-top:20px; color:#334155; line-height:1.7; white-space:pre-wrap; }
+    .announcement-modal-images { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-top:20px; }
+    .announcement-modal-images img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:9px; border:1px solid #e2e8f0; }
+    .announcement-image-item { display:flex; flex-direction:column; gap:8px; }
+    .announcement-image-change { border:1px solid #cbd5e1; background:#f8fafc; color:#334155; border-radius:8px; padding:7px 10px; font-size:13px; cursor:pointer; }
+    .announcement-image-change:hover { background:#e2e8f0; }
+    .picture-confirm-dialog { width:min(720px,100%); max-height:90vh; overflow:auto; padding:24px; border-radius:14px; background:#fff; box-shadow:0 24px 70px rgba(15,23,42,.3); }
+    .picture-confirm-dialog h3 { margin:0 0 6px; color:#172033; }
+    .picture-confirm-compare { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin:16px 0; }
+    .picture-confirm-compare figure { margin:0; }
+    .picture-confirm-compare figcaption { margin-bottom:6px; color:#64748b; font-size:13px; font-weight:600; }
+    .picture-confirm-compare img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:9px; border:1px solid #e2e8f0; }
+    .picture-confirm-actions { display:flex; justify-content:flex-end; gap:10px; }
+</style>
+    <link rel="stylesheet" href="http://localhost/css/theme.css?v=1796269052">
+<link rel="stylesheet" href="http://localhost/css/form-layout.css?v=1794971906">
+<script nonce="98sVYtAGQcjLWGewINcJlpNX4T7ohyBh1VnTDlpK9R8=" src="http://localhost/js/appearance.js?v=1794971906" defer></script>
+<link rel="stylesheet" href="http://localhost/css/pagination.css?v=1794061109">
+<script nonce="98sVYtAGQcjLWGewINcJlpNX4T7ohyBh1VnTDlpK9R8=" src="http://localhost/js/pagination.js?v=1794061109" defer></script>
+<script nonce="98sVYtAGQcjLWGewINcJlpNX4T7ohyBh1VnTDlpK9R8=" src="http://localhost/js/input-autocomplete.js"></script>
+<script nonce="98sVYtAGQcjLWGewINcJlpNX4T7ohyBh1VnTDlpK9R8=" type="application/json" data-input-capitalization>{"title":["Citizen_FName","Citizen_MName","Citizen_LName","first_name","middle_name","last_name","family_name","address","referred_by","supplier"],"words":["name","title","batch_title","description","details","comments","notes","requests_for","location","venue","diagnosis","medicine_name","vaccine_name","treatment_given","medication_given","self_medication","maintenance_schedule"],"preserve_words":["mg","mcg","\u00b5g","g","kg","ml","mL","L","mm","cm","mmol","mmHg","bpm","pH","mEq","IU"]}</script>
+<script nonce="98sVYtAGQcjLWGewINcJlpNX4T7ohyBh1VnTDlpK9R8=" src="http://localhost/js/input-capitalization.js?v=1795056283" defer></script>
+<link rel="stylesheet" href="http://localhost/css/action-controls.css">
+<script nonce="98sVYtAGQcjLWGewINcJlpNX4T7ohyBh1VnTDlpK9R8=" src="http://localhost/js/button-actions.js?v=1795919305" defer></script>
+    <meta name="medical-terminology-search-url" content="http://localhost/medical-terminology/search">
+<meta name="csrf-token" content="VNKheAaNYH0potFzVLs4YHwAkWogNi7uEj1UPoU3">
+<link rel="stylesheet" href="http://localhost/css/bhw/medical-autocomplete.css?v=1794061109">
+<script nonce="98sVYtAGQcjLWGewINcJlpNX4T7ohyBh1VnTDlpK9R8=" src="http://localhost/js/medical-autocomplete.js?v=1794629070" defer></script>
+    <link rel="stylesheet" href="http://localhost/css/bhw/sidebar.css?v=1793755559">
+    <link rel="stylesheet" href="http://localhost/css/bhw/mobile.css" media="screen and (max-width: 768px)">
+    <link rel="stylesheet" href="http://localhost/css/sidebar-scroll.css?v=1794629070">
+    <script nonce="98sVYtAGQcjLWGewINcJlpNX4T7ohyBh1VnTDlpK9R8=" src="http://localhost/js/bhw-mobile.js" defer></script>
+    <script nonce="98sVYtAGQcjLWGewINcJlpNX4T7ohyBh1VnTDlpK9R8=" src="http://localhost/js/sidebar-navigation.js?v=1793755559" defer></script>
+    <link rel="stylesheet" href="http://localhost/css/typography.css?v=1796269052">
+</head>
+<body data-appearance-role="bhw" class="theme-dark font-normal">
+<link rel="stylesheet" href="http://localhost/css/global-loader.css?v=1795566236">
+<div id="global-loader" class="active gl-boot" role="status" aria-live="polite">
+    <div class="logo-spinner-wrapper">
+        <div class="spinner-ring-blue"></div>
+        <div class="spinner-ring-white"></div>
+        <img src="http://localhost/images/barangay-amuyong.png" alt="" class="spinner-logo">
+    </div>
+    <span class="loader-status-text">Loading...</span>
+</div>
+<script nonce="98sVYtAGQcjLWGewINcJlpNX4T7ohyBh1VnTDlpK9R8=" src="http://localhost/js/global-loader.js?v=1795566236"></script>
+
+    <div class="dashboard">
+
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="bhwSidebar" role="navigation" aria-label="Primary navigation" tabindex="0" style="display: flex; flex-direction: column; height: 100vh;">
+        
+        <div class="top sidebar-header">
+            <a class="sidebar-brand" href="/home" aria-label="BHEAMS home">
+                <img src="http://localhost/images/barangay-amuyong.png" alt="">
+                <span>BHEAMS</span>
+            </a>
+            <button type="button" class="topbutton sidebar-toggle" aria-label="Toggle sidebar" aria-controls="bhwSidebar" aria-expanded="true">
+                <i class="bx bx-chevron-left" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <!-- MAIN NAVIGATION LINKS -->
+        <div class="sidebar-nav" tabindex="0" aria-label="Navigation links">
+        <ul style="flex-grow: 1; list-style: none; padding: 0; margin: 0;">
+            <li>
+                <a href="/home">
+                    <i class="bx bx-home"></i>
+                    <span class="nav-item">Home</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/citizenlist">
+                    <i class="bx bx-user"></i>
+                    <span class="nav-item">Citizen</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/bhw/families">
+                    <i class="bx bx-group"></i>
+                    <span class="nav-item">Families</span>
+                </a>
+            </li>
+
+            
+            <li>
+                <a href="/supplies">
+                    <i class="bx bx-package"></i>
+                    <span class="nav-item">Supplies</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/calendar">
+                    <i class="bx bx-calendar"></i>
+                    <span class="nav-item">Calendar</span>
+                </a>
+            </li>
+
+            
+            <li>
+                <a href="/referrals">
+                    <i class="bx bx-export"></i>
+                    <span class="nav-item">Referrals</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/announcements">
+                    <i class="bx bxs-megaphone"></i>
+                    <span class="nav-item">Announcements</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/qr-scanner">
+                    <i class="bx bx-scan"></i>
+                    <span class="nav-item">QR Checker</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost/archive">
+                    <i class="bx bx-archive"></i>
+                    <span class="nav-item">Archive</span>
+                </a>
+            </li>
+        </ul>
+        </div>
+
+        <div class="sidebar-bottom" style="margin-top: auto; border-top: 1px solid rgba(255,255,255,0.1);">
+            <ul style="list-style: none; padding: 0; margin: 0;">
+                <li>
+                    <a href="/settings">
+                        <i class="bx bx-cog"></i>
+                        <span class="nav-item">Settings</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-account">
+    <span class="sidebar-avatar" aria-hidden="true">
+        <i class="bx bx-user"></i>
+    </span>
+    <span class="sidebar-account-copy">
+        <span class="sidebar-account-name">Bhw Theme Test</span>
+        <span class="sidebar-account-role">BHW User</span>
+    </span>
+    <form method="POST" action="http://localhost/logout" class="logout-form sidebar-account-logout" data-no-loader="true">
+        <input type="hidden" name="_token" value="VNKheAaNYH0potFzVLs4YHwAkWogNi7uEj1UPoU3" autocomplete="off">        <button type="submit" aria-label="Log out" title="Log out">
+            <i class="bx bx-log-out" aria-hidden="true"></i>
+        </button>
+    </form>
+</div>
+        </div>
+
+    </div>
+
+    <!-- MAIN -->
+    <div class="main-content">
+        <div class="top-bar" id="accountHeader">
+            <div class="header-user" style="margin-left:auto; font-weight:500; color:#334155;">Bhw Theme Test</div>
+        </div>
+        
+
+
+<div class="page-top">
+        <div class="page-title">
+            <h1>Announcements</h1>
+            <p>Post, manage, and publish important health-related announcements for citizens.</p>
+        </div>
+        <a href="http://localhost/announcements/create" class="btn-primary" data-ui-action="primary">
+    + Post Announcement
+</a>
+    </div>
+
+    <div class="summary">
+    <div class="summary-card">
+        <span>Total Posts</span>
+        <strong>0</strong>
+    </div>
+
+    <div class="summary-card">
+        <span>Published This Month</span>
+        <strong>0</strong>
+    </div>
+
+    <div class="summary-card">
+        <span>Urgent Alerts</span>
+        <strong>0</strong>
+    </div>
+</div>
+
+    <div class="toolbar">
+        <input type="search" id="announcementSearch" placeholder="Search announcement title" aria-label="Search announcement titles">
+        <select id="announcementCategoryFilter" aria-label="Filter announcements by category">
+            <option value="">All Categories</option>
+                    </select>
+    </div>
+
+    <div class="announcement-list">
+
+
+    <div class="announcement-card" data-announcement-title="Community Health Notice" data-announcement-category="" data-announcement-date="Dec 04, 2026" data-announcement-description="Sample health advisory content." data-announcement-id="1" data-announcement-images='[]'>
+
+        <div class="announcement-content">
+
+            <span class="announcement-tag">
+                
+            </span>
+
+            <div class="announcement-title">
+                Community Health Notice
+            </div>
+
+            <div class="announcement-date">
+                Posted on Dec 04, 2026
+            </div>
+
+            <div class="announcement-desc">
+                Sample health advisory content.
+            </div>
+
+            <div class="announcement-card-actions">
+                <button type="button" class="btn-secondary announcement-view-button" data-ui-action="secondary">View Details</button>
+                <form method="POST" action="http://localhost/announcements/1" data-csp-stop-click data-confirm-message="Delete this announcement? It will also be removed from Facebook. This cannot be undone.">
+                    <input type="hidden" name="_token" value="VNKheAaNYH0potFzVLs4YHwAkWogNi7uEj1UPoU3" autocomplete="off">                    <input type="hidden" name="_method" value="DELETE">                    <button type="submit" class="btn-danger" data-ui-action="danger">Delete</button>
+                </form>
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>
+<p id="announcementSearchEmpty" hidden>No announcements match these filters.</p>
+
+<div id="announcementDetailModal" class="announcement-modal" role="dialog" aria-modal="true" aria-labelledby="announcementModalTitle">
+    <div class="announcement-modal-dialog">
+        <div class="announcement-modal-header">
+            <div>
+                <h2 id="announcementModalTitle"></h2>
+                <div id="announcementModalMeta" class="announcement-modal-meta"></div>
+            </div>
+            <button type="button" class="announcement-modal-close" aria-label="Close" data-ui-action="secondary">&times;</button>
+        </div>
+        <div id="announcementModalDescription" class="announcement-modal-description"></div>
+        <div id="announcementModalImages" class="announcement-modal-images"></div>
+    </div>
+</div>
+
+<div id="pictureConfirmModal" class="announcement-modal" role="dialog" aria-modal="true" aria-labelledby="pictureConfirmTitle" style="z-index:10001;">
+    <form id="pictureConfirmForm" class="picture-confirm-dialog" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="_token" value="VNKheAaNYH0potFzVLs4YHwAkWogNi7uEj1UPoU3" autocomplete="off">        <h3 id="pictureConfirmTitle">Change this picture?</h3>
+        <p class="announcement-modal-meta">Review the new picture before saving. The current picture will be replaced.</p>
+        <div class="picture-confirm-compare">
+            <figure><figcaption>Current</figcaption><img id="pictureConfirmCurrent" alt="Current picture"></figure>
+            <figure><figcaption>New</figcaption><img id="pictureConfirmNew" alt="New picture preview"></figure>
+        </div>
+        <p id="pictureConfirmError" class="announcement-modal-meta" style="color:#b91c1c;" hidden></p>
+        <input type="file" name="image" id="pictureConfirmFile" accept="image/jpeg,image/png,image/gif,image/webp" hidden>
+        <div class="picture-confirm-actions">
+            <button type="button" class="btn-secondary" id="pictureConfirmCancel" data-ui-action="secondary">Cancel</button>
+            <button type="submit" class="btn-primary" id="pictureConfirmSubmit" data-ui-action="primary">Confirm change</button>
+        </div>
+    </form>
+</div>
+<input type="file" id="pictureChooser" accept="image/jpeg,image/png,image/gif,image/webp" hidden>
+
+<script nonce="98sVYtAGQcjLWGewINcJlpNX4T7ohyBh1VnTDlpK9R8=">
+document.addEventListener('DOMContentLoaded', function () {
+    const modal = document.getElementById('announcementDetailModal');
+    const searchInput = document.getElementById('announcementSearch');
+    const categoryFilter = document.getElementById('announcementCategoryFilter');
+    const emptyMessage = document.getElementById('announcementSearchEmpty');
+    const cards = Array.from(document.querySelectorAll('.announcement-card'));
+    const title = document.getElementById('announcementModalTitle');
+    const meta = document.getElementById('announcementModalMeta');
+    const description = document.getElementById('announcementModalDescription');
+    const images = document.getElementById('announcementModalImages');
+
+    function closeModal() { modal.classList.remove('open'); }
+
+    function filterAnnouncements() {
+        const search = searchInput.value.trim().toLocaleLowerCase();
+        const category = categoryFilter.value.toLocaleLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const matchesSearch = card.dataset.announcementTitle.toLocaleLowerCase().includes(search);
+            const matchesCategory = !category || card.dataset.announcementCategory.toLocaleLowerCase() === category;
+            card.hidden = !(matchesSearch && matchesCategory);
+            if (!card.hidden) visibleCount++;
+        });
+
+        emptyMessage.hidden = visibleCount > 0;
+    }
+
+    searchInput.addEventListener('input', filterAnnouncements);
+    categoryFilter.addEventListener('change', filterAnnouncements);
+
+    cards.forEach(card => {
+        card.addEventListener('click', function () {
+            title.textContent = card.dataset.announcementTitle;
+            meta.textContent = `${card.dataset.announcementCategory} · Posted ${card.dataset.announcementDate}`;
+            description.textContent = card.dataset.announcementDescription;
+            images.innerHTML = '';
+            JSON.parse(card.dataset.announcementImages || '[]').forEach(item => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'announcement-image-item';
+                const image = document.createElement('img');
+                image.src = item.url;
+                image.alt = card.dataset.announcementTitle;
+                const change = document.createElement('button');
+                change.type = 'button';
+                change.className = 'announcement-image-change';
+                change.dataset.uiAction = 'secondary';
+                change.textContent = 'Change picture';
+                change.addEventListener('click', () => startPictureChange(card.dataset.announcementId, item));
+                wrapper.append(image, change);
+                images.appendChild(wrapper);
+            });
+            modal.classList.add('open');
+        });
+    });
+
+    const confirmModal = document.getElementById('pictureConfirmModal');
+    const confirmForm = document.getElementById('pictureConfirmForm');
+    const chooser = document.getElementById('pictureChooser');
+    const confirmFile = document.getElementById('pictureConfirmFile');
+    const confirmCurrent = document.getElementById('pictureConfirmCurrent');
+    const confirmNew = document.getElementById('pictureConfirmNew');
+    const confirmError = document.getElementById('pictureConfirmError');
+    const confirmSubmit = document.getElementById('pictureConfirmSubmit');
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+    const updateUrlTemplate = "http:\/\/localhost\/announcements\/__A__\/images\/__I__";
+    let pendingItem = null;
+    let pendingAnnouncementId = null;
+    let previewUrl = null;
+
+    function startPictureChange(announcementId, item) {
+        pendingAnnouncementId = announcementId;
+        pendingItem = item;
+        chooser.value = '';
+        chooser.click();
+    }
+
+    function closeConfirm() {
+        confirmModal.classList.remove('open');
+        if (previewUrl) URL.revokeObjectURL(previewUrl);
+        previewUrl = null;
+        confirmNew.removeAttribute('src');
+        chooser.value = '';
+    }
+
+    chooser.addEventListener('change', function () {
+        const file = chooser.files[0];
+        if (!file) return;
+
+        let error = '';
+        if (!allowedTypes.includes(file.type)) error = 'Please choose a JPG, PNG, GIF or WEBP image.';
+        else if (file.size > 5 * 1024 * 1024) error = 'The image must be 5 MB or smaller.';
+
+        const transfer = new DataTransfer();
+        transfer.items.add(file);
+        confirmFile.files = transfer.files;
+
+        if (previewUrl) URL.revokeObjectURL(previewUrl);
+        previewUrl = URL.createObjectURL(file);
+        confirmNew.src = previewUrl;
+        confirmCurrent.src = pendingItem.url;
+        confirmError.textContent = error;
+        confirmError.hidden = !error;
+        confirmSubmit.disabled = !!error;
+        confirmForm.action = updateUrlTemplate.replace('__A__', pendingAnnouncementId).replace('__I__', pendingItem.id);
+        confirmModal.classList.add('open');
+    });
+
+    document.getElementById('pictureConfirmCancel').addEventListener('click', closeConfirm);
+    confirmModal.addEventListener('click', event => { if (event.target === confirmModal) closeConfirm(); });
+    confirmForm.addEventListener('submit', () => { confirmSubmit.disabled = true; });
+
+    modal.querySelector('.announcement-modal-close').addEventListener('click', closeModal);
+    modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
+    document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape') return;
+        if (confirmModal.classList.contains('open')) closeConfirm(); else closeModal();
+    });
+    filterAnnouncements();
+});
+</script>
+
+    </div>
+
+</div>
+
+<style nonce="98sVYtAGQcjLWGewINcJlpNX4T7ohyBh1VnTDlpK9R8=">
+    .app-confirm-modal {
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        max-height: none;
+        margin: 0;
+        padding: 20px;
+        box-sizing: border-box;
+        border: 0;
+        overflow: auto;
+        background: transparent;
+        color: inherit;
+    }
+
+    .app-confirm-modal[open] {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .app-confirm-modal::backdrop {
+        background: rgba(15, 23, 42, .55);
+        backdrop-filter: blur(3px);
+    }
+
+    .app-confirm-dialog {
+        width: min(400px, 100%);
+        padding: 24px;
+        border-radius: 12px;
+        background: #fff;
+        color: #1e293b;
+        box-shadow: 0 20px 50px rgba(15, 23, 42, .25);
+    }
+
+    .app-confirm-dialog h2 {
+        margin: 0 0 8px;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .app-confirm-dialog p {
+        margin: 0;
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .app-confirm-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .app-confirm-actions button {
+        border: 0;
+        border-radius: 7px;
+        padding: 9px 14px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .app-confirm-cancel {
+        background: #e2e8f0;
+        color: #334155;
+    }
+
+    .app-confirm-submit {
+        background: #dc2626;
+        color: #fff;
+    }
+</style>
+
+<dialog id="appConfirmModal" class="app-confirm-modal" aria-labelledby="appConfirmTitle">
+    <div class="app-confirm-dialog">
+        <h2 id="appConfirmTitle">Please confirm</h2>
+        <p id="appConfirmMessage"></p>
+        <div class="app-confirm-actions">
+            <button type="button" class="app-confirm-cancel" data-ui-action="secondary">Cancel</button>
+            <button type="button" class="app-confirm-submit" data-ui-action="danger">Confirm</button>
+        </div>
+    </div>
+</dialog>
+
+<script nonce="98sVYtAGQcjLWGewINcJlpNX4T7ohyBh1VnTDlpK9R8=" src="http://localhost/js/templates/partials/logout-modal-inline-1.js?v=1794629070"></script>
+
+
+<div id="session-timeout-modal" data-session-lifetime="120" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); z-index: 99999; justify-content: center; align-items: center; backdrop-filter: blur(3px);">
+    <div style="background: white; padding: 30px; border-radius: 12px; width: 400px; max-width: 90%; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+        <div style="font-size: 40px; margin-bottom: 10px;">⏰</div>
+        <h2 style="font-size: 20px; font-weight: 700; color: #111827; margin-bottom: 10px;">Session Expired</h2>
+        <p style="font-size: 14px; color: #6b7280; margin-bottom: 20px;">Your session has timed out due to inactivity or expiration. Please log back in to continue.</p>
+        <a href="http://localhost/login" style="display: block; width: 100%; padding: 12px; background: #2563eb; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 14px; box-sizing: border-box;">Log Back In</a>
+    </div>
+</div>
+
+
+<script nonce="98sVYtAGQcjLWGewINcJlpNX4T7ohyBh1VnTDlpK9R8=" src="http://localhost/js/templates/session-timeout.js?v=1794629070"></script>
+
+<script nonce="98sVYtAGQcjLWGewINcJlpNX4T7ohyBh1VnTDlpK9R8=" src="http://localhost/js/password-toggle.js?v=1796288757"></script>
+</body>
+</html>

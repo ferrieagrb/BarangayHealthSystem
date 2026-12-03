@@ -3,7 +3,7 @@
 @section('CSSown')
 <link rel="stylesheet" href="{{ asset('css/audit-action-levels.css') }}?v={{ filemtime(public_path('css/audit-action-levels.css')) }}">
 <link rel="stylesheet" href="{{ asset('css/bhw/logs.css') }}?v={{ filemtime(public_path('css/bhw/logs.css')) }}">
-<style>
+<style nonce="{{ request()->attributes->get('csp_nonce') }}">
     .logs-page { padding-bottom: 24px; }
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
     .tabs button { padding: 9px 13px; border: 1px solid #dbe3ed; border-radius: 8px; background: #f8fafc; color: #334155; cursor: pointer; }
@@ -109,5 +109,5 @@
 @endsection
 
 @section('scripts')
-<script src="{{ asset('js/audit-log-tabs.js') }}?v={{ filemtime(public_path('js/audit-log-tabs.js')) }}" defer></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/audit-log-tabs.js') }}?v={{ filemtime(public_path('js/audit-log-tabs.js')) }}" defer></script>
 @endsection

@@ -1306,7 +1306,7 @@ class BhwReportController extends Controller
                 'title' => 'Supply Inventory',
                 'headings' => ['Supply', 'Category', 'Quantity', 'Minimum'],
                 'rows' => $supplies->map(fn ($supply) => [
-                    $supply->name,
+                    $supply->display_name,
                     $supply->category ?? 'Uncategorized',
                     (int) $supply->quantity,
                     (int) $supply->min_stock,

@@ -2,10 +2,10 @@
 
 @section('CSSown')
 <link rel="stylesheet" href="{{ asset('css/dashboard-diagnosis.css') }}?v={{ filemtime(public_path('css/dashboard-diagnosis.css')) }}">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
 <link rel="stylesheet" href="{{ asset('css/bhw/home.css') }}">
 <link rel="stylesheet" href="{{ asset('css/bhw/diagnosis-heatmap.css') }}?v={{ filemtime(public_path('css/bhw/diagnosis-heatmap.css')) }}">
-<style>
+<style nonce="{{ request()->attributes->get('csp_nonce') }}">
     .bhw-home { padding-bottom: 28px; }
     .home-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
     .home-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 20px; box-shadow: 0 2px 8px rgba(15, 23, 42, .05); }
@@ -70,7 +70,7 @@
             <div class="home-card-header"><div><h2>Inventory Watch</h2><p>Supply items below their minimum level</p></div><a href="{{ route('supplies.index') }}">Manage stock</a></div>
             <div class="home-list">
                 @forelse($lowStockSupplies as $supply)
-                    <div class="home-list-item"><div><strong>{{ $supply->name }}</strong><small>Remaining: {{ $supply->quantity }} / Minimum: {{ $supply->min_stock }}</small></div><span class="home-status">Review</span></div>
+                    <div class="home-list-item"><div><strong>{{ $supply->display_name }}</strong><small>Remaining: {{ $supply->quantity }} / Minimum: {{ $supply->min_stock }}</small></div><span class="home-status">Review</span></div>
                 @empty <div class="home-empty">Inventory levels are currently stable.</div> @endforelse
             </div>
         </section>
@@ -97,11 +97,11 @@
 @endsection
 
 @section('scripts')
-<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
-<script id="bhwHeatmapData" type="application/json">@json($purokHeatmapData)</script>
-<script src="{{ asset('js/bhw/diagnosis-heatmap.js') }}?v={{ filemtime(public_path('js/bhw/diagnosis-heatmap.js')) }}"></script>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="{{ asset('js/bhw/analytics-heatmap.js') }}?v={{ filemtime(public_path('js/bhw/analytics-heatmap.js')) }}"></script>
-<script src="{{ asset('js/bhw/home-heatmap.js') }}?v={{ filemtime(public_path('js/bhw/home-heatmap.js')) }}"></script>
-<script>initBhwHomeMap();</script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('vendor/apexcharts.min.js') }}" integrity="sha384-cJlvWpbmoXz6e0KOjuGvRvPAmpbT2/pv/487Wnp9XYCilJSYY343+MEW4+Ivil2k" crossorigin="anonymous"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" id="bhwHeatmapData" type="application/json">@json($purokHeatmapData)</script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/bhw/diagnosis-heatmap.js') }}?v={{ filemtime(public_path('js/bhw/diagnosis-heatmap.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('vendor/leaflet.js') }}" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/bhw/analytics-heatmap.js') }}?v={{ filemtime(public_path('js/bhw/analytics-heatmap.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/bhw/home-heatmap.js') }}?v={{ filemtime(public_path('js/bhw/home-heatmap.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}">initBhwHomeMap();</script>
 @endsection

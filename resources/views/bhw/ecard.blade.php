@@ -19,7 +19,7 @@
         <div class="ecard-section-actions print:hidden" aria-label="Health card download and print options">
             <button type="button" class="ecard-print-button" data-ecard-download="id" data-format="png" data-ui-action="secondary">Download PNG</button>
             <button type="button" class="ecard-print-button" data-ecard-download="id" data-format="pdf" data-ui-action="secondary">Download PDF</button>
-            <button type="button" class="ecard-print-button" onclick="printCitizenSection('id')" data-ui-action="secondary">Print Health Card Only</button>
+            <button type="button" class="ecard-print-button" data-csp-action="printCitizenSection" data-csp-arg="id" data-ui-action="secondary">Print Health Card Only</button>
         </div>
 <section class="print-health-record min-w-0 rounded-xl border-2 border-gray-300 bg-white p-5 shadow-lg sm:p-6">
 
@@ -270,13 +270,13 @@
         <div class="ecard-section-actions print:hidden" aria-label="Health information download and print options">
             <button type="button" class="ecard-print-button ecard-print-record" data-ecard-download="record" data-format="png" data-ui-action="secondary">Download PNG</button>
             <button type="button" class="ecard-print-button ecard-print-record" data-ecard-download="record" data-format="pdf" data-ui-action="secondary">Download PDF</button>
-            <button type="button" class="ecard-print-button ecard-print-record" onclick="printCitizenSection('record')" data-ui-action="secondary">Print Health Information Only</button>
+            <button type="button" class="ecard-print-button ecard-print-record" data-csp-action="printCitizenSection" data-csp-arg="record" data-ui-action="secondary">Print Health Information Only</button>
         </div>
     </div>
 </div>
 
-<script src="{{ asset('js/bhw/ecard-inline-1.js') }}?v={{ filemtime(public_path('js/bhw/ecard-inline-1.js')) }}"></script>
-<script src="{{ asset('js/ecard-download.js') }}?v={{ filemtime(public_path('js/ecard-download.js')) }}"></script>
-<script src="{{ asset('js/ecard-preview.js') }}?v={{ filemtime(public_path('js/ecard-preview.js')) }}"></script>
-<script src="{{ asset('js/ecard-fit.js') }}?v={{ filemtime(public_path('js/ecard-fit.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/bhw/ecard-inline-1.js') }}?v={{ filemtime(public_path('js/bhw/ecard-inline-1.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/ecard-download.js') }}?v={{ filemtime(public_path('js/ecard-download.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/ecard-preview.js') }}?v={{ filemtime(public_path('js/ecard-preview.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/ecard-fit.js') }}?v={{ filemtime(public_path('js/ecard-fit.js')) }}"></script>
 @endsection

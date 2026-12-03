@@ -1,4 +1,4 @@
-<style>
+<style nonce="{{ request()->attributes->get('csp_nonce') }}">
     .citizen-announcement-modal[hidden],
     .citizen-announcement-viewer[hidden] { display: none; }
     .citizen-announcement-modal {
@@ -104,7 +104,7 @@
     })->toArray();
 @endphp
 
-<script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}">
 document.addEventListener('DOMContentLoaded', function () {
     const announcements = @json($announcementPayload);
     const modal = document.getElementById('citizenAnnouncementModal');

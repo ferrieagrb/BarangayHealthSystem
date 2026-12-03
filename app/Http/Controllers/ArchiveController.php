@@ -119,7 +119,7 @@ class ArchiveController extends Controller
             'maintenance_records' => [$item->medicine_name, optional($item->citizen)->Citizen_FName . ' ' . optional($item->citizen)->Citizen_LName],
             'vaccination_records' => [$item->vaccine_name, optional($item->citizen)->Citizen_FName . ' ' . optional($item->citizen)->Citizen_LName],
             'announcements' => [$item->title, $item->category ?? null],
-            'supplies' => [$item->name, $item->category ?? null],
+            'supplies' => [$item->display_name, $item->category ?? null],
             'events' => [$item->title, null],
             'puroks' => [$item->name, null],
             'subgroups' => [$item->name, optional($item->purok)->name],

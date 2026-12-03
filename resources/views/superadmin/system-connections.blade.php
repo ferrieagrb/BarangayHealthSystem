@@ -69,7 +69,7 @@
 @endsection
 
 @section('scripts')
-<script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}">
 document.addEventListener('DOMContentLoaded', function () {
     const grid = document.getElementById('connectionGrid');
     const checkedAt = document.getElementById('checkedAt');

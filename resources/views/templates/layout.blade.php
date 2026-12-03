@@ -10,19 +10,20 @@
 <!DOCTYPE html>
 <html lang="en" class="theme-{{ $currentTheme }}" data-theme="{{ $currentTheme }}" data-font="{{ $currentFontSize }}">
 <head>
+@include('partials.security-runtime')
     <meta charset="UTF-8">
     <title>Dashboard</title>
 
     <link rel="stylesheet" href="{{ asset('css/layout.css') }}?v={{ filemtime(public_path('css/layout.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/bhw/home.css') }}">
-    <script src="{{ asset('js/ui-motion.js') }}" defer></script>
+    <script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/ui-motion.js') }}" defer></script>
 
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" integrity="sha384-42kyIPf7HDYLkGffmxDhSx/3Z/53wGBs3nD6wEFxsbeDc7rMO6mkYbkAcpRsnMU2" crossorigin="anonymous" rel='stylesheet'>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     @include('partials.favicon')
     @include('partials.pwa-meta')
 
-    <style>
+    <style nonce="{{ request()->attributes->get('csp_nonce') }}">
         /* CSS para sa pantay at maayos na alignment ng sidebar icons at text */
         .sidebar ul li a {
             display: flex;
@@ -84,8 +85,8 @@
     <link rel="stylesheet" href="{{ asset('css/bhw/sidebar.css') }}?v={{ filemtime(public_path('css/bhw/sidebar.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/bhw/mobile.css') }}" media="screen and (max-width: 768px)">
     <link rel="stylesheet" href="{{ asset('css/sidebar-scroll.css') }}?v={{ filemtime(public_path('css/sidebar-scroll.css')) }}">
-    <script src="{{ asset('js/bhw-mobile.js') }}" defer></script>
-    <script src="{{ asset('js/sidebar-navigation.js') }}?v={{ filemtime(public_path('js/sidebar-navigation.js')) }}" defer></script>
+    <script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/bhw-mobile.js') }}" defer></script>
+    <script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/sidebar-navigation.js') }}?v={{ filemtime(public_path('js/sidebar-navigation.js')) }}" defer></script>
     <link rel="stylesheet" href="{{ asset('css/typography.css') }}?v={{ filemtime(public_path('css/typography.css')) }}">
 </head>
 <body data-appearance-role="{{ auth()->user()->role }}" class="theme-{{ $currentTheme }} font-{{ $currentFontSize }}">
@@ -98,7 +99,7 @@
     <!-- SIDEBAR -->
     <div class="sidebar" id="bhwSidebar" role="navigation" aria-label="Primary navigation" tabindex="0" style="display: flex; flex-direction: column; height: 100vh;">
         @if(request()->routeIs('bhw.reports', 'bhw.analytics'))
-            <script src="{{ asset('js/templates/layout-inline-1.js') }}?v={{ filemtime(public_path('js/templates/layout-inline-1.js')) }}"></script>
+            <script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/templates/layout-inline-1.js') }}?v={{ filemtime(public_path('js/templates/layout-inline-1.js')) }}"></script>
         @endif
 
         <div class="top sidebar-header">
@@ -251,9 +252,9 @@
 @endauth
 
 @auth
-<script src="{{ asset('js/templates/session-timeout.js') }}?v={{ filemtime(public_path('js/templates/session-timeout.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/templates/session-timeout.js') }}?v={{ filemtime(public_path('js/templates/session-timeout.js')) }}"></script>
 @endauth
 
-<script src="{{ asset('js/password-toggle.js') . '?v=1793722773' }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/password-toggle.js') . '?v=' . filemtime(public_path('js/password-toggle.js')) }}"></script>
 </body>
 </html>

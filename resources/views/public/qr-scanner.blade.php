@@ -1,16 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+@include('partials.security-runtime')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>QR Scanner | Barangay Amuyong</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
     <link rel="stylesheet" href="{{ asset('css/citizenhome.css') }}">
     @include('partials.button-action-assets')
-    <style>
+    <style nonce="{{ request()->attributes->get('csp_nonce') }}">
         .public-qr { color: #172033; }
         .public-qr-layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 20px; align-items: start; }
         .public-qr-panel { min-width: 0; padding: 22px; background: #fff; border: 1px solid #dbe3ee; border-radius: 14px; box-shadow: 0 5px 18px rgba(15, 23, 42, .06); }
@@ -102,8 +103,8 @@
 
     @include('public.partials.footer')
 
-    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
-    <script>
+    <script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('vendor/html5-qrcode.min.js') }}" integrity="sha384-c9d8RFSL+u3exBOJ4Yp3HUJXS4znl9f+z66d1y54ig+ea249SpqR+w1wyvXz/lk+" crossorigin="anonymous" defer></script>
+    <script nonce="{{ request()->attributes->get('csp_nonce') }}">
         document.addEventListener('DOMContentLoaded', () => {
             const startButton = document.getElementById('public-qr-start');
             const stopButton = document.getElementById('public-qr-stop');

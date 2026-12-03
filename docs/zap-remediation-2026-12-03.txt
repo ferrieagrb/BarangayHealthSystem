@@ -1,0 +1,94 @@
+ZAP report remediation review - December 3, 2026
+Source: 2026-11-12-ZAP-Report-amuyong.bheams.com.html
+Scope: local application changes; no production deployment or active rescan.
+
+Alert                                      Action / remaining verification
+-----                                      -------------------------------
+PHP Version with Known Vulnerabilities     Hosting verification and patching
+                                           required. Report is low confidence
+                                           and identifies PHP/8.2.35 by header.
+                                           Header suppression already exists;
+                                           this does not patch the runtime.
+CSP: script-src unsafe-inline              Enforced nonces, strict-dynamic,
+                                           no unsafe-eval, no event attributes.
+CSP: style-src unsafe-inline               Nonced style blocks; inline style
+                                           attributes remain an explicit
+                                           compatibility allowance. Partial.
+Sub Resource Integrity Attribute Missing   Fixed JS dependencies are local,
+                                           versioned and integrity checked.
+                                           Fixed external CSS has SRI too.
+                                           Dynamic Google APIs/fonts remain
+                                           documented service exceptions.
+Big Redirect Detected                      Redirect content removed; Location
+                                           and status preserved. Regression
+                                           tested; production rescan pending.
+Cookie No HttpOnly Flag                    Flagged XSRF-TOKEN is intentionally
+                                           readable for Laravel's CSRF client.
+                                           Authentication session stays
+                                           HttpOnly; HTTPS cookie tests added.
+Cross-Domain JavaScript Source Inclusion   Removed chart/calendar/Leaflet/QR/
+                                           cropper CDN script inclusion.
+                                           Admin Google Maps is intentional,
+                                           nonced, and still external.
+X-Powered-By header disclosure             Already suppressed in Laravel and
+                                           .htaccess. Hosting/proxies must
+                                           verify final response headers.
+Timestamp Disclosure                       Asset cache version timestamps are
+                                           intentional cache metadata, not
+                                           credentials. No arbitrary removal
+                                           of cache invalidation mechanisms.
+Authentication Request Identified          Expected scanner observation.
+Suspicious Comments                        Sample report evidence is a benign
+                                           implementation comment, not a
+                                           demonstrated credential leak.
+Re-examine Cache-control Directives        Dynamic HTML/JSON and redirects
+                                           now have no-store, private.
+Session Management Response Identified     Expected scanner observation.
+User Controllable HTML Element Attribute   Report identifies Password input;
+                                           this alone does not establish XSS.
+                                           CSP injection probes now tested.
+                                           Raw family JSON HTML attributes
+                                           changed to escaped Blade output.
+
+Validation
+
+PHP tests cover security headers, unique nonces, unchanged untrusted response
+content, redirect stripping, HTTPS cookie flags, authentication/access controls,
+and the application's existing features. Fixture exports include actual CSP
+response headers for browser tests.
+
+node --test tests/browser/security-assets.cjs
+  Checks trusted template annotations, absence of inline event attributes,
+  and integrity of all vendored JavaScript files against the manifest.
+
+node tests/browser/security-policy.cjs
+  Requires BHEAMS_SECURITY_FIXTURES and an isolated Edge CDP endpoint.
+  Uses synthetic exported role pages, checks CSP violations and JS errors,
+  confirms chart rendering/modal controls, and checks parser-inserted script,
+  style and event-handler probes are blocked. It does not perform a live
+  authenticated scan or confirm camera hardware/production Google Maps access.
+
+See docs/security-header-deployment.txt for required hosting settings and
+post-deployment verification. No claim of zero vulnerabilities is made.
+
+Local verification completed December 4, 2026
+
+- php artisan test: 276 passed, 4,060 assertions.
+- node --test tests/browser/security-assets.cjs: both checks passed, covering
+  Blade nonce annotations, inline event attributes, and vendor file integrity.
+- node tests/browser/security-policy.cjs: all 15 role-page fixtures passed
+  without CSP violations or JavaScript exceptions. Admin modal controls and
+  citizen-details Edit/Cancel controls work with the enforced policy.
+- Injection probes confirmed that unnonced scripts, inline event handlers,
+  and unnonced style blocks are blocked.
+- git diff --check: passed.
+
+Browser fixtures were exported by running the PHP tests with
+BHEAMS_APPEARANCE_FIXTURES set to .tmp/security-browser. The browser check
+used that directory as BHEAMS_SECURITY_FIXTURES and an isolated headless Edge
+instance on the local CDP port 9337. The browser check now closes its fixture
+server even if the browser connection fails.
+
+Remaining work: deploy and verify hosting/PHP settings, exercise hardware and
+external service integrations, and rerun ZAP against the deployed site.
+The documented inline-style-attribute compatibility exception remains.

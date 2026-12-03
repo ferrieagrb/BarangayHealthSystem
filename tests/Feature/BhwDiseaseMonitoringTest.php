@@ -204,6 +204,7 @@ class BhwDiseaseMonitoringTest extends TestCase
         });
         Schema::create('supplies', function (Blueprint $table) {
             $table->id();
+            $table->string('dosage_form')->nullable(); $table->string('strength')->nullable();
             $table->string('name');
             $table->string('category')->nullable();
             $table->integer('quantity')->default(0);
@@ -1441,7 +1442,7 @@ class BhwDiseaseMonitoringTest extends TestCase
         $this->assertSame($boundary, $purok->fresh()->boundary);
         $html = $view->render();
         $this->assertStringContainsString('home-heatmap.js', $html);
-        $this->assertStringContainsString('leaflet@1.9.4/dist/leaflet.js', $html);
+        $this->assertStringContainsString('vendor/leaflet.js', $html);
         $this->assertStringContainsString('analytics-heatmap.js', $html);
         $this->assertStringNotContainsString('maps.googleapis.com', $html);
         $this->assertStringContainsString('Show saved boundaries', $html);

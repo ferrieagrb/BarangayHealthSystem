@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+@include('partials.security-runtime')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Barangay Amuyong | Announcements</title>
@@ -9,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
     
     <link rel="stylesheet" href="{{ asset('css/citizenhome.css') }}">
     <link rel="stylesheet" href="{{ asset('css/citizenann.css') }}">
@@ -48,7 +49,7 @@
                         <div class="announcement-gallery">
                             @php $logoUrl = \App\Models\SystemSetting::logoUrl(); @endphp
                             @forelse($announcement->images as $image)
-                                <img src="{{ $image->url }}" alt="{{ $announcement->title }}" onerror="this.onerror=null;this.src='{{ $logoUrl }}';this.classList.add('is-logo');">
+                                <img src="{{ $image->url }}" alt="{{ $announcement->title }}" data-csp-fallback-src="{{ $logoUrl }}">
                             @empty
                                 <img src="{{ $logoUrl }}" alt="{{ $announcement->title }}" class="is-logo">
                             @endforelse

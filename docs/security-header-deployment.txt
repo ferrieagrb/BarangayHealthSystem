@@ -17,20 +17,49 @@ Hosting configuration still requires verification after deployment:
   assets using the production domain. Local application tests do not verify the
   hosting server or proxy configuration.
 
-CSP status
+CSP status (December 3, 2026)
 
-The enforced policy limits base URLs, plugin objects, framing, and form targets.
-Script restrictions are REPORT-ONLY and appear in browser developer tools.
-They do not yet prevent script execution and are not a nonce-based strict CSP.
-There is no central violation collection endpoint in this change.
+Script restrictions are now enforced. Each response receives a fresh 32-byte
+cryptographic nonce. Trusted Blade script/style tags explicitly receive it;
+response bodies are never rewritten to authorize arbitrary tags. The policy
+does not allow unsafe-eval or inline event handlers. Existing handlers now use
+an explicit action allowlist in public/js/security-runtime.js, without eval.
+The nonce is also supplied to application-created style elements, ApexCharts,
+FullCalendar and the nonce-aware Google Maps loader.
 
-Before enforcing a strict script policy, replace inline event handlers and
-eval-dependent libraries, assign per-response cryptographic nonces to trusted
-script tags at template rendering time, and verify all routes, charts, maps,
-camera/QR scanning, exports, and CDN dependencies in a real browser. Do not
-blindly add nonces to the final HTML response: that could authorize injected
-scripts. The current inline styles and Tailwind runtime also need compatibility
-review before tightening style-src.
+Stylesheets and trusted style blocks are restricted. Style attributes retain
+an explicit style-src-attr 'unsafe-inline' compatibility exception for existing
+layouts and map/chart positioning. This is a remaining hardening item, not a
+claim that every form of inline CSS is prohibited. There is no central CSP
+violation collection endpoint.
+
+Fixed JavaScript dependencies are served from public/vendor with SRI hashes;
+their exact source versions and SHA-384 checksums are in manifest.json. Pinned
+external stylesheets also have SRI. Google Fonts stylesheets and the Google Maps
+API are dynamic services: they cannot be assigned a single stable SRI hash.
+The Maps loader is explicitly nonced. Restrict its browser key to the intended
+production domains/APIs in the Google Cloud console.
+
+Dynamic HTML/JSON and redirects receive no-store, private caching. Redirect
+bodies are cleared so protected content cannot accompany a redirect. Session
+cookies default to Secure in production and HttpOnly remains enabled. Explicit
+hosting environment settings can override defaults and must be checked.
+Laravel's XSRF-TOKEN cookie intentionally remains JavaScript-readable; it is
+not the session authentication cookie and must not be made HttpOnly merely
+to silence a scanner. CSRF verification remains enabled.
+
+Deployment and verification
+
+- Deploy the complete changes, including public/vendor and security-runtime.js.
+- Verify a supported, fully patched PHP runtime with the hosting provider;
+  suppressing a PHP version header is not a substitute for patching PHP.
+- Confirm APP_DEBUG=false, SESSION_SECURE_COOKIE=true, SESSION_HTTP_ONLY=true
+  and SESSION_SAME_SITE=lax in the production configuration.
+- Run php artisan optimize:clear after deployment; rebuild any desired caches.
+- Recheck login/email approval, forms, calendars, QR camera/image scanning,
+  maps, charts, printing and exports in production, then rerun ZAP.
+- The November 12 report is historical; local tests do not establish the
+  deployed site's current security status or prove every alert resolved.
 
 References:
 https://www.php.net/manual/en/ini.core.php

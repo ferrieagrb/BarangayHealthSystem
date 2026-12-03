@@ -60,5 +60,5 @@
         </article>
     </div>
 </section>
-<script id="dashboardDiagnosisData" type="application/json">@json($dashboardDiagnosis)</script>
-<script src="{{ asset('js/dashboard-diagnosis.js') }}?v={{ filemtime(public_path('js/dashboard-diagnosis.js')) }}" defer></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" id="dashboardDiagnosisData" type="application/json">@json($dashboardDiagnosis)</script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/dashboard-diagnosis.js') }}?v={{ filemtime(public_path('js/dashboard-diagnosis.js')) }}" defer></script>

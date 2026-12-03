@@ -1,7 +1,7 @@
 @extends('templates.citizen')
 
 @section('CSSown')
-<style>
+<style nonce="{{ request()->attributes->get('csp_nonce') }}">
     .citizen-settings {
         --action-success: #087d3a;
         --action-success-hover: #066331;
@@ -562,5 +562,5 @@
 
 </main>
 
-<script src="{{ asset('js/citizen-photo-settings.js') }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/citizen-photo-settings.js') }}"></script>
 @endsection

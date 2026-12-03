@@ -214,7 +214,7 @@ class HealthRecordController extends Controller
         $puroks = Purok::with('subgroups')->get();
 
         $availableMedicines = Supply::where('quantity', '>', 0)
-            ->select('name')
+            ->select('name', 'dosage_form', 'strength')
             ->distinct()
             ->orderBy('name')
             ->paginate(10, ['*'], 'medicine_page');

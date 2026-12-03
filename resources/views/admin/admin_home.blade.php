@@ -115,10 +115,10 @@
 </div>
 
 {{-- CHART LIBRARY --}}
-<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('vendor/apexcharts.min.js') }}" integrity="sha384-cJlvWpbmoXz6e0KOjuGvRvPAmpbT2/pv/487Wnp9XYCilJSYY343+MEW4+Ivil2k" crossorigin="anonymous"></script>
 
 {{-- CHART FUNCTIONALITY --}}
-<script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}">
 document.addEventListener('DOMContentLoaded', function () {
 
     const categoryElement = document.querySelector('#categoryChart');

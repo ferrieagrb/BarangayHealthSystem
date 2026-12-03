@@ -1,4 +1,4 @@
-<style>
+<style nonce="{{ request()->attributes->get('csp_nonce') }}">
     .push-notification-card {
         display: flex;
         align-items: center;
@@ -197,4 +197,4 @@
     <ul class="push-device-list" data-push-device-list></ul>
 </section>
 
-<script src="{{ asset('js/push-notification-settings.js') }}?v={{ filemtime(public_path('js/push-notification-settings.js')) }}" defer></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/push-notification-settings.js') }}?v={{ filemtime(public_path('js/push-notification-settings.js')) }}" defer></script>

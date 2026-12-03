@@ -10,7 +10,7 @@
 <div class="page-top">
     <div class="page-title">
         <h1>Add Supply Item Catalog</h1>
-        <p>Create a new generic supply entry</p>
+        <p>Create a supply entry. Register each medicine form and strength separately.</p>
     </div>
 </div>
 
@@ -46,16 +46,18 @@
                 </select>
             </div>
 
+            @include('partials.supply-variant-fields', ['fieldPrefix' => 'supply'])
+
             <!-- MINIMUM STOCK THRESHOLD -->
             <div class="form-group" style="grid-column: span 2;">
                 <label>Minimum Stock Alert Level</label>
-                <input type="number" name="min_stock" required min="0" value="5">
+                <input type="number" name="min_stock" required min="0" value="{{ old('min_stock', 5) }}">
             </div>
 
             <!-- DESCRIPTION -->
             <div class="form-group" style="grid-column: 1 / -1;">
                 <label>Description / Notes</label>
-                <textarea name="description" placeholder="Enter general item notes..."></textarea>
+                <textarea name="description" placeholder="Enter general item notes...">{{ old('description') }}</textarea>
             </div>
 
         </div>
@@ -111,6 +113,6 @@
 
 <!-- ACTION CONFIRMATION JAVASCRIPT -->
 
-<script src="{{ asset('js/bhw/supply_create-inline-1.js') }}?v={{ filemtime(public_path('js/bhw/supply_create-inline-1.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/bhw/supply_create-inline-1.js') }}?v={{ filemtime(public_path('js/bhw/supply_create-inline-1.js')) }}"></script>
 
 @endsection

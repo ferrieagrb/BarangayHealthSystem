@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-dark" data-theme="dark" data-font="normal">
+<head>
+<meta name="csp-nonce" content="Fryc7BFrcALJxGPMkJfg8Ru+gTh7KZsjlL7dF9sTbnA=">
+<script nonce="Fryc7BFrcALJxGPMkJfg8Ru+gTh7KZsjlL7dF9sTbnA=" src="http://localhost/js/security-runtime.js?v=1796288753"></script>
+    <meta charset="UTF-8">
+    <title>System Connections | BHEAMS</title>
+
+    <link rel="stylesheet" href="http://localhost/css/layout.css?v=1794328027">
+    <script nonce="Fryc7BFrcALJxGPMkJfg8Ru+gTh7KZsjlL7dF9sTbnA=" src="http://localhost/js/ui-motion.js" defer></script>
+    <script nonce="Fryc7BFrcALJxGPMkJfg8Ru+gTh7KZsjlL7dF9sTbnA=" src="http://localhost/js/superadmin/request.js?v=1796269052" defer></script>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" integrity="sha384-42kyIPf7HDYLkGffmxDhSx/3Z/53wGBs3nD6wEFxsbeDc7rMO6mkYbkAcpRsnMU2" crossorigin="anonymous" rel='stylesheet'>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="any" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+<link rel="shortcut icon" type="image/png" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+<link rel="apple-touch-icon" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+    <link rel="manifest" href="http://localhost/manifest.webmanifest?v=1795566236">
+<meta name="theme-color" content="#173b82">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="BHEAMS">
+    <style nonce="Fryc7BFrcALJxGPMkJfg8Ru+gTh7KZsjlL7dF9sTbnA=">
+        .main-content .page-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .main-content .page-title-group h1 {
+            margin: 0;
+            color: #0f172a;
+            font-size: 30px;
+            font-weight: 500;
+            line-height: 1.35;
+        }
+        .main-content .page-title-group p {
+            margin: 6px 0 0;
+            color: #64748b;
+            font-size: 14px;
+        }
+    </style>
+    <link rel="stylesheet" href="http://localhost/css/superadmin/system_connections.css?v=1793115276">
+    <link rel="stylesheet" href="http://localhost/css/admin/responsive.css">
+    <link rel="stylesheet" href="http://localhost/css/theme.css?v=1796269052">
+<link rel="stylesheet" href="http://localhost/css/form-layout.css?v=1794971906">
+<script nonce="Fryc7BFrcALJxGPMkJfg8Ru+gTh7KZsjlL7dF9sTbnA=" src="http://localhost/js/appearance.js?v=1794971906" defer></script>
+<link rel="stylesheet" href="http://localhost/css/pagination.css?v=1794061109">
+<script nonce="Fryc7BFrcALJxGPMkJfg8Ru+gTh7KZsjlL7dF9sTbnA=" src="http://localhost/js/pagination.js?v=1794061109" defer></script>
+<script nonce="Fryc7BFrcALJxGPMkJfg8Ru+gTh7KZsjlL7dF9sTbnA=" src="http://localhost/js/input-autocomplete.js"></script>
+<script nonce="Fryc7BFrcALJxGPMkJfg8Ru+gTh7KZsjlL7dF9sTbnA=" type="application/json" data-input-capitalization>{"title":["Citizen_FName","Citizen_MName","Citizen_LName","first_name","middle_name","last_name","family_name","address","referred_by","supplier"],"words":["name","title","batch_title","description","details","comments","notes","requests_for","location","venue","diagnosis","medicine_name","vaccine_name","treatment_given","medication_given","self_medication","maintenance_schedule"],"preserve_words":["mg","mcg","\u00b5g","g","kg","ml","mL","L","mm","cm","mmol","mmHg","bpm","pH","mEq","IU"]}</script>
+<script nonce="Fryc7BFrcALJxGPMkJfg8Ru+gTh7KZsjlL7dF9sTbnA=" src="http://localhost/js/input-capitalization.js?v=1795056283" defer></script>
+<link rel="stylesheet" href="http://localhost/css/action-controls.css">
+<script nonce="Fryc7BFrcALJxGPMkJfg8Ru+gTh7KZsjlL7dF9sTbnA=" src="http://localhost/js/button-actions.js?v=1795919305" defer></script>
+    <meta name="medical-terminology-search-url" content="http://localhost/medical-terminology/search">
+<meta name="csrf-token" content="VNKheAaNYH0potFzVLs4YHwAkWogNi7uEj1UPoU3">
+<link rel="stylesheet" href="http://localhost/css/bhw/medical-autocomplete.css?v=1794061109">
+<script nonce="Fryc7BFrcALJxGPMkJfg8Ru+gTh7KZsjlL7dF9sTbnA=" src="http://localhost/js/medical-autocomplete.js?v=1794629070" defer></script>
+    <link rel="stylesheet" href="http://localhost/css/typography.css?v=1796269052">
+    <link rel="stylesheet" href="http://localhost/css/sidebar-scroll.css?v=1794629070">
+    <link rel="stylesheet" href="http://localhost/css/superadmin/shared-ui.css?v=1796269052">
+</head>
+
+
+
+<body data-appearance-role="superadmin" class="theme-dark font-normal">
+<link rel="stylesheet" href="http://localhost/css/global-loader.css?v=1795566236">
+<div id="global-loader" class="active gl-boot" role="status" aria-live="polite">
+    <div class="logo-spinner-wrapper">
+        <div class="spinner-ring-blue"></div>
+        <div class="spinner-ring-white"></div>
+        <img src="http://localhost/images/barangay-amuyong.png" alt="" class="spinner-logo">
+    </div>
+    <span class="loader-status-text">Loading...</span>
+</div>
+<script nonce="Fryc7BFrcALJxGPMkJfg8Ru+gTh7KZsjlL7dF9sTbnA=" src="http://localhost/js/global-loader.js?v=1795566236"></script>
+<script nonce="Fryc7BFrcALJxGPMkJfg8Ru+gTh7KZsjlL7dF9sTbnA=">
+document.addEventListener('DOMContentLoaded', function () {
+    const grid = document.getElementById('connectionGrid');
+    const checkedAt = document.getElementById('checkedAt');
+    const summary = document.getElementById('connectionSummary');
+    const refreshButton = document.getElementById('refreshConnections');
+
+    let isRefreshing = false;
+
+    function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, character => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+        }[character]));
+    }
+
+    function render(data) {
+        const connections = Array.isArray(data.connections)
+            ? data.connections
+            : [];
+
+        const healthy = connections.filter(
+            item => item.state === 'healthy'
+        ).length;
+
+        const failed = connections.filter(
+            item => item.state === 'failed'
+        ).length;
+
+        const warnings = connections.filter(
+            item => item.state === 'warning'
+        ).length;
+
+        summary.textContent =
+            `${healthy}/${connections.length} healthy` +
+            (warnings ? ` · ${warnings} warning` : '') +
+            (failed ? ` · ${failed} failed` : '');
+
+        summary.className = 'connections-summary-status ' +
+            (failed > 0
+                ? 'is-failed'
+                : warnings > 0
+                    ? 'is-warning'
+                    : connections.length > 0
+                        ? 'is-healthy'
+                        : 'is-neutral');
+
+        const checkedDate = new Date(data.checked_at);
+
+        checkedAt.textContent = data.checked_at &&
+            !Number.isNaN(checkedDate.getTime())
+                ? checkedDate.toLocaleString()
+                : 'Unavailable';
+
+        if (connections.length === 0) {
+            grid.innerHTML = `
+                <div class="connections-empty-state">
+                    <div class="connections-empty-icon">—</div>
+                    <h2>No connections found</h2>
+                    <p>No service connection information is currently available.</p>
+                </div>
+            `;
+            return;
+        }
+
+        const stateStyles = {
+            healthy: {
+                card: 'connection-healthy',
+                badge: 'connection-badge-healthy',
+                icon: '✓',
+                label: 'Healthy'
+            },
+            warning: {
+                card: 'connection-warning',
+                badge: 'connection-badge-warning',
+                icon: '!',
+                label: 'Warning'
+            },
+            failed: {
+                card: 'connection-failed',
+                badge: 'connection-badge-failed',
+                icon: '×',
+                label: 'Failed'
+            }
+        };
+
+        grid.innerHTML = connections.map(item => {
+            const state = stateStyles[item.state] || {
+                card: 'connection-unknown',
+                badge: 'connection-badge-unknown',
+                icon: '?',
+                label: 'Unknown'
+            };
+
+            return `
+                <article class="connection-card ${state.card}">
+                    <div class="connection-card-header">
+                        <h2 class="connection-card-title">
+                            ${escapeHtml(item.name)}
+                        </h2>
+
+                        <span
+                            class="connection-status-icon ${state.badge}"
+                            title="${state.label}"
+                            aria-label="${state.label}"
+                        >
+                            ${state.icon}
+                        </span>
+                    </div>
+
+                    <div class="connection-card-status">
+                        <span class="connection-status-indicator"></span>
+                        ${escapeHtml(item.status)}
+                    </div>
+
+                    <p class="connection-card-detail">
+                        ${escapeHtml(item.detail)}
+                    </p>
+
+                    <div class="connection-card-footer">
+                        <span class="connection-state-label">
+                            ${state.label}
+                        </span>
+                    </div>
+                </article>
+            `;
+        }).join('');
+    }
+
+    async function refresh() {
+        if (isRefreshing) return;
+
+        isRefreshing = true;
+        grid.setAttribute('aria-busy', 'true');
+        refreshButton.disabled = true;
+        refreshButton.classList.add('is-loading');
+
+        const buttonText = refreshButton.querySelector('span');
+
+        if (buttonText) {
+            buttonText.textContent = 'Checking...';
+        }
+
+        summary.textContent = 'Checking services...';
+        summary.className = 'connections-summary-status is-loading';
+
+        try {
+            const data = await window.BheamsAdmin.request('http://localhost/superadmin/system-connections/status', { timeout: 30000 });
+            render(data);
+
+        } catch (error) {
+            console.error('Failed to refresh system connections:', error);
+
+            summary.textContent = 'Unable to check services';
+            summary.className =
+                'connections-summary-status is-failed';
+
+            grid.innerHTML = `
+                <div class="connections-error-state">
+                    <div class="connections-error-icon">!</div>
+                    <h2>Connection check failed</h2>
+                    <p>${escapeHtml(error.message)}</p>
+                    <span>Please try refreshing the status.</span>
+                </div>
+            `;
+
+        } finally {
+            isRefreshing = false;
+            grid.setAttribute('aria-busy', 'false');
+            refreshButton.disabled = false;
+            refreshButton.classList.remove('is-loading');
+
+            if (buttonText) {
+                buttonText.textContent = 'Refresh Status';
+            }
+        }
+    }
+
+    refreshButton.addEventListener('click', refresh);
+
+    refresh();
+
+    window.setInterval(() => { if (!document.hidden) refresh(); }, 30000);
+});
+</script>
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="adminSidebar" role="navigation" aria-label="Primary navigation">
+
+        <div class="top sidebar-header">
+            <a class="sidebar-brand" href="http://localhost/superadmin/dashboard" aria-label="BHEAMS home">
+                <img src="http://localhost/images/barangay-amuyong.png?v=d472e73375aeb2f8" alt="Barangay Amuyong logo">
+                <span>BHEAMS</span>
+            </a>
+            <button type="button" class="topbutton sidebar-toggle" aria-label="Collapse sidebar" aria-controls="adminSidebar" aria-expanded="true">
+                <i class="bx bx-chevron-left" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <div class="sidebar-nav" tabindex="0" aria-label="Navigation links">
+        <ul>
+            <li>
+                <a href="http://localhost/superadmin/dashboard" aria-label="Dashboard" >
+                    <i class="bx bx-home"></i>
+                    <span class="nav-item">Home</span>
+                </a>
+            </li>
+
+            <li class="">
+                <a href="http://localhost/superadmin/users" aria-label="User Management" >
+                    <i class="bx bx-user"></i>
+                    <span class="nav-item">Users</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://localhost/superadmin/system-analytics-page" aria-label="System Analytics" >
+                    <i class="bx bx-network-chart"></i>
+                    <span class="nav-item">System Analytics</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://localhost/superadmin/system-connections" aria-label="System Connections" >
+                    <i class="bx bx-link-alt"></i>
+                    <span class="nav-item">Connections</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://localhost/superadmin/audit-logs" aria-label="System Logs" >
+                    <i class="bx bx-folder"></i>
+                    <span class="nav-item">System Logs</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://localhost/superadmin/system-settings" aria-label="System Settings" >
+                    <i class="bx bx-cog"></i>
+                    <span class="nav-item">System Settings</span>
+                </a>
+            </li>
+
+        </ul>
+        </div>
+
+        <div class="sidebar-bottom" style="margin-top: auto; border-top: 1px solid rgba(255,255,255,0.1);">
+            <ul style="list-style: none; padding: 0; margin: 0;">
+                <li>
+                    <a href="http://localhost/settings" aria-label="Account Settings" >
+                        <i class="bx bx-cog"></i>
+                        <span class="nav-item">Account Settings</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-account">
+    <span class="sidebar-avatar" aria-hidden="true">
+        <i class="bx bx-user"></i>
+    </span>
+    <span class="sidebar-account-copy">
+        <span class="sidebar-account-name">Superadmin Theme Test</span>
+        <span class="sidebar-account-role">Super Admin User</span>
+    </span>
+    <form method="POST" action="http://localhost/logout" class="logout-form sidebar-account-logout" data-no-loader="true">
+        <input type="hidden" name="_token" value="VNKheAaNYH0potFzVLs4YHwAkWogNi7uEj1UPoU3" autocomplete="off">        <button type="submit" aria-label="Log out" title="Log out">
+            <i class="bx bx-log-out" aria-hidden="true"></i>
+        </button>
+    </form>
+</div>
+        </div>
+
+    </div>
+
+    <!-- MAIN -->
+    <div class="main-content">
+        <header class="sa-topbar">
+            <div class="sa-context"><i class="bx bx-shield-quarter" aria-hidden="true"></i><span>Administration workspace</span></div>
+            <div class="sa-account">
+                <span class="sa-avatar" aria-hidden="true">S</span>
+                <div><strong>Superadmin Theme Test</strong><small>Super Administrator</small></div>
+            </div>
+        </header>
+        <div class="system-connections-container">
+
+    
+    <div class="page-top">
+        <div class="page-title-group">
+            <h1>System Connections</h1>
+            <p>
+                Monitor the services and integrations used by the health
+                information system.
+            </p>
+        </div>
+
+        <button
+            type="button"
+            id="refreshConnections"
+            class="connections-refresh-button"
+         data-ui-action="secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                aria-hidden="true">
+                <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4 4v6h6M20 20v-6h-6M5.6 9a7 7 0 0112-2L20 10M4 14l2.4 3a7 7 0 0012-2">
+                </path>
+            </svg>
+            <span>Refresh Status</span>
+        </button>
+    </div>
+
+    
+    <div class="connections-summary">
+        <div class="connections-last-checked">
+            <span>Last checked:</span>
+            <strong id="checkedAt">Checking...</strong>
+        </div>
+
+        <span
+            id="connectionSummary"
+            class="connections-summary-status is-loading"
+            aria-live="polite"
+        >
+            Checking services...
+        </span>
+    </div>
+
+    
+    <div
+        id="connectionGrid"
+        class="connections-grid"
+        aria-live="polite"
+    >
+        <div class="connections-loading-card">
+            <span class="connections-loading-spinner"></span>
+            <p>Checking service connections...</p>
+        </div>
+    </div>
+
+</div>
+    </div>
+
+</div>
+
+<style nonce="Fryc7BFrcALJxGPMkJfg8Ru+gTh7KZsjlL7dF9sTbnA=">
+    .app-confirm-modal {
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        max-height: none;
+        margin: 0;
+        padding: 20px;
+        box-sizing: border-box;
+        border: 0;
+        overflow: auto;
+        background: transparent;
+        color: inherit;
+    }
+
+    .app-confirm-modal[open] {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .app-confirm-modal::backdrop {
+        background: rgba(15, 23, 42, .55);
+        backdrop-filter: blur(3px);
+    }
+
+    .app-confirm-dialog {
+        width: min(400px, 100%);
+        padding: 24px;
+        border-radius: 12px;
+        background: #fff;
+        color: #1e293b;
+        box-shadow: 0 20px 50px rgba(15, 23, 42, .25);
+    }
+
+    .app-confirm-dialog h2 {
+        margin: 0 0 8px;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .app-confirm-dialog p {
+        margin: 0;
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .app-confirm-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .app-confirm-actions button {
+        border: 0;
+        border-radius: 7px;
+        padding: 9px 14px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .app-confirm-cancel {
+        background: #e2e8f0;
+        color: #334155;
+    }
+
+    .app-confirm-submit {
+        background: #dc2626;
+        color: #fff;
+    }
+</style>
+
+<dialog id="appConfirmModal" class="app-confirm-modal" aria-labelledby="appConfirmTitle">
+    <div class="app-confirm-dialog">
+        <h2 id="appConfirmTitle">Please confirm</h2>
+        <p id="appConfirmMessage"></p>
+        <div class="app-confirm-actions">
+            <button type="button" class="app-confirm-cancel" data-ui-action="secondary">Cancel</button>
+            <button type="button" class="app-confirm-submit" data-ui-action="danger">Confirm</button>
+        </div>
+    </div>
+</dialog>
+
+<script nonce="Fryc7BFrcALJxGPMkJfg8Ru+gTh7KZsjlL7dF9sTbnA=" src="http://localhost/js/templates/partials/logout-modal-inline-1.js?v=1794629070"></script>
+
+<div id="session-timeout-modal" data-session-lifetime="120" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); z-index: 99999; justify-content: center; align-items: center; backdrop-filter: blur(3px);">
+    <div style="background: white; padding: 30px; border-radius: 12px; width: 400px; max-width: 90%; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+        <div style="font-size: 40px; margin-bottom: 10px;">⏰</div>
+        <h2 style="font-size: 20px; font-weight: 700; color: #111827; margin-bottom: 10px;">Session Expired</h2>
+        <p style="font-size: 14px; color: #6b7280; margin-bottom: 20px;">Your session has timed out due to inactivity or expiration. Please log back in to continue.</p>
+        <a href="http://localhost/login" style="display: block; width: 100%; padding: 12px; background: #2563eb; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 14px; box-sizing: border-box;">Log Back In</a>
+    </div>
+</div>
+
+<!-- JS -->
+<script nonce="Fryc7BFrcALJxGPMkJfg8Ru+gTh7KZsjlL7dF9sTbnA=" src="http://localhost/js/templates/superadmin-inline-2.js?v=1794629070"></script>
+
+    
+<script nonce="Fryc7BFrcALJxGPMkJfg8Ru+gTh7KZsjlL7dF9sTbnA=" src="http://localhost/js/templates/session-timeout.js?v=1794629070"></script>
+
+
+<script nonce="Fryc7BFrcALJxGPMkJfg8Ru+gTh7KZsjlL7dF9sTbnA=" src="http://localhost/js/password-toggle.js?v=1796288757"></script>
+</body>
+</html>

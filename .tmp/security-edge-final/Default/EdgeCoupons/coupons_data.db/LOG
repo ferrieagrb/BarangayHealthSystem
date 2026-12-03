@@ -1,0 +1,5 @@
+2026/12/04-06:15:07.013 12a8 Creating DB C:\Users\HUAWEI\Desktop\BarangayHealthSystem\.tmp\security-edge-final\Default\EdgeCoupons/coupons_data.db since it was missing.
+2026/12/04-06:15:07.056 12a8 Reusing MANIFEST C:\Users\HUAWEI\Desktop\BarangayHealthSystem\.tmp\security-edge-final\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
+2026/12/04-06:15:07.959 56b4 Level-0 table #5: started
+2026/12/04-06:15:07.962 56b4 Level-0 table #5: 683273 bytes OK
+2026/12/04-06:15:07.966 56b4 Delete type=0 #3

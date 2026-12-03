@@ -1,7 +1,7 @@
 @extends('templates.layout')
 
 @section('CSSown')
-<style>
+<style nonce="{{ request()->attributes->get('csp_nonce') }}">
     .qr-page { max-width: 1180px; margin: 0 auto; padding: 24px; color: #172033; }
     .qr-heading { margin-bottom: 22px; }
     .qr-heading h1 { margin: 0 0 6px; font-size: 28px; font-weight: 600; }
@@ -117,8 +117,8 @@
     </div>
 </div>
 
-<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
-<script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('vendor/html5-qrcode.min.js') }}" integrity="sha384-c9d8RFSL+u3exBOJ4Yp3HUJXS4znl9f+z66d1y54ig+ea249SpqR+w1wyvXz/lk+" crossorigin="anonymous" defer></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}">
 document.addEventListener('DOMContentLoaded', () => {
     const startButton = document.getElementById('start-scanner');
     const stopButton = document.getElementById('stop-scanner');

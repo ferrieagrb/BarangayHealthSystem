@@ -1,17 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+@include('partials.security-runtime')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $announcement->title }} | Barangay Amuyong</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
     <link rel="stylesheet" href="{{ asset('css/citizenhome.css') }}">
     <link rel="stylesheet" href="{{ asset('css/citizenann.css') }}">
     @include('partials.button-action-assets')
-    <style>
+    <style nonce="{{ request()->attributes->get('csp_nonce') }}">
         .announcement-detail {
             max-width: 960px;
             margin: 48px auto 72px;
@@ -234,7 +235,7 @@
         <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" title="Next image" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></button>
     </div>
 
-    <script>
+    <script nonce="{{ request()->attributes->get('csp_nonce') }}">
         const imageSources = @json($announcement->images->map(fn ($image) => $image->url)->values());
         const lightbox = document.getElementById('announcementLightbox');
         const lightboxImage = document.getElementById('lightboxImage');

@@ -53,7 +53,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
         // Put the values into the confirmation message
-        confirmSupplyName.textContent = itemName;
+        const strength = supplyForm.elements.strength.value.trim();
+        const form = supplyForm.elements.dosage_form.value;
+        confirmSupplyName.textContent = [itemName, strength, form].filter(Boolean).join(' — ');
 
         confirmSupplyCategory.textContent = category;
 

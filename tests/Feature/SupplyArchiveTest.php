@@ -16,7 +16,8 @@ class SupplyArchiveTest extends TestCase
         parent::setUp();
         $this->withoutMiddleware([TrackPageViews::class, SystemMaintenance::class]);
         Schema::create('supplies', function ($table) {
-            $table->id(); $table->string('name'); $table->string('category');
+            $table->id();
+            $table->string('dosage_form')->nullable(); $table->string('strength')->nullable(); $table->string('name'); $table->string('category');
             $table->integer('quantity'); $table->timestamps(); $table->softDeletes();
         });
         Schema::create('supply_logs', function ($table) {
@@ -49,6 +50,25 @@ class SupplyArchiveTest extends TestCase
         $catalog = $this->supply('Empty supply', 0);
         $this->actingAs($this->user(true))->delete(route('supplies.archive-item', $catalog))->assertRedirect();
         $this->assertSoftDeleted($catalog);
+    }
+
+    public function test_archiving_a_variant_preserves_other_forms_strengths_categories_and_legacy_stock(): void
+    {
+        $base = ['name' => 'Paracetamol', 'category' => 'Medicine', 'quantity' => 0, 'dosage_form' => 'Tablet', 'strength' => '500 mg'];
+        $catalog = Supply::create($base);
+        $pack = Supply::create(array_replace($base, ['quantity' => 12]));
+        $others = collect([
+            ['dosage_form' => 'Capsule'], ['strength' => '250 mg'],
+            ['category' => 'Other category'], ['dosage_form' => null, 'strength' => null],
+        ])->map(fn ($variant) => Supply::create(array_replace($base, $variant)));
+        $this->actingAs($this->user(true))->delete(route('supplies.archive-item', $catalog))
+            ->assertRedirect()->assertSessionHas('success');
+        $this->assertSoftDeleted($catalog);
+        $this->assertSoftDeleted($pack);
+        foreach ($others as $other) {
+            $this->assertNotSoftDeleted($other);
+        }
+        $this->assertDatabaseCount('supply_logs', 2);
     }
 
     public function test_read_only_bhw_cannot_archive_a_catalog_or_single_pack(): void

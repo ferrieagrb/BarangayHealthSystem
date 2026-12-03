@@ -308,12 +308,12 @@
         </div>
     </section>
 
-    <script>window.demographicsMapData = {{ \Illuminate\Support\Js::from($demographicsMapData) }};</script>
+    <script nonce="{{ request()->attributes->get('csp_nonce') }}">window.demographicsMapData = {{ \Illuminate\Support\Js::from($demographicsMapData) }};</script>
 </main>
 @endsection
 
 @section('scripts')
-<script src="{{ asset('js/admin/demographics.js') }}?v={{ filemtime(public_path('js/admin/demographics.js')) }}"></script>
-<script src="https://maps.googleapis.com/maps/api/js?key={{ config('services.google_maps.key') }}&loading=async&callback=initDemographicsMap" async defer></script>
-<script src="{{ asset('js/admin/demographics-inline-2.js') }}?v={{ filemtime(public_path('js/admin/demographics-inline-2.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/admin/demographics.js') }}?v={{ filemtime(public_path('js/admin/demographics.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="https://maps.googleapis.com/maps/api/js?key={{ config('services.google_maps.key') }}&loading=async&callback=initDemographicsMap" async defer></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/admin/demographics-inline-2.js') }}?v={{ filemtime(public_path('js/admin/demographics-inline-2.js')) }}"></script>
 @endsection

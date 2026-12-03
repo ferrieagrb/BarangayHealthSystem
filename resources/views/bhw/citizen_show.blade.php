@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="{{ asset('css/bhw/citizenfields.css') }}?v={{ filemtime(public_path('css/bhw/citizenfields.css')) }}">
 
 <link rel="stylesheet" href="{{ asset('css/bhw/shared-ui.css') }}">
-<style>
+<style nonce="{{ request()->attributes->get('csp_nonce') }}">
     #familyPlanningSection { display: contents; }
     #familyPlanningSection[hidden], #pillsField[hidden] { display: none !important; }
 </style>
@@ -26,7 +26,7 @@
     <div class="right">
         @include('bhw.partials.citizen-list-back-link')
         @if($canEdit && (int) $citizen->Citizen_IsDeceased !== 1)
-            <button type="button" class="btn-primary" id="editBtn" onclick="enableEdit()" data-ui-action="secondary">Edit</button>
+            <button type="button" class="btn-primary" id="editBtn" data-csp-action="enableEdit" data-ui-action="secondary">Edit</button>
         @elseif(!$canEdit && !(bool) $citizen->Citizen_IsDeceased)
             <span class="text-muted" style="font-weight: bold; font-size: 13px; background: #f1f5f9; padding: 8px 12px; border-radius: 6px; color: #475569;">View Only (Restricted)</span>
         @else
@@ -712,9 +712,9 @@
 
                 @forelse ($availableMedicines as $medicine)
 
-                    <button type="button" class="medicine-option" data-ui-action="secondary" data-medicine="{{ $medicine->name }}">
+                    <button type="button" class="medicine-option" data-ui-action="secondary" data-medicine="{{ $medicine->display_name }}">
 
-                        {{ $medicine->name }}
+                        {{ $medicine->display_name }}
 
                     </button>
 
@@ -744,7 +744,7 @@
 
 <!-- Diagnosis history first, followed by the clinical diagnosis form -->
 <section class="diagnosis-page" aria-labelledby="diagnosisHistoryTitle">
-<style>
+<style nonce="{{ request()->attributes->get('csp_nonce') }}">
 .diagnosis-page{display:grid;gap:24px;margin:24px 0;color:#0f172a}.diagnosis-panel{background:#fff;border:1px solid #dbe4ef;border-radius:16px;padding:24px;box-shadow:0 1px 3px #0f172a0b}.diagnosis-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;margin-bottom:20px;border-bottom:1px solid #edf2f7}.diagnosis-panel h3{font-size:20px;font-weight:700;margin:0;color:#0f172a}.diagnosis-subtitle{font-size:12px;color:#64748b;margin:4px 0 0}.diagnosis-count{font-size:12px;border:1px solid #dbe4ef;border-radius:999px;background:#f1f5f9;padding:5px 12px;white-space:nowrap}.diagnosis-history-card{border:1px solid #dbe4ef;border-radius:12px;margin-bottom:14px;overflow:hidden;box-shadow:0 1px 2px #0f172a0a}.diagnosis-history-card:last-child{margin-bottom:0}.diagnosis-history-card:before{content:"";display:block;height:4px;background:#3b82f6}.diagnosis-history-inner{padding:18px 20px}.diagnosis-history-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.diagnosis-history-title{font-weight:700;font-size:15px}.diagnosis-pill{display:inline-block;font-size:11px;color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;border-radius:999px;padding:3px 10px;margin-left:6px}.diagnosis-meta{font-size:12px;color:#8190a5;margin-top:5px}.diagnosis-vitals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;background:#f8fafc;border:1px solid #edf2f7;border-radius:12px;padding:14px;margin-top:14px}.diagnosis-vitals span{display:block;font-size:10px;color:#8190a5;text-transform:uppercase;letter-spacing:.04em}.diagnosis-vitals strong{font-size:12px;color:#0f172a}.diagnosis-notes{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;font-size:12px;background:#f8fafc;border:1px solid #edf2f7;border-radius:9px;padding:11px;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-height:110px;overflow-y:auto;overflow-x:hidden;line-height:1.5}.diagnosis-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.diagnosis-field{display:flex;flex-direction:column;gap:7px;min-width:0}.diagnosis-field.full{grid-column:1/-1}.diagnosis-field label{font-size:12px;font-weight:600;color:#334155}.diagnosis-field input,.diagnosis-field select,.diagnosis-field textarea{box-sizing:border-box;width:100%;padding:11px 13px;border:1px solid #dbe4ef;border-radius:10px;background:#f8fafc;color:#0f172a;font:inherit;font-size:13px}.diagnosis-field textarea{resize:vertical}.diagnosis-vitals-panel{background:#f8fafc;border:1px solid #dbe4ef;border-radius:12px;padding:16px;margin-top:18px}.diagnosis-vitals-head{display:flex;justify-content:space-between;gap:10px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid #e2e8f0;font-size:12px;font-weight:700;text-transform:uppercase}.diagnosis-bmi{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid #dbe4ef;border-radius:10px;padding:12px;margin-top:14px;font-size:12px}.diagnosis-bmi-status{display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:8px;padding:5px 11px;font-size:12px;font-weight:600;white-space:nowrap}.diagnosis-bmi-empty{color:#64748b;background:#f1f5f9;border-color:#e2e8f0}.diagnosis-bmi-underweight{color:#1d4ed8;background:#eff6ff;border-color:#bfdbfe}.diagnosis-bmi-normal{color:#047857;background:#ecfdf5;border-color:#a7f3d0}.diagnosis-bmi-overweight{color:#b45309;background:#fffbeb;border-color:#fde68a}.diagnosis-bmi-obese{color:#b91c1c;background:#fef2f2;border-color:#fecaca}.diagnosis-actions{display:flex;align-items:center;justify-content:flex-start;gap:10px;margin-top:20px}.diagnosis-actions button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;width:auto;border:1px solid transparent;border-radius:8px;padding:9px 16px;font-size:13px;line-height:1.4;font-weight:600;cursor:pointer}.diagnosis-clear{background:#f1f5f9;color:#334155;border-color:#e2e8f0}.diagnosis-save{background:#2563eb;color:#fff;flex:0 0 auto;box-shadow:0 2px 5px #2563eb20}.diagnosis-empty{border:2px dashed #dbe4ef;border-radius:12px;background:#f8fafc;text-align:center;padding:32px 16px;color:#64748b;font-size:13px}.diagnosis-delete{font-size:11px;color:#94a3b8;background:#f1f5f9;border:1px solid #dbe4ef;padding:5px 10px;border-radius:8px}.diagnosis-error{color:#b91c1c;font-size:12px}.immunization-history-card{margin-top:14px}.immunization-history-card:first-of-type{margin-top:0}.immunization-history>h4{margin:0 0 14px;font-size:15px;font-weight:700;color:#0f172a}.diagnosis-add-section{margin-top:24px;padding-top:22px;border-top:1px solid #e2e8f0}.diagnosis-add-section .diagnosis-panel-head{margin-bottom:18px}@media(max-width:640px){.diagnosis-panel{padding:16px}.diagnosis-vitals{grid-template-columns:repeat(2,minmax(0,1fr))}.diagnosis-form-grid{grid-template-columns:1fr}.diagnosis-field.full{grid-column:auto}.diagnosis-history-top{flex-direction:column}.diagnosis-actions{flex-direction:column}.diagnosis-actions button{width:100%}}
 </style>
 <div class="diagnosis-panel">
@@ -788,7 +788,7 @@
 </div>
 </section>
 
-<style>
+<style nonce="{{ request()->attributes->get('csp_nonce') }}">
     .record-form-actions { display:flex; align-items:center; justify-content:flex-start; flex-wrap:wrap; gap:10px; margin-top:14px; }
     .record-form-actions button { display:inline-flex; align-items:center; justify-content:center; width:auto; min-height:40px; padding:9px 16px; border-radius:8px; font-size:13px; line-height:1.4; font-weight:600; cursor:pointer; }
     .record-form-actions .diagnosis-clear { border:1px solid #e2e8f0; background:#f1f5f9; color:#334155; }
@@ -859,8 +859,8 @@
 </div>
 
 <div class="citizen-form-actions" style="display:flex; justify-content:flex-end; gap:10px; margin:24px 0;">
-    <button type="button" class="btn-primary" id="saveBtn" style="display:none;" onclick="handlePreSaveCheck()" data-ui-action="primary">Save Changes</button>
-    <button type="button" class="btn-secondary" id="cancelBtn" style="display:none;" onclick="disableEdit()" data-ui-action="secondary">Cancel</button>
+    <button type="button" class="btn-primary" id="saveBtn" style="display:none;" data-csp-action="handlePreSaveCheck" data-ui-action="primary">Save Changes</button>
+    <button type="button" class="btn-secondary" id="cancelBtn" style="display:none;" data-csp-action="disableEdit" data-ui-action="secondary">Cancel</button>
 </div>
 
 {{-- DECEASED CONFIRMATION MODAL --}}
@@ -883,7 +883,7 @@
 
         <div class="deceased-modal-buttons">
 
-            <button type="button" class="btn-secondary" onclick="closeDeceasedModal()" data-ui-action="secondary">Cancel</button>
+            <button type="button" class="btn-secondary" data-csp-action="closeDeceasedModal" data-ui-action="secondary">Cancel</button>
 
             <button type="button" class="btn-danger" id="confirmDeceasedSaveBtn" style="background: #dc2626; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold;" data-ui-action="danger">Yes, Mark Deceased</button>
 
@@ -893,7 +893,7 @@
 
 </div>
 
-<script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}">
 
 let originalData = {};
 
@@ -1197,7 +1197,7 @@ setEditGatedState(false);
 
 @endsection
 
-<style>
+<style nonce="{{ request()->attributes->get('csp_nonce') }}">
 /* Family information fields stay grouped during view and edit states. */
 #citizenForm .family-info-field {
     grid-column: auto;
@@ -1336,10 +1336,10 @@ setEditGatedState(false);
 
 @section('scripts')
 
-<script src="{{ asset('js/vaccination-eligibility.js') }}?v={{ filemtime(public_path('js/vaccination-eligibility.js')) }}" defer></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/vaccination-eligibility.js') }}?v={{ filemtime(public_path('js/vaccination-eligibility.js')) }}" defer></script>
 
-<script src="{{ asset('js/bhw/citizen_show-inline-2.js') }}?v={{ filemtime(public_path('js/bhw/citizen_show-inline-2.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/bhw/citizen_show-inline-2.js') }}?v={{ filemtime(public_path('js/bhw/citizen_show-inline-2.js')) }}"></script>
 
-<script src="{{ asset('js/bhw/citizen_show-inline-3.js') }}?v={{ filemtime(public_path('js/bhw/citizen_show-inline-3.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/bhw/citizen_show-inline-3.js') }}?v={{ filemtime(public_path('js/bhw/citizen_show-inline-3.js')) }}"></script>
 
 @endsection

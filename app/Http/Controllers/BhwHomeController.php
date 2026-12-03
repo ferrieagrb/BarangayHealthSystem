@@ -158,6 +158,7 @@ class BhwHomeController extends Controller
                 'lat' => $subgroup->latitude,
                 'lng' => $subgroup->longitude,
                 'boundary' => $subgroup->boundary,
+                'dot_boundary' => $subgroup->boundary ?: $subgroup->purok?->boundary,
                 'count' => (int) ($subgroupCounts[$subgroup->id] ?? 0),
                 'diagnoses' => $diagnosisList($subgroupDiagnoses[$subgroup->id] ?? []),
                 'weight' => (int) ($subgroupCounts[$subgroup->id] ?? 0),

@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+@include('partials.security-runtime')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Confirm Password</title>
-    <style>
+    <style nonce="{{ request()->attributes->get('csp_nonce') }}">
         body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f1f5f9; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: #0f172a; }
         .card { width: 100%; max-width: 420px; margin: 16px; padding: 28px; background: #fff; border-radius: 12px; box-shadow: 0 10px 30px rgba(15, 23, 42, .12); }
         h1 { margin: 0 0 8px; font-size: 1.25rem; }
@@ -38,6 +39,6 @@
             </div>
         </form>
     </main>
-<script src="{{ asset('js/password-toggle.js') . '?v=1793722773' }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/password-toggle.js') . '?v=' . filemtime(public_path('js/password-toggle.js')) }}"></script>
 </body>
 </html>

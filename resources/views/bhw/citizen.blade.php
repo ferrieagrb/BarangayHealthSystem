@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="{{ asset('css/bhw/citizen.css') }}?v={{ filemtime(public_path('css/bhw/citizen.css')) }}">
 @include('bhw.partials.management-overview-assets')
 
-    <style>
+    <style nonce="{{ request()->attributes->get('csp_nonce') }}">
         .citizen-password-modal { display: none; position: fixed; inset: 0; z-index: 10000; align-items: center; justify-content: center; padding: 20px; background: rgba(15, 23, 42, .55); }
         .citizen-password-modal.is-open { display: flex; }
         .citizen-password-dialog { width: min(100%, 420px); padding: 24px; border-radius: 12px; background: #fff; box-shadow: 0 18px 50px rgba(15, 23, 42, .24); }
@@ -68,7 +68,7 @@
                 </ul>
             </div>
         @endif
-        <button type="button" onclick="closeCitizenSuccessPopup()"
+        <button type="button" data-csp-action="closeCitizenSuccessPopup"
                 style="background:#1646bd;color:#fff;border:none;border-radius:7px;padding:10px 30px;cursor:pointer;font-weight:bold;" data-ui-action="secondary">OK</button>
     </div>
 </div>
@@ -84,7 +84,7 @@
     <div class="page-header-actions" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <a href="{{ route('citizen.add') }}" class="btn-primary" data-ui-action="primary">+ Add Citizen</a>
         <button type="button" class="btn-secondary"
-                onclick="document.getElementById('excelFileInput').click();" data-ui-action="secondary">
+                data-csp-action="chooseCitizenImport" data-ui-action="secondary">
             Import List
         </button>
     </div>
@@ -219,7 +219,7 @@
             @csrf
             <input type="file" name="file" id="excelFileInput"
                    accept=".csv,.txt,.xlsx,.xls"
-                   onchange="document.getElementById('importForm').requestSubmit();">
+                   data-csp-action="submitCitizenImport" data-csp-event="change">
         </form>
     </div>
 </div>
@@ -559,10 +559,10 @@
 </div>
 
 {{-- SUCCESS POPUP --}}
-<script src="{{ asset('js/bhw/citizen-inline-1.js') }}?v={{ filemtime(public_path('js/bhw/citizen-inline-1.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/bhw/citizen-inline-1.js') }}?v={{ filemtime(public_path('js/bhw/citizen-inline-1.js')) }}"></script>
 
 {{-- EXPORT MODAL --}}
-<script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}">
 document.addEventListener('DOMContentLoaded', function () {
     const modal = document.getElementById('citizenExportModal');
     const openButton = document.getElementById('openCitizenExportModal');
@@ -666,7 +666,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 
 {{-- RESET PASSWORD --}}
-<script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}">
 document.addEventListener('DOMContentLoaded', function () {
     const modal = document.getElementById('citizenPasswordResetModal');
     const form = document.getElementById('citizenPasswordResetForm');
@@ -701,15 +701,15 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 
 {{-- DELETE CONFIRMATION --}}
-<script src="{{ asset('js/bhw/citizen-inline-4.js') }}?v={{ filemtime(public_path('js/bhw/citizen-inline-4.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/bhw/citizen-inline-4.js') }}?v={{ filemtime(public_path('js/bhw/citizen-inline-4.js')) }}"></script>
 
 {{-- GROUPED PUROK / SUBGROUP FILTER --}}
-<script src="{{ asset('js/bhw/citizen-inline-6.js') }}?v={{ filemtime(public_path('js/bhw/citizen-inline-6.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/bhw/citizen-inline-6.js') }}?v={{ filemtime(public_path('js/bhw/citizen-inline-6.js')) }}"></script>
 
 {{-- STATUS FILTER MODAL --}}
-<script src="{{ asset('js/bhw/citizen-inline-7.js') }}?v={{ filemtime(public_path('js/bhw/citizen-inline-7.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/bhw/citizen-inline-7.js') }}?v={{ filemtime(public_path('js/bhw/citizen-inline-7.js')) }}"></script>
 
 {{-- LIVE SEARCH & AGE FILTER --}}
-<script src="{{ asset('js/bhw/citizen-inline-8.js') }}?v={{ filemtime(public_path('js/bhw/citizen-inline-8.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/bhw/citizen-inline-8.js') }}?v={{ filemtime(public_path('js/bhw/citizen-inline-8.js')) }}"></script>
 
 @endsection

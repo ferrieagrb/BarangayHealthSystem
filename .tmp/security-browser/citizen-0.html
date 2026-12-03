@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-dark" data-theme="dark" data-font="xl">
+    <head>
+<meta name="csp-nonce" content="q1OxpuZL3G3hsK38DsVJk1gg9JuJoH/rC0kKWe7Fuc0=">
+<script nonce="q1OxpuZL3G3hsK38DsVJk1gg9JuJoH/rC0kKWe7Fuc0=" src="http://localhost/js/security-runtime.js?v=1796288753"></script>
+        <meta charset="UTF-8">
+        <title>Citizen Dashboard</title>
+        <link rel="stylesheet" href="http://localhost/css/layout.css?v=1794328027">
+        <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" integrity="sha384-42kyIPf7HDYLkGffmxDhSx/3Z/53wGBs3nD6wEFxsbeDc7rMO6mkYbkAcpRsnMU2" crossorigin="anonymous" rel='stylesheet'>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" type="image/png" sizes="any" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+<link rel="shortcut icon" type="image/png" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+<link rel="apple-touch-icon" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+        <link rel="manifest" href="http://localhost/manifest.webmanifest?v=1795566236">
+<meta name="theme-color" content="#173b82">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="BHEAMS">
+        <style nonce="q1OxpuZL3G3hsK38DsVJk1gg9JuJoH/rC0kKWe7Fuc0=">
+    .citizen-settings {
+        --action-success: #087d3a;
+        --action-success-hover: #066331;
+        max-width: 900px;
+        margin: 0 auto;
+        padding: clamp(18px, 3vw, 36px);
+        color: #172033;
+    }
+
+    .cs-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+    }
+
+    .cs-head h1 {
+        margin: 0;
+        color: #173b82;
+        font-size: clamp(25px, 3vw, 32px);
+        font-weight: 600;
+    }
+
+    .cs-head p {
+        margin: 7px 0 0;
+        color: #475569;
+        font-size: 16px;
+        line-height: 1.55;
+    }
+
+    .cs-back,
+    .cs-submit {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 46px;
+        padding: 11px 17px;
+        border: 0;
+        border-radius: 9px;
+        background: #1d4ed8;
+        color: #fff;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .cs-card {
+        margin-bottom: 20px;
+        border: 1px solid #dbe3ef;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 5px 18px #0f172a0a;
+        overflow: hidden;
+    }
+
+    .cs-card h2 {
+        margin: 0;
+        padding: 18px 22px;
+        background: #f1f5f9;
+        color: #173b82;
+        font-size: 19px;
+        font-weight: 600;
+    }
+
+    .cs-body {
+        padding: clamp(18px, 2.5vw, 26px);
+    }
+
+    .cs-field {
+        margin-bottom: 20px;
+    }
+
+    .cs-field label {
+        display: block;
+        margin-bottom: 8px;
+        color: #263449;
+        font-size: 16px;
+        font-weight: 500;
+    }
+
+    .cs-field input,
+    .cs-field select {
+        width: 100%;
+        min-height: 48px;
+        padding: 11px 13px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        background: #fff;
+        color: #172033;
+        font-size: 16px;
+        box-sizing: border-box;
+    }
+
+    .cs-hint {
+        margin: 7px 0 0;
+        color: #64748b;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .cs-photo {
+        display: block;
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 16px;
+    }
+
+    .cs-photo-previews {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .cs-photo-previews figure,
+    .cs-photo-compare figure {
+        margin: 0;
+    }
+
+    .cs-photo-previews figcaption,
+    .cs-photo-compare figcaption {
+        margin-bottom: 8px;
+        color: #475569;
+        font-weight: 600;
+    }
+
+    .cs-photo-dialog {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        height: fit-content;
+        width: min(520px, calc(100% - 32px));
+        max-height: 90vh;
+        overflow: auto;
+        box-sizing: border-box;
+        border: 0;
+        border-radius: 14px;
+        padding: 24px;
+        color: #172033;
+        background: #fff;
+        box-shadow: 0 24px 70px rgba(15, 23, 42, .3);
+    }
+
+    .cs-photo-dialog::backdrop {
+        background: rgba(15, 23, 42, .65);
+    }
+
+    .cs-photo-dialog h2 {
+        margin: 0;
+        color: #173b82;
+    }
+
+    .cs-photo-compare {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 32px;
+        margin: 20px 0;
+    }
+
+    .cs-photo-compare figure {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-width: 130px;
+        text-align: center;
+    }
+
+    .cs-photo-compare img {
+        margin: 0 auto;
+    }
+
+    .cs-photo-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+
+    .cs-photo-cancel {
+        background: #e2e8f0;
+        color: #263449;
+    }
+
+    .cs-alert {
+        padding: 13px 16px;
+        margin-bottom: 18px;
+        border-radius: 9px;
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    .cs-success {
+        background: #ecfdf5;
+        color: #065f46;
+        border: 1px solid #a7f3d0;
+    }
+
+    .cs-error {
+        background: #fef2f2;
+        color: #991b1b;
+        border: 1px solid #fecaca;
+    }
+
+    .cs-security {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .cs-status {
+        font-weight: 600;
+        font-size: 15px;
+    }
+
+    .cs-status.ok {
+        color: #047857;
+    }
+
+    .cs-status.pending {
+        color: #b45309;
+    }
+
+    @media (max-width: 600px) {
+        .citizen-settings {
+            padding: 18px 13px;
+        }
+
+        .cs-head {
+            align-items: stretch;
+        }
+
+        .cs-back,
+        .cs-submit {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .cs-card h2 {
+            padding: 16px;
+            font-size: 18px;
+        }
+    }
+</style>
+<style nonce="q1OxpuZL3G3hsK38DsVJk1gg9JuJoH/rC0kKWe7Fuc0=">
+html { scroll-behavior: smooth; scroll-padding-top: 165px; }
+.c-header-section-nav a { font-size: 14px; min-height: 44px; }
+.c-header-section-nav { gap: 7px; }
+@media (max-width: 600px) { html { scroll-padding-top: 150px; } .c-header-section-nav a { padding: 0 12px; font-size: 13px; } }
+/* Citizen-only layout: full-width content and an off-canvas menu */ html, body {
+    width:100%;
+    min-width:0;
+    margin:0;
+}
+body {
+    overflow-x:hidden;
+}
+.dashboard {
+    display:block !important;
+    width:100%;
+    min-height:100vh;
+}
+.main-content {
+    margin:0 !important;
+    width:100% !important;
+    max-width:none !important;
+    min-height:100vh;
+    height:auto !important;
+    padding:0 !important;
+    overflow:visible !important;
+    background:#f3f6fb;
+}
+
+/* Dashboard header styled like the requested reference */
+.top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: grid !important;
+    grid-template-columns: minmax(100px, 1fr) auto minmax(170px, 1fr);
+    align-items: center;
+    gap: 18px;
+    min-height: 76px;
+    padding: 8px clamp(16px, 2vw, 30px);
+    background: #d9d9d9;
+    border-top: 7px solid #075078;
+    border-bottom: 1px solid #c8cdd4;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, .05);
+}
+.c-header-logo {
+    display: flex;
+    align-items: center;
+    justify-self: start;
+    min-width: 0;
+}
+.c-header-logo img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+.c-header-section-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-width: 0;
+}
+.c-header-section-nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 10px;
+    color: #182230;
+    text-decoration: none;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.c-header-section-nav a:hover {
+    background: #e8eefe;
+    color: #1d4ed8;
+}
+.c-header-section-nav a.active {
+    background: #1d4ed8;
+    color: #fff;
+    box-shadow: 0 3px 8px rgba(29, 78, 216, .18);
+}
+.c-header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+.c-settings-link {
+    color: #172033;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 8px;
+}
+.c-settings-link:hover { color: #1d4ed8; }
+.top-bar .citizen-menu-button {
+    min-height: 42px;
+    min-width: 44px;
+    padding: 7px 10px;
+    border-radius: 9px;
+    font-size: 14px;
+}
+.top-bar .citizen-menu-button i { font-size: 23px; }
+.top-bar .btn-logout {
+    min-height: 42px;
+    padding: 9px 15px !important;
+    border-radius: 9px !important;
+    font-size: 13px !important;
+}
+@media (max-width: 900px) {
+    .top-bar {
+        grid-template-columns: auto 1fr;
+        gap: 8px;
+    }
+    .c-header-logo { grid-column: 1; grid-row: 1; }
+    .c-header-actions { grid-column: 2; grid-row: 1; }
+    .c-header-section-nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding: 2px 0 4px;
+        scrollbar-width: none;
+    }
+    .c-header-section-nav::-webkit-scrollbar { display: none; }
+    .top-bar { padding: 8px 14px; }
+}
+@media (max-width: 480px) {
+    .c-header-logo img { width: 40px; height: 40px; }
+    .c-header-section-nav a { min-height: 36px; padding: 0 10px; font-size: 12px; }
+    .c-settings-link { font-size: 12px; padding: 8px 3px; }
+    .top-bar .citizen-menu-button span { display: none; }
+    .top-bar .btn-logout { padding: 8px 10px !important; }
+}
+
+.citizen-menu-button {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    min-width:54px;
+    min-height:50px;
+    padding:10px 16px;
+    border:2px solid #1e3a8a;
+    border-radius:12px;
+    background:#1e3a8a;
+    color:#fff;
+    font-size:17px;
+    font-weight:800;
+    cursor:pointer;
+    box-shadow:0 3px 8px #1e3a8a22;
+}
+.citizen-menu-button i {
+    font-size:28px;
+    line-height:1;
+}
+.citizen-menu-button:focus-visible, .sidebar a:focus-visible, .sidebar .topbutton:focus-visible {
+    outline:3px solid #f59e0b;
+    outline-offset:3px;
+}
+.sidebar, .sidebar.collapsed {
+    position:fixed !important;
+    inset:0 auto 0 0 !important;
+    width:min(320px,86vw) !important;
+    min-width:0 !important;
+    max-width:none !important;
+    height:100vh !important;
+    height:100dvh !important;
+    padding:14px 12px !important;
+    transform:translateX(-105%);
+    visibility:hidden;
+    box-shadow:8px 0 30px rgba(15,23,42,.22);
+    transition:transform .25s ease, visibility .25s ease;
+    z-index:1200 !important;
+    overflow-y:auto;
+}
+.sidebar.menu-open, .sidebar.collapsed.menu-open {
+    transform:translateX(0);
+    visibility:visible;
+}
+.sidebar .top {
+    margin-top:0 !important;
+    justify-content:flex-end !important;
+    padding:0 8px 12px !important;
+}
+.sidebar .topbutton {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-width:48px;
+    min-height:48px;
+    border-radius:10px;
+    cursor:pointer;
+}
+.sidebar .topbutton i {
+    font-size:30px !important;
+}
+.sidebar ul {
+    margin-top:10px !important;
+}
+.sidebar ul li {
+    min-height:58px;
+    height:auto !important;
+}
+.sidebar ul li a {
+    min-height:58px;
+    padding:10px 16px !important;
+    gap:15px !important;
+    border-radius:10px;
+    font-size:16px;
+}
+.sidebar ul li a i {
+    font-size:25px !important;
+    min-width:30px !important;
+    width:30px !important;
+}
+.sidebar ul li a span {
+    opacity:1 !important;
+    width:auto !important;
+    position:static !important;
+    overflow:visible !important;
+    white-space:normal;
+}
+.sidebar.collapsed ul li a {
+    justify-content:flex-start !important;
+    padding-left:16px !important;
+}
+.sidebar.collapsed ul li a i {
+    width:30px !important;
+}
+.sidebar-backdrop {
+    position:fixed;
+    inset:0;
+    background:rgba(15,23,42,.48);
+    opacity:0;
+    visibility:hidden;
+    transition:opacity .25s ease, visibility .25s ease;
+    z-index:1100;
+}
+.sidebar-backdrop.visible {
+    opacity:1;
+    visibility:visible;
+}
+.btn-logout {
+    min-height:48px;
+    padding:11px 18px !important;
+    font-size:16px !important;
+    border-radius:10px !important;
+    font-weight:700 !important;
+}
+@media(max-width:600px) {
+    .top-bar {
+        min-height:68px;
+        padding:10px 14px;
+    }
+    .citizen-menu-button {
+        min-height:48px;
+    }
+}
+@media(prefers-reduced-motion:reduce) {
+    .sidebar,.sidebar-backdrop {
+        transition:none !important;
+    }
+}
+
+/* ANNOUNCEMENT CARD DESIGN */ .c-ann-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+.c-ann-card {
+    position: relative;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(15,23,42,.07);
+    transition: transform .2s, box-shadow .2s;
+}
+.c-ann-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(15,23,42,.12);
+}
+.c-ann-cover {
+    min-height: 150px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: white;
+    background: linear-gradient(135deg, #173b82, #2563eb);
+}
+.c-ann-card:nth-child(4n+2) .c-ann-cover {
+    background: linear-gradient(135deg, #047857, #34a853);
+}
+.c-ann-card:nth-child(4n+3) .c-ann-cover {
+    background: linear-gradient(135deg, #9a3412, #f97316);
+}
+.c-ann-card:nth-child(4n+4) .c-ann-cover {
+    background: linear-gradient(135deg, #6b21a8, #a855f7);
+}
+.c-ann-label {
+    display: inline-block;
+    width: fit-content;
+    padding: 5px 9px;
+    border-radius: 5px;
+    background: rgba(255,255,255,.2);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+}
+.c-ann-cover h3 {
+    margin: 18px 0 0;
+    color: white;
+    font-size: clamp(17px, 1.5vw, 22px);
+    line-height: 1.3;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.c-ann-body {
+    padding: 17px;
+}
+.c-ann-body p {
+    margin: 0;
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+.c-ann-date {
+    display: block;
+    margin-top: 14px;
+    color: #64748b;
+    font-size: 11px;
+}
+.c-ann-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+    font-size: 11px;
+}
+@media (max-width: 600px) {
+    .c-ann-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Responsive citizen header and navigation */
+.top-bar {
+    grid-template-columns: minmax(56px, 1fr) auto minmax(150px, 1fr);
+    border-top: 5px solid #075078;
+}
+@media (max-width: 900px) {
+    .top-bar {
+        display: grid !important;
+        grid-template-columns: 48px minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        align-items: center;
+        gap: 8px 12px;
+        min-height: 0;
+        padding: 10px 14px 8px;
+    }
+
+    .c-header-logo {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .c-header-actions {
+        grid-column: 2;
+        grid-row: 1;
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .c-header-section-nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        justify-content: stretch;
+        gap: 3px;
+        width: 100%;
+        min-width: 0;
+        padding: 3px 0 2px;
+        overflow: visible;
+    }
+
+    .c-header-section-nav a {
+        min-width: 0;
+        min-height: 38px;
+        padding: 2px 1px;
+        border-radius: 9px;
+        font-size: clamp(8px, 2.5vw, 10px);
+        line-height: 1.15;
+        text-align: center;
+        white-space: nowrap;
+        word-break: normal;
+        overflow-wrap: normal;
+    }
+
+    .top-bar .citizen-menu-button {
+        min-height: 40px;
+        padding: 7px 10px;
+        font-size: 13px;
+    }
+
+    .top-bar .citizen-menu-button .citizen-menu-label { display: none; }
+
+    .top-bar .btn-logout {
+        min-height: 40px;
+        padding: 8px 12px !important;
+    }
+
+    .c-settings-link {
+        padding: 8px 4px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 520px) {
+    .top-bar {
+        grid-template-columns: 40px minmax(0, 1fr);
+        gap: 7px 9px;
+        padding: 9px 10px 7px;
+    }
+
+    .c-header-logo img {
+        width: 38px;
+        height: 38px;
+    }
+
+    .c-header-actions {
+        gap: 6px;
+    }
+
+    .top-bar .citizen-menu-button {
+        min-width: 40px;
+        min-height: 38px;
+        padding: 6px 8px;
+        gap: 5px;
+    }
+
+    .top-bar .citizen-menu-button i {
+        font-size: 20px;
+    }
+
+    .top-bar .citizen-menu-button .citizen-menu-label { display: none; }
+
+    .c-settings-link {
+        font-size: 11px;
+        padding: 7px 2px;
+    }
+
+    .top-bar .btn-logout {
+        min-height: 38px;
+        padding: 7px 9px !important;
+        font-size: 12px !important;
+    }
+
+    .c-header-section-nav a {
+        min-height: 36px;
+        padding: 0 11px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 360px) {
+    .top-bar .citizen-menu-button span {
+        display: none;
+    }
+    .c-header-actions {
+        gap: 5px;
+    }
+    .c-header-section-nav a {
+        padding: 0 9px;
+        font-size: 10px;
+    }
+}
+
+
+/* FINAL MOBILE HEADER FIX: keep all tabs visible and the blue strip full width */
+html,
+body,
+.dashboard,
+.main-content {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.top-bar {
+    width: 100%;
+    box-sizing: border-box;
+    border-top: 5px solid #075078 !important;
+    background: #d9d9d9;
+}
+
+@media (max-width: 520px) {
+    .top-bar {
+        display: grid !important;
+        grid-template-columns: 40px minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        width: 100%;
+        gap: 8px;
+        padding: 9px 10px 8px;
+        border-top-width: 5px !important;
+    }
+
+    .c-header-logo {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .c-header-actions {
+        grid-column: 2;
+        grid-row: 1;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: clamp(4px, 1.5vw, 8px);
+        min-width: 0;
+        width: 100%;
+    }
+
+    .c-header-logo img {
+        display: block;
+        width: 38px;
+        height: 38px;
+    }
+
+    .top-bar .citizen-menu-button {
+        min-width: 36px;
+        min-height: 36px;
+        padding: 5px 7px;
+        gap: 4px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .top-bar .citizen-menu-button i {
+        font-size: 19px;
+    }
+
+    .top-bar .citizen-menu-button .citizen-menu-label { display: none; }
+
+    .c-settings-link {
+        padding: 6px 2px;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    .top-bar .btn-logout {
+        min-height: 36px;
+        padding: 6px 8px !important;
+        font-size: 11px !important;
+        white-space: nowrap;
+    }
+
+    .c-header-section-nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        align-items: stretch;
+        gap: 2px;
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        padding: 3px 0 2px;
+        overflow: visible;
+    }
+
+    .c-header-section-nav a {
+        display: flex;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        min-height: 38px;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 3px 0;
+        position: relative;
+        transform: none;
+        border-radius: 8px;
+        font-size: clamp(7px, 2.3vw, 10px);
+        line-height: 1.1;
+        letter-spacing: -.2px;
+        text-align: center;
+        white-space: nowrap;
+        word-break: normal;
+        overflow-wrap: normal;
+    }
+
+    .c-header-section-nav a.active {
+        box-shadow: none;
+    }
+}
+
+@media (max-width: 370px) {
+    .top-bar {
+        padding-left: 7px;
+        padding-right: 7px;
+    }
+
+    .c-header-actions {
+        gap: 4px;
+    }
+
+    .top-bar .citizen-menu-button {
+        padding: 5px 6px;
+    }
+
+    .c-settings-link {
+        font-size: 10px;
+    }
+
+    .top-bar .btn-logout {
+        padding: 6px 7px !important;
+        font-size: 10px !important;
+    }
+
+    .c-header-section-nav {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .c-header-section-nav a {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        min-height: 38px;
+        padding: 3px 0;
+        font-size: 7px;
+        letter-spacing: -.2px;
+        white-space: nowrap;
+    }
+
+    .c-header-section-nav a.active {
+        box-shadow: none;
+    }
+}
+/* FIX BLUE TOP BAR */
+.top-bar {
+    position: sticky !important;
+    top: 0;
+    left: auto;
+    right: auto;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    border-top: 15px solid #075078 !important;
+    overflow: visible !important;
+}
+
+.top-bar::before {
+    content: none !important;
+    display: none !important;
+}
+
+.top-bar > * {
+    position: static;
+}
+
+/* Keep the complete Citizen header fixed while scrolling on mobile and tablet. */
+@media (max-width: 900px) {
+    .top-bar {
+        position: fixed !important;
+        top: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        z-index: 2000 !important;
+        box-sizing: border-box;
+    }
+
+    .main-content {
+        padding-top: var(--citizen-header-height, 150px) !important;
+    }
+
+    .c-home {
+        padding-top: 16px !important;
+    }
+
+    .c-section {
+        scroll-margin-top: calc(var(--citizen-header-height, 150px) + 12px) !important;
+    }
+}
+
+@media (max-width: 900px) {
+    .c-header-section-nav {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+        align-items: stretch;
+        gap: 5px;
+        overflow: visible;
+    }
+
+    .c-header-section-nav a {
+        min-width: 0;
+        min-height: 40px;
+        padding: 5px 8px;
+        font-size: clamp(10px, 1.7vw, 13px);
+        line-height: 1.25;
+        text-align: center;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 520px) {
+    .c-header-section-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Keep the citizen menu at the far left while the section navigation stays centered. */
+.top-bar {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+.c-header-brand {
+    display: flex;
+    grid-column: 1;
+    grid-row: 1;
+    align-items: center;
+    justify-self: start;
+    gap: 12px;
+    min-width: 0;
+}
+.c-header-brand .c-header-logo {
+    grid-column: auto;
+}
+.c-header-section-nav,
+.c-header-page-spacer {
+    grid-column: 2;
+    grid-row: 1;
+}
+.c-header-section-nav {
+    justify-self: center;
+}
+.top-bar .citizen-menu-button {
+    flex-shrink: 0;
+    min-width: 42px;
+    min-height: 42px;
+    padding: 7px 10px;
+}
+.top-bar .citizen-menu-button i {
+    font-size: 23px;
+}
+@media (max-width: 900px) {
+    .top-bar {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .c-header-brand {
+        grid-column: 1;
+        grid-row: 1;
+    }
+    .c-header-section-nav,
+    .c-header-page-spacer {
+        grid-column: 1;
+        grid-row: 2;
+    }
+    .c-header-section-nav {
+        justify-self: stretch;
+    }
+}
+@media (max-width: 480px) {
+    .c-header-brand {
+        gap: 9px;
+    }
+    .top-bar .citizen-menu-button {
+        min-width: 40px;
+        min-height: 40px;
+    }
+}
+
+.c-header-section-nav {
+    display: block !important;
+    position: relative;
+    width: clamp(270px, 42vw, 460px);
+    max-width: calc(100vw - 250px);
+    min-width: 0;
+    height: 52px;
+    padding: 0;
+    overflow: hidden;
+    justify-self: center;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+.c-header-section-track {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: max-content;
+    height: 100%;
+    will-change: transform;
+}
+.c-header-section-nav.is-ready .c-header-section-track {
+    transition: transform .42s cubic-bezier(.22, .61, .36, 1);
+}
+.c-header-section-nav a {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 10px;
+    white-space: nowrap;
+    transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.c-header-section-nav a.active {
+    background: #1d4ed8;
+    color: #fff;
+    box-shadow: 0 3px 8px rgba(29, 78, 216, .18);
+}
+@media (max-width: 900px) {
+    .c-header-section-nav {
+        grid-column: 1;
+        grid-row: 2;
+        width: min(460px, 100%);
+        max-width: calc(100vw - 28px);
+        height: 48px;
+        margin-inline: auto;
+    }
+}
+@media (max-width: 480px) {
+    .c-header-section-nav a {
+        min-height: 38px;
+        padding: 0 11px;
+        font-size: 12px;
+    }
+}
+
+</style>
+        <link rel="stylesheet" href="http://localhost/css/citizen/citizen-theme.css">
+    <link rel="stylesheet" href="http://localhost/css/theme.css?v=1796269052">
+<link rel="stylesheet" href="http://localhost/css/form-layout.css?v=1794971906">
+<script nonce="q1OxpuZL3G3hsK38DsVJk1gg9JuJoH/rC0kKWe7Fuc0=" src="http://localhost/js/appearance.js?v=1794971906" defer></script>
+<link rel="stylesheet" href="http://localhost/css/pagination.css?v=1794061109">
+<script nonce="q1OxpuZL3G3hsK38DsVJk1gg9JuJoH/rC0kKWe7Fuc0=" src="http://localhost/js/pagination.js?v=1794061109" defer></script>
+<script nonce="q1OxpuZL3G3hsK38DsVJk1gg9JuJoH/rC0kKWe7Fuc0=" src="http://localhost/js/input-autocomplete.js"></script>
+<script nonce="q1OxpuZL3G3hsK38DsVJk1gg9JuJoH/rC0kKWe7Fuc0=" type="application/json" data-input-capitalization>{"title":["Citizen_FName","Citizen_MName","Citizen_LName","first_name","middle_name","last_name","family_name","address","referred_by","supplier"],"words":["name","title","batch_title","description","details","comments","notes","requests_for","location","venue","diagnosis","medicine_name","vaccine_name","treatment_given","medication_given","self_medication","maintenance_schedule"],"preserve_words":["mg","mcg","\u00b5g","g","kg","ml","mL","L","mm","cm","mmol","mmHg","bpm","pH","mEq","IU"]}</script>
+<script nonce="q1OxpuZL3G3hsK38DsVJk1gg9JuJoH/rC0kKWe7Fuc0=" src="http://localhost/js/input-capitalization.js?v=1795056283" defer></script>
+<link rel="stylesheet" href="http://localhost/css/action-controls.css">
+<script nonce="q1OxpuZL3G3hsK38DsVJk1gg9JuJoH/rC0kKWe7Fuc0=" src="http://localhost/js/button-actions.js?v=1795919305" defer></script>
+    <meta name="medical-terminology-search-url" content="http://localhost/medical-terminology/search">
+<meta name="csrf-token" content="hT0NnZs5nQpvKxcd842lJoHzpc1UyCdnNoM40T9T">
+<link rel="stylesheet" href="http://localhost/css/bhw/medical-autocomplete.css?v=1794061109">
+<script nonce="q1OxpuZL3G3hsK38DsVJk1gg9JuJoH/rC0kKWe7Fuc0=" src="http://localhost/js/medical-autocomplete.js?v=1794629070" defer></script>
+    <link rel="stylesheet" href="http://localhost/css/typography.css?v=1796269052">
+        <link rel="stylesheet" href="http://localhost/css/sidebar-scroll.css?v=1794629070">
+    <link rel="stylesheet" href="http://localhost/css/citizen/page-layout.css?v=1796269052">
+</head>
+<body data-appearance-role="citizen" class="theme-dark font-xl" data-font="xl">
+<link rel="stylesheet" href="http://localhost/css/global-loader.css?v=1795566236">
+<div id="global-loader" class="active gl-boot" role="status" aria-live="polite">
+    <div class="logo-spinner-wrapper">
+        <div class="spinner-ring-blue"></div>
+        <div class="spinner-ring-white"></div>
+        <img src="http://localhost/images/barangay-amuyong.png" alt="" class="spinner-logo">
+    </div>
+    <span class="loader-status-text">Loading...</span>
+</div>
+<script nonce="q1OxpuZL3G3hsK38DsVJk1gg9JuJoH/rC0kKWe7Fuc0=" src="http://localhost/js/global-loader.js?v=1795566236"></script>
+    
+    <div class="dashboard">
+        <!-- SIDEBAR -->
+<div class="sidebar" id="citizenSidebar" role="navigation" aria-label="Citizen navigation" aria-hidden="true" tabindex="0">
+    <div class="top sidebar-header">
+        <a class="sidebar-brand" href="http://localhost/citizen/dashboard" aria-label="BHEAMS home">
+            <img src="http://localhost/images/barangay-amuyong.png" alt="">
+            <span>BHEAMS</span>
+        </a>
+        <button type="button" class="topbutton sidebar-toggle" id="citizenMenuClose" aria-label="Close navigation menu" aria-expanded="false">
+            <i class="bx bx-chevron-left" aria-hidden="true"></i>
+        </button>
+    </div>
+    <div class="sidebar-nav" tabindex="0" aria-label="Navigation links">
+    <ul>
+        <!-- Dashboard announcement section -->
+        <li>
+            <a href="http://localhost/citizen/dashboard#announcements" class="" >
+                <svg class="citizen-announcement-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M3 10v4h4l5 4V6l-5 4H3Z"></path>
+                    <path d="M16 9a5 5 0 0 1 0 6"></path>
+                    <path d="M18 5a9 9 0 0 1 0 14"></path>
+                    <path d="m7 14 1.5 6H5l-1.5-6"></path>
+                </svg>
+                <span class="nav-item">Announcement</span>
+            </a>
+        </li>
+        <li>
+            <a href="http://localhost/citizen/dashboard#citizen-card">
+                <i class="bx bx-id-card" aria-hidden="true"></i>
+                <span class="nav-item">Healthcard</span>
+            </a>
+        </li>
+        <li>
+            <a href="http://localhost/citizen/dashboard#health-information">
+                <i class="bx bx-heart" aria-hidden="true"></i>
+                <span class="nav-item">Health Information</span>
+            </a>
+        </li>
+        <li>
+            <a href="http://localhost/citizen/dashboard#referral-information">
+                <i class="bx bx-share-alt" aria-hidden="true"></i>
+                <span class="nav-item">Referral</span>
+            </a>
+        </li>
+    </ul>
+    </div>
+    <div class="sidebar-bottom" style="margin-top: auto; border-top: 1px solid rgba(255,255,255,0.1);">
+        <ul style="list-style: none; padding: 0; margin: 0;">
+            <li>
+                <a href="http://localhost/citizen/settings" class=" active "  aria-current="page" >
+                    <i class="bx bx-cog" aria-hidden="true"></i>
+                    <span class="nav-item">Settings</span>
+                </a>
+            </li>
+        </ul>
+        <div class="sidebar-account">
+    <span class="sidebar-avatar" aria-hidden="true">
+        <i class="bx bx-user"></i>
+    </span>
+    <span class="sidebar-account-copy">
+        <span class="sidebar-account-name">Citizen Theme Test</span>
+        <span class="sidebar-account-role">Citizen User</span>
+    </span>
+    <form method="POST" action="http://localhost/logout" class="logout-form sidebar-account-logout" data-no-loader="true">
+        <input type="hidden" name="_token" value="hT0NnZs5nQpvKxcd842lJoHzpc1UyCdnNoM40T9T" autocomplete="off">        <button type="submit" aria-label="Log out" title="Log out">
+            <i class="bx bx-log-out" aria-hidden="true"></i>
+        </button>
+    </form>
+</div>
+    </div>
+</div>
+<div class="sidebar-backdrop" id="citizenSidebarBackdrop" aria-hidden="true">
+</div>
+<!-- MAIN -->
+<div class="main-content">
+    <div class="top-bar">
+        <div class="c-header-brand">
+            <button type="button" class="citizen-menu-button" id="citizenMenuOpen" aria-expanded="false" aria-label="Open citizen navigation menu">
+                <i class="bx bx-menu" aria-hidden="true"></i>
+                <span>Menu</span>
+            </button>
+            <a class="c-header-logo" href="http://localhost/citizen/dashboard" aria-label="Citizen dashboard">
+                <img src="http://localhost/images/barangay-amuyong.png" alt="Barangay Amuyong logo">
+            </a>
+        </div>
+        
+
+                    <div class="c-header-page-spacer" aria-hidden="true"></div>
+        
+    </div>
+    <main class="citizen-settings">
+
+    
+    <header class="cs-head">
+        <div>
+            <h1>My Settings</h1>
+
+            <p>
+                Manage your photo, accessibility, account security, and email verification.
+            </p>
+        </div>
+
+        <a
+            class="cs-back"
+            href="http://localhost/citizen/dashboard"
+        >
+            <i class="bx bx-arrow-back"></i>
+            &nbsp; Return to Homepage
+        </a>
+    </header>
+
+    
+            <div class="cs-alert cs-success" role="status">
+            Preferences updated successfully.
+        </div>
+    
+    
+    
+    
+    
+    
+    <section class="cs-card">
+        <h2><i class="bx bx-image"></i> My Photo</h2>
+        <div class="cs-body">
+                            <p class="cs-hint">No citizen record is linked to your account. Please contact your barangay health worker.</p>
+                    </div>
+    </section>
+
+    
+    <section class="cs-card">
+        <h2>
+            <i class="bx bx-universal-access"></i>
+            Appearance &amp; Accessibility
+        </h2>
+
+        <div class="cs-body">
+            <form
+                data-appearance-form
+                action="http://localhost/settings/preferences"
+                method="POST"
+            >
+                <input type="hidden" name="_token" value="hT0NnZs5nQpvKxcd842lJoHzpc1UyCdnNoM40T9T" autocomplete="off">                <input type="hidden" name="_method" value="PUT">
+                <div class="cs-field">
+                    <label for="theme">Appearance theme</label>
+
+                    <select name="theme" id="theme">
+                        <option
+                            value="light"
+                                                    >
+                            Light mode
+                        </option>
+
+                        <option
+                            value="dark"
+                            selected                        >
+                            Dark mode
+                        </option>
+                    </select>
+
+                    <p class="cs-hint">
+                        Choose the display theme that is easiest for you to read.
+                    </p>
+                </div>
+
+                <div class="cs-field">
+                    <label for="font_size">Text size</label>
+
+                    <select name="font_size" id="font_size">
+                        <option
+                            value="normal"
+                                                    >
+                            Small
+                        </option>
+
+                        <option
+                            value="large"
+                                                    >
+                            Medium
+                        </option>
+
+                        <option
+                            value="xl"
+                            selected                        >
+                            Large
+                        </option>
+                    </select>
+
+                    <p class="cs-hint">
+                        Choose a text size that is comfortable to read.
+                    </p>
+                </div>
+
+                <p class="cs-hint" data-appearance-status role="status" aria-live="polite">Your saved preferences are applied.</p>
+                <button class="cs-submit appearance-cancel" type="reset">Cancel Preview</button>
+                <button class="cs-submit" type="submit">
+                    Save Preferences
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <style nonce="q1OxpuZL3G3hsK38DsVJk1gg9JuJoH/rC0kKWe7Fuc0=">
+    .push-notification-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 20px 24px;
+        margin-bottom: 24px;
+        border: 1px solid #dbe3ef;
+        border-radius: 12px;
+        background: #fff;
+        color: #172033;
+    }
+
+    .push-notification-card h2 {
+        margin: 0 0 6px;
+        font-size: 18px;
+    }
+
+    .push-notification-card p {
+        margin: 0;
+        color: #64748b;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .push-notification-controls {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .push-notification-controls button {
+        min-height: 40px;
+        padding: 9px 14px;
+        border: 1px solid #1d4ed8;
+        border-radius: 7px;
+        background: #1d4ed8;
+        color: #fff;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .push-notification-controls button:disabled {
+        cursor: not-allowed;
+        opacity: .6;
+    }
+
+    .push-notification-card [data-push-status] {
+        max-width: 280px;
+    }
+
+    .push-device-section {
+        margin: -8px 0 24px;
+        padding: 18px 24px;
+        border: 1px solid #dbe3ef;
+        border-radius: 12px;
+        background: #fff;
+        color: #172033;
+    }
+
+    .push-device-section h3 {
+        margin: 0 0 8px;
+        font-size: 16px;
+    }
+
+    .push-device-list {
+        list-style: none;
+        margin: 12px 0 0;
+        padding: 0;
+    }
+
+    .push-device-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 0;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    .push-device-name {
+        margin: 0 0 4px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .push-device-meta {
+        color: #64748b;
+        font-size: 13px;
+    }
+
+    .push-device-current {
+        display: inline-block;
+        margin-left: 8px;
+        color: #047857;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .push-device-remove {
+        min-height: 36px;
+        padding: 7px 12px;
+        border: 1px solid #b91c1c;
+        border-radius: 7px;
+        background: #fff;
+        color: #b91c1c;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .push-device-remove:disabled {
+        cursor: not-allowed;
+        opacity: .6;
+    }
+
+    body.theme-dark .push-notification-card {
+        border-color: #3b4658;
+        background: #1e293b;
+        color: #f8fafc;
+    }
+
+    body.theme-dark .push-notification-card p {
+        color: #cbd5e1;
+    }
+
+    body.theme-dark .push-device-section {
+        border-color: #3b4658;
+        background: #1e293b;
+        color: #f8fafc;
+    }
+
+    body.theme-dark .push-device-row {
+        border-color: #3b4658;
+    }
+
+    body.theme-dark .push-device-meta {
+        color: #cbd5e1;
+    }
+
+    body.theme-dark .push-device-remove {
+        background: #1e293b;
+    }
+
+    @media (max-width: 600px) {
+        .push-notification-card,
+        .push-notification-controls {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+        .push-notification-card {
+            padding: 18px;
+        }
+
+        .push-device-section {
+            padding: 16px 18px;
+        }
+
+        .push-device-row {
+            align-items: flex-start;
+        }
+
+        .push-notification-card [data-push-status] {
+            max-width: none;
+        }
+    }
+</style>
+
+<section
+    class="push-notification-card"
+    data-push-settings
+    data-public-key=""
+    data-devices-url="http://localhost/push-subscriptions"
+    data-subscribe-url="http://localhost/push-subscriptions"
+    data-unsubscribe-url="http://localhost/push-subscriptions"
+    data-revoke-url="http://localhost/push-subscriptions"
+    aria-labelledby="pushNotificationTitle"
+>
+    <div>
+        <h2 id="pushNotificationTitle">Browser Notifications</h2>
+        <p>Get an alert when a new barangay health announcement is posted.</p>
+    </div>
+    <div class="push-notification-controls">
+        <p data-push-status role="status" aria-live="polite">Checking this device…</p>
+        <button type="button" data-push-toggle disabled>Loading</button>
+    </div>
+    <form data-push-csrf hidden><input type="hidden" name="_token" value="hT0NnZs5nQpvKxcd842lJoHzpc1UyCdnNoM40T9T" autocomplete="off"></form>
+</section>
+
+<section class="push-device-section" aria-labelledby="pushDeviceTitle">
+    <h3 id="pushDeviceTitle">My Devices</h3>
+    <p data-push-device-status role="status" aria-live="polite">Loading registered devices…</p>
+    <ul class="push-device-list" data-push-device-list></ul>
+</section>
+
+<script nonce="q1OxpuZL3G3hsK38DsVJk1gg9JuJoH/rC0kKWe7Fuc0=" src="http://localhost/js/push-notification-settings.js?v=1795919305" defer></script>
+
+    
+    <section class="cs-card">
+        <h2>
+            <i class="bx bx-lock-alt"></i>
+            Change Password
+        </h2>
+
+        <div class="cs-body">
+            <form
+                action="http://localhost/settings/password"
+                method="POST"
+            >
+                <input type="hidden" name="_token" value="hT0NnZs5nQpvKxcd842lJoHzpc1UyCdnNoM40T9T" autocomplete="off">                <input type="hidden" name="_method" value="PUT">
+                <div class="cs-field">
+                    <label for="current_password">
+                        Current password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="current_password"
+                        name="current_password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <div class="cs-field">
+                    <label for="password">New password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <p class="cs-hint">
+                        Use at least 8 characters.
+                    </p>
+                </div>
+
+                <div class="cs-field">
+                    <label for="password_confirmation">
+                        Confirm new password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password_confirmation"
+                        name="password_confirmation"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+
+                <button class="cs-submit" type="submit">
+                    Update Password
+                </button>
+            </form>
+        </div>
+    </section>
+
+    
+    <section class="cs-card">
+        <h2>
+            <i class="bx bx-envelope"></i>
+            Email Account Verification
+        </h2>
+
+        <div class="cs-body">
+            <div class="cs-security">
+                <div>
+                    <strong style="font-size: 17px">
+                        citizen-4@example.test
+                    </strong>
+
+                    <p class="cs-hint">
+                        Verify that you own this email address to help protect
+                        your account.
+                    </p>
+                </div>
+
+                <span
+                    class="cs-status pending"
+                >
+                    Not verified
+                </span>
+            </div>
+
+                            <form
+                    action="http://localhost/email/verification-notification"
+                    method="POST"
+                    style="margin-top: 20px"
+                >
+                    <input type="hidden" name="_token" value="hT0NnZs5nQpvKxcd842lJoHzpc1UyCdnNoM40T9T" autocomplete="off">
+                    <button class="cs-submit" type="submit">
+                        Send Verification Email
+                    </button>
+                </form>
+            
+            <p class="cs-hint" style="margin-top: 16px">
+                This link verifies your email address. Every sign-in also requires
+                email confirmation and a 6-digit code.
+            </p>
+        </div>
+    </section>
+
+</main>
+
+<script nonce="q1OxpuZL3G3hsK38DsVJk1gg9JuJoH/rC0kKWe7Fuc0=" src="http://localhost/js/citizen-photo-settings.js"></script>
+</div>
+</div>
+
+<style nonce="q1OxpuZL3G3hsK38DsVJk1gg9JuJoH/rC0kKWe7Fuc0=">
+    .app-confirm-modal {
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        max-height: none;
+        margin: 0;
+        padding: 20px;
+        box-sizing: border-box;
+        border: 0;
+        overflow: auto;
+        background: transparent;
+        color: inherit;
+    }
+
+    .app-confirm-modal[open] {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .app-confirm-modal::backdrop {
+        background: rgba(15, 23, 42, .55);
+        backdrop-filter: blur(3px);
+    }
+
+    .app-confirm-dialog {
+        width: min(400px, 100%);
+        padding: 24px;
+        border-radius: 12px;
+        background: #fff;
+        color: #1e293b;
+        box-shadow: 0 20px 50px rgba(15, 23, 42, .25);
+    }
+
+    .app-confirm-dialog h2 {
+        margin: 0 0 8px;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .app-confirm-dialog p {
+        margin: 0;
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .app-confirm-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .app-confirm-actions button {
+        border: 0;
+        border-radius: 7px;
+        padding: 9px 14px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .app-confirm-cancel {
+        background: #e2e8f0;
+        color: #334155;
+    }
+
+    .app-confirm-submit {
+        background: #dc2626;
+        color: #fff;
+    }
+</style>
+
+<dialog id="appConfirmModal" class="app-confirm-modal" aria-labelledby="appConfirmTitle">
+    <div class="app-confirm-dialog">
+        <h2 id="appConfirmTitle">Please confirm</h2>
+        <p id="appConfirmMessage"></p>
+        <div class="app-confirm-actions">
+            <button type="button" class="app-confirm-cancel" data-ui-action="secondary">Cancel</button>
+            <button type="button" class="app-confirm-submit" data-ui-action="danger">Confirm</button>
+        </div>
+    </div>
+</dialog>
+
+<script nonce="q1OxpuZL3G3hsK38DsVJk1gg9JuJoH/rC0kKWe7Fuc0=" src="http://localhost/js/templates/partials/logout-modal-inline-1.js?v=1794629070"></script>
+    <div id="session-timeout-modal" data-session-lifetime="120" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); z-index: 99999; justify-content: center; align-items: center; backdrop-filter: blur(3px);">
+        <div style="background: white; padding: 30px; border-radius: 12px; width: 400px; max-width: 90%; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+            <div style="font-size: 40px; margin-bottom: 10px;">⏰</div>
+            <h2 style="font-size: 20px; font-weight: 700; color: #111827; margin-bottom: 10px;">Session Expired</h2>
+            <p style="font-size: 14px; color: #6b7280; margin-bottom: 20px;">Your session has timed out due to inactivity or expiration. Please log back in to continue.</p>
+            <a href="http://localhost/login" style="display: block; width: 100%; padding: 12px; background: #2563eb; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 14px; box-sizing: border-box;">Log Back In</a>
+        </div>
+    </div>
+<!-- Citizen navigation menu --><script nonce="q1OxpuZL3G3hsK38DsVJk1gg9JuJoH/rC0kKWe7Fuc0=" src="http://localhost/js/templates/citizen-inline-1.js?v=1794629070"></script><script nonce="q1OxpuZL3G3hsK38DsVJk1gg9JuJoH/rC0kKWe7Fuc0=" src="http://localhost/js/templates/session-timeout.js?v=1794629070"></script>
+<script nonce="q1OxpuZL3G3hsK38DsVJk1gg9JuJoH/rC0kKWe7Fuc0=" src="http://localhost/js/password-toggle.js?v=1796288757"></script>
+</body>
+</html>

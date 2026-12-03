@@ -19,8 +19,15 @@ class SupplyStockMovementTest extends TestCase
         $this->withoutMiddleware([TrackPageViews::class, SystemMaintenance::class]);
         Schema::create('supplies', function (Blueprint $table) {
             $table->id();
+            $table->string('dosage_form')->nullable(); $table->string('strength')->nullable();
             $table->string('name');
             $table->string('category');
+            $table->string('item_number')->nullable();
+            $table->string('serial_number')->nullable();
+            $table->string('unit')->nullable();
+            $table->string('supplier')->nullable();
+            $table->text('description')->nullable();
+            $table->integer('min_stock')->default(5);
             $table->integer('quantity');
             $table->date('expiration_date')->nullable();
             $table->string('status')->default('Available');
@@ -111,6 +118,102 @@ class SupplyStockMovementTest extends TestCase
         $this->assertDatabaseCount('supply_logs', 0);
     }
 
+    public function test_catalog_allows_different_forms_and_strengths_but_rejects_the_same_variant(): void
+    {
+        $base = ['name' => 'Paracetamol', 'category' => 'Medicine', 'min_stock' => 5];
+        foreach ([['Tablet', '500 mg'], ['Tablet', '250 mg'], ['Suspension', '250 mg/5 mL']] as [$form, $strength]) {
+            $this->postJson('/supplies/store', $base + ['dosage_form' => $form, 'strength' => $strength])
+                ->assertRedirect(route('supplies.index'))->assertSessionHasNoErrors();
+        }
+        $this->postJson('/supplies/store', $base + ['dosage_form' => 'Tablet', 'strength' => '500mg'])
+            ->assertUnprocessable()->assertJsonValidationErrors('name');
+        $this->assertDatabaseCount('supplies', 3);
+        $this->assertSame(0, (int) Supply::sum('quantity'));
+        $this->assertDatabaseHas('supplies', ['dosage_form' => 'Suspension', 'strength' => '250 mg/5 mL']);
+    }
+
+    public function test_non_medicine_catalog_keeps_form_and_strength_optional_and_saves_notes(): void
+    {
+        $this->postJson('/supplies/store', [
+            'name' => 'Gauze', 'category' => 'Medical Supplies', 'min_stock' => 2, 'description' => 'Sterile packs',
+        ])->assertRedirect()->assertSessionHasNoErrors();
+        $this->assertDatabaseHas('supplies', ['name' => 'Gauze', 'dosage_form' => null, 'strength' => null, 'description' => 'Sterile Packs']);
+    }
+
+    public function test_deposit_targets_the_selected_variant_and_inherits_its_details(): void
+    {
+        $tablet = $this->stock(0, ['name' => 'Paracetamol', 'dosage_form' => 'Tablet', 'strength' => '500 mg']);
+        $liquid = $this->stock(8, ['name' => 'Paracetamol', 'dosage_form' => 'Suspension', 'strength' => '250 mg/5 mL']);
+        $this->post('/supplies/deposit', [
+            'supply_id' => $tablet->id, 'dosage_form' => 'Suspension', 'strength' => 'ignored',
+            'packs' => [['quantity' => 12, 'unit' => 'tablets', 'expiration_date' => '2028-01-01']],
+        ])->assertRedirect()->assertSessionHasNoErrors();
+        $this->assertDatabaseHas('supplies', ['name' => 'Paracetamol', 'dosage_form' => 'Tablet', 'strength' => '500 mg', 'quantity' => 12, 'unit' => 'tablets']);
+        $this->assertSame(8, $liquid->fresh()->quantity);
+        $this->assertDatabaseCount('supply_logs', 1);
+    }
+
+    public function test_ambiguous_name_only_deposits_and_withdrawals_require_a_variant(): void
+    {
+        $this->stock(5, ['dosage_form' => 'Tablet', 'strength' => '500 mg']);
+        $this->stock(8, ['dosage_form' => 'Syrup', 'strength' => '250 mg/5 mL']);
+        $this->postJson('/supplies/deposit', [
+            'name' => 'Test item', 'packs' => [['quantity' => 4, 'expiration_date' => '2028-01-01']],
+        ])->assertUnprocessable()->assertJsonValidationErrors('supply_id');
+        $this->postJson('/supplies/item/withdraw', ['name' => 'Test item', 'quantity' => 4])
+            ->assertUnprocessable()->assertJsonValidationErrors('supply_id');
+        $this->assertSame(13, (int) Supply::sum('quantity'));
+        $this->assertDatabaseCount('supply_logs', 0);
+    }
+
+    public function test_withdrawing_a_variant_does_not_consume_other_forms_strengths_or_legacy_stock(): void
+    {
+        $tablet = $this->stock(5, ['dosage_form' => 'Tablet', 'strength' => '500 mg']);
+        $otherStrength = $this->stock(9, ['dosage_form' => 'Tablet', 'strength' => '250 mg']);
+        $liquid = $this->stock(7, ['dosage_form' => 'Syrup', 'strength' => '500 mg']);
+        $legacy = $this->stock(12);
+        $this->postJson('/supplies/item/withdraw', ['supply_id' => $tablet->id, 'quantity' => 6])
+            ->assertUnprocessable()->assertJsonValidationErrors('quantity');
+        $this->post('/supplies/item/withdraw', ['supply_id' => $tablet->id, 'quantity' => 3])
+            ->assertRedirect()->assertSessionHasNoErrors();
+        $this->assertSame(2, $tablet->fresh()->quantity);
+        $this->assertSame(9, $otherStrength->fresh()->quantity);
+        $this->assertSame(7, $liquid->fresh()->quantity);
+        $this->assertSame(12, $legacy->fresh()->quantity);
+    }
+
+    public function test_deposit_rolls_back_when_the_log_cannot_be_saved(): void
+    {
+        $catalog = $this->stock(0);
+        Schema::drop('supply_logs');
+        $this->postJson('/supplies/deposit', [
+            'supply_id' => $catalog->id, 'packs' => [['quantity' => 4, 'expiration_date' => '2028-01-01']],
+        ])->assertServerError();
+        $this->assertDatabaseCount('supplies', 1);
+    }
+
+    public function test_bhw_and_admin_inventory_render_separate_variants_and_catalog_fields(): void
+    {
+        Schema::create('system_settings', function (Blueprint $table) {
+            $table->id(); $table->string('key'); $table->text('value')->nullable();
+        });
+        Schema::create('categories', function (Blueprint $table) {
+            $table->id(); $table->string('name'); $table->timestamps(); $table->softDeletes();
+        });
+        $tablet = $this->stock(10, ['name' => 'Paracetamol', 'dosage_form' => 'Tablet', 'strength' => '500 mg']);
+        $liquid = $this->stock(3, ['name' => 'Paracetamol', 'dosage_form' => 'Suspension', 'strength' => '250 mg/5 mL']);
+        foreach (['bhw' => 'supplies.index', 'admin' => 'admin.supplies'] as $role => $route) {
+            $user = $this->worker(true); $user->role = $role;
+            $this->actingAs($user)->get(route($route))->assertOk()
+                ->assertSee($tablet->display_name)->assertSee($liquid->display_name)
+                ->assertSee('data-supply-id="'.$tablet->id.'"', false)
+                ->assertSee('data-supply-id="'.$liquid->id.'"', false);
+        }
+        $this->actingAs($this->worker(true))->get(route('supplies.create'))->assertOk()
+            ->assertSee('name="dosage_form"', false)->assertSee('name="strength"', false)
+            ->assertSee('Syrup')->assertSee('Capsule');
+    }
+
     private function stock(int $quantity, array $extra = []): Supply
     {
         return Supply::create($extra + ['name' => 'Test item', 'category' => 'Medicine', 'quantity' => $quantity]);
@@ -124,6 +227,11 @@ class SupplyStockMovementTest extends TestCase
             public function hasWriteAccess(string $feature): bool
             {
                 return $this->canWrite;
+            }
+
+            public function hasReadAccess($feature)
+            {
+                return true;
             }
         };
         $user->forceFill(['id' => 1, 'role' => 'bhw', 'must_change_password' => false]);

@@ -14,7 +14,7 @@
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.7a8.3 8.3 0 1 0 0 16.6 8.3 8.3 0 0 0 0-16.6Zm3.7 6.1-4.2 4.7a.9.9 0 0 1-1.3.1L6.4 11a.9.9 0 1 1 1.2-1.3l1.2 1.1 3.6-4a.9.9 0 0 1 1.3 1.2Z"/></svg>
                 <span>{{ session('success') }}</span>
             </div>
-            <button type="button" class="family-alert-close" aria-label="Dismiss notification" onclick="document.getElementById('familyPageAlert').remove()" data-ui-action="secondary">&times;</button>
+            <button type="button" class="family-alert-close" aria-label="Dismiss notification" data-csp-action="dismissFamilyAlert" data-ui-action="secondary">&times;</button>
         </div>
     @endif
     @if(session('error'))
@@ -36,7 +36,7 @@
             <p>Manage barangay family records, citizen associations, and purok subgroup assignments.</p>
         </div>
         @if(auth()->user()->hasWriteAccess('family'))
-        <button type="button" class="btn btn-primary" onclick="openFamilyRegistrationModal()" data-ui-action="primary">+ Add Family</button>
+        <button type="button" class="btn btn-primary" data-csp-action="openFamilyRegistrationModal" data-ui-action="primary">+ Add Family</button>
         @endif
     </header>
 
@@ -73,7 +73,7 @@
             <input type="search" name="search" value="{{ $search }}" id="familySearchInput" class="form-control" placeholder="Search citizen name to find their family" autocomplete="off">
         </label>
         <label class="family-field"><span>Purok / subgroup</span>
-            <select name="subgroup_id" class="form-control" onchange="this.form.requestSubmit()">
+            <select name="subgroup_id" class="form-control" data-csp-action="requestSubmitForm" data-csp-event="change">
                 <option value="">All assigned subgroups</option>
                 @foreach($puroks as $purok)
                 <optgroup label="{{ $purok->name }}">
@@ -96,7 +96,7 @@
                 <h3 id="familyRegistrationTitle">Add Family</h3>
                 <p class="family-registration-modal-subtitle">Select the family head, then add members.</p>
             </div>
-            <button type="button" class="modal-close-button" onclick="closeFamilyRegistrationModal()" aria-label="Close family registration" data-ui-action="secondary">&times;</button>
+            <button type="button" class="modal-close-button" data-csp-action="closeFamilyRegistrationModal" aria-label="Close family registration" data-ui-action="secondary">&times;</button>
         </div>
         <div class="modal-body">
         <form action="{{ route('bhw.families.store') }}" method="POST" id="registerFamilyForm">
@@ -140,7 +140,7 @@
             <button type="submit" form="registerFamilyForm" class="btn btn-primary create-family-button" data-ui-action="primary">
                 Save
             </button>
-            <button type="button" class="btn btn-secondary" onclick="closeFamilyRegistrationModal()" data-ui-action="secondary">Cancel</button>
+            <button type="button" class="btn btn-secondary" data-csp-action="closeFamilyRegistrationModal" data-ui-action="secondary">Cancel</button>
         </div>
     </dialog>
     @endif
@@ -189,12 +189,12 @@
                         <td class="family-actions-cell">
                             <div class="family-actions">
                                 @if(auth()->user()->hasWriteAccess('family'))
-                                <button type="button" class="btn-sm" data-family='{!! json_encode($fam) !!}' onclick="openFamilyModal(this)" data-ui-action="secondary">
+                                <button type="button" class="btn-sm" data-family="{{ json_encode($fam) }}" data-csp-action="openFamilyModal" data-ui-action="secondary">
                                     <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.8 4.2 15.8 8.2M4 16l3.6-.8 8.9-8.9a1.8 1.8 0 0 0-2.6-2.6L5 12.6 4 16Z"/></svg>
                                     Manage / Edit
                                 </button>
                                 @else
-                                <button type="button" class="btn-sm" data-family='{!! json_encode($fam) !!}' onclick="openFamilyModal(this)" data-ui-action="secondary">
+                                <button type="button" class="btn-sm" data-family="{{ json_encode($fam) }}" data-csp-action="openFamilyModal" data-ui-action="secondary">
                                     <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10s2.8-5 8-5 8 5 8 5-2.8 5-8 5-8-5-8-5Z"/><circle cx="10" cy="10" r="2"/></svg>
                                     View
                                 </button>
@@ -228,7 +228,7 @@
                 <p>Household details &amp; member directory</p>
             </div>
         </div>
-        <button type="button" class="modal-close-button" onclick="closeFamilyModal()" aria-label="Close family details" data-ui-action="secondary">&times;</button>
+        <button type="button" class="modal-close-button" data-csp-action="closeFamilyModal" aria-label="Close family details" data-ui-action="secondary">&times;</button>
     </div>
 
     <div class="modal-body family-management-body">
@@ -246,7 +246,7 @@
                     <span>Purok &amp; Subgroup</span>
                     <span class="family-select-trigger">
                         <input type="hidden" name="subgroup_id" id="modalSubgroupId" required>
-                        <input type="text" id="modalSubgroupDisplay" class="form-control" placeholder="-- Select Purok / Subgroup --" readonly onclick="openSubgroupPicker('modal')" required aria-label="Select Purok or subgroup">
+                        <input type="text" id="modalSubgroupDisplay" class="form-control" placeholder="-- Select Purok / Subgroup --" readonly data-csp-action="openSubgroupPicker" data-csp-arg="modal" required aria-label="Select Purok or subgroup">
                         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg>
                     </span>
                 </label>
@@ -270,7 +270,7 @@
                     <label class="family-field member-select-field">
                         <span class="visually-hidden">Selected unassigned citizen</span>
                         <span class="family-select-trigger">
-                            <input type="text" id="selectedCitizenDisplay" class="form-control" placeholder="-- Select Unassigned Citizen --" readonly onclick="openCitizenPicker()" aria-label="Select unassigned citizen">
+                            <input type="text" id="selectedCitizenDisplay" class="form-control" placeholder="-- Select Unassigned Citizen --" readonly data-csp-action="openCitizenPicker" aria-label="Select unassigned citizen">
                             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg>
                         </span>
                     </label>
@@ -316,7 +316,7 @@
             <button type="submit" class="btn btn-danger" data-ui-action="danger">Archive family</button>
         </form>
         @endif
-        <button type="button" class="btn btn-secondary" onclick="closeFamilyModal()" data-ui-action="secondary">Close</button>
+        <button type="button" class="btn btn-secondary" data-csp-action="closeFamilyModal" data-ui-action="secondary">Close</button>
     </div>
 </dialog>
 
@@ -324,10 +324,10 @@
 <dialog id="citizenPickerModal" class="family-modal" style="max-width: 600px;">
     <div class="modal-header">
         <h3 style="margin: 0;">Select Unassigned Citizen</h3>
-        <button type="button" onclick="closeCitizenPicker()" style="background: none; border: none; font-size: 20px; cursor: pointer; color: #7f8c8d;" data-ui-action="secondary">&times;</button>
+        <button type="button" data-csp-action="closeCitizenPicker" style="background: none; border: none; font-size: 20px; cursor: pointer; color: #7f8c8d;" data-ui-action="secondary">&times;</button>
     </div>
     <div class="modal-body">
-        <input type="text" id="citizenSearch" class="form-control" placeholder="Search by name..." style="width: 100%; margin-bottom: 15px;" oninput="filterCitizens()">
+        <input type="text" id="citizenSearch" class="form-control" placeholder="Search by name..." style="width: 100%; margin-bottom: 15px;" data-csp-action="filterCitizens" data-csp-event="input">
         
         <table>
             <thead>
@@ -343,9 +343,9 @@
         </table>
 
         <div class="pagination-controls">
-            <button type="button" class="btn btn-secondary" id="prevPageBtn" onclick="changeCitizenPage(-1)" data-ui-action="secondary">Previous</button>
+            <button type="button" class="btn btn-secondary" id="prevPageBtn" data-csp-action="changeCitizenPage" data-csp-arg="-1" data-ui-action="secondary">Previous</button>
             <span id="citizenPageInfo" style="font-size: 14px; color: #555;">Page 1 of 1</span>
-            <button type="button" class="btn btn-secondary" id="nextPageBtn" onclick="changeCitizenPage(1)" data-ui-action="secondary">Next</button>
+            <button type="button" class="btn btn-secondary" id="nextPageBtn" data-csp-action="changeCitizenPage" data-csp-arg="1" data-ui-action="secondary">Next</button>
         </div>
     </div>
 </dialog>
@@ -354,26 +354,26 @@
 <dialog id="subgroupPickerModal" class="family-modal subgroup-picker-modal" aria-labelledby="subgroupPickerTitle">
     <div class="modal-header">
         <h3 id="subgroupPickerTitle">Barangay Purok Subgroups</h3>
-        <button type="button" class="modal-close-button" onclick="closeSubgroupPicker()" aria-label="Close purok list" data-ui-action="secondary">&times;</button>
+        <button type="button" class="modal-close-button" data-csp-action="closeSubgroupPicker" aria-label="Close purok list" data-ui-action="secondary">&times;</button>
     </div>
     <div class="modal-body subgroup-picker-body">
         <p id="subgroupPickerDescription" class="subgroup-picker-description">Select a purok to view details or filter family registry records:</p>
-        <input type="text" id="subgroupSearch" class="form-control subgroup-search-input" placeholder="Search purok or subgroup..." oninput="filterSubgroups()" aria-label="Search purok or subgroup">
+        <input type="text" id="subgroupSearch" class="form-control subgroup-search-input" placeholder="Search purok or subgroup..." data-csp-action="filterSubgroups" data-csp-event="input" aria-label="Search purok or subgroup">
         <div id="subgroupPickerList" class="subgroup-picker-list" aria-live="polite"></div>
         <div class="pagination-controls subgroup-pagination" id="subgroupPagination">
-            <button type="button" class="btn btn-secondary" id="prevSubgroupPageBtn" onclick="changeSubgroupPage(-1)" data-ui-action="secondary">Previous</button>
+            <button type="button" class="btn btn-secondary" id="prevSubgroupPageBtn" data-csp-action="changeSubgroupPage" data-csp-arg="-1" data-ui-action="secondary">Previous</button>
             <span id="subgroupPageInfo">Page 1 of 1</span>
-            <button type="button" class="btn btn-secondary" id="nextSubgroupPageBtn" onclick="changeSubgroupPage(1)" data-ui-action="secondary">Next</button>
+            <button type="button" class="btn btn-secondary" id="nextSubgroupPageBtn" data-csp-action="changeSubgroupPage" data-csp-arg="1" data-ui-action="secondary">Next</button>
         </div>
     </div>
     <div class="modal-footer subgroup-picker-footer">
-        <button type="button" class="btn btn-link" id="resetFamilyFilterButton" onclick="resetFamilySubgroupFilter()" data-ui-action="reset">Reset Filter (Show All)</button>
-        <button type="button" class="btn btn-secondary" onclick="closeSubgroupPicker()" data-ui-action="secondary">Close</button>
+        <button type="button" class="btn btn-link" id="resetFamilyFilterButton" data-csp-action="resetFamilySubgroupFilter" data-ui-action="reset">Reset Filter (Show All)</button>
+        <button type="button" class="btn btn-secondary" data-csp-action="closeSubgroupPicker" data-ui-action="secondary">Close</button>
     </div>
 </dialog>
 
 <!-- Modal Controller Script -->
-<script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}">
     // Flatten puroks and subgroups into a clean searchable array for the picker
     const rawPuroks = {{ \Illuminate\Support\Js::from($puroks ?? []) }};
     let flattenedSubgroups = [];
@@ -876,5 +876,5 @@
         closeCitizenPicker();
     }
 </script>
-<script src="{{ asset('js/bhw/families/show-inline-2.js') }}?v={{ filemtime(public_path('js/bhw/families/show-inline-2.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/bhw/families/show-inline-2.js') }}?v={{ filemtime(public_path('js/bhw/families/show-inline-2.js')) }}"></script>
 @endsection

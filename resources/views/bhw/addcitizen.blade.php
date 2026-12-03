@@ -3,9 +3,9 @@
 @section('CSSown')
 
 <link rel="stylesheet" href="{{ asset('css/bhw/addcitizen.css') }}">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css" integrity="sha384-6LFfkTKLRlzFtgx8xsWyBdKGpcMMQTkv+dB7rAbugeJAu1Ym2q1Aji1cjHBG12Xh" crossorigin="anonymous">
 
-<style>
+<style nonce="{{ request()->attributes->get('csp_nonce') }}">
     .photo-crop-modal {
         position: fixed;
         inset: 0;
@@ -345,7 +345,7 @@
     </div>
 </div>
 
-<style>
+<style nonce="{{ request()->attributes->get('csp_nonce') }}">
     .family-picker-modal { display:none; position:fixed; inset:0; z-index:9999; align-items:center; justify-content:center; padding:20px; background:rgba(15,23,42,.55); }
     .family-picker-modal.open { display:flex; }
     .family-picker-box { width:min(760px,100%); max-height:90vh; overflow:auto; padding:24px; border-radius:12px; background:#fff; box-shadow:0 20px 50px rgba(15,23,42,.25); }
@@ -459,7 +459,7 @@
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.js"></script>
-<script src="{{ asset('js/bhw/addcitizen.js') }}?v={{ filemtime(public_path('js/bhw/addcitizen.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('vendor/cropper.min.js') }}" integrity="sha384-jrOgQzBlDeUNdmQn3rUt/PZD+pdcRBdWd/HWRqRo+n2OR2QtGyjSaJC0GiCeH+ir" crossorigin="anonymous"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/bhw/addcitizen.js') }}?v={{ filemtime(public_path('js/bhw/addcitizen.js')) }}"></script>
 
 @endsection

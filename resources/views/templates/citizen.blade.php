@@ -8,14 +8,15 @@
 <!DOCTYPE html>
 <html lang="en" class="theme-{{ $currentTheme }}" data-theme="{{ $currentTheme }}" data-font="{{ $currentFontSize }}">
     <head>
+@include('partials.security-runtime')
         <meta charset="UTF-8">
         <title>Citizen Dashboard</title>
         <link rel="stylesheet" href="{{ asset('css/layout.css') }}?v={{ filemtime(public_path('css/layout.css')) }}">
-        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+        <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" integrity="sha384-42kyIPf7HDYLkGffmxDhSx/3Z/53wGBs3nD6wEFxsbeDc7rMO6mkYbkAcpRsnMU2" crossorigin="anonymous" rel='stylesheet'>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         @include('partials.favicon')
         @include('partials.pwa-meta')
-        @yield('CSSown')<style>
+        @yield('CSSown')<style nonce="{{ request()->attributes->get('csp_nonce') }}">
 html { scroll-behavior: smooth; scroll-padding-top: 165px; }
 .c-header-section-nav a { font-size: 14px; min-height: 44px; }
 .c-header-section-nav { gap: 7px; }
@@ -973,8 +974,8 @@ body,
         </div>
     </div>
 @endauth
-<!-- Citizen navigation menu --><script src="{{ asset('js/templates/citizen-inline-1.js') }}?v={{ filemtime(public_path('js/templates/citizen-inline-1.js')) }}"></script>@auth<script src="{{ asset('js/templates/session-timeout.js') }}?v={{ filemtime(public_path('js/templates/session-timeout.js')) }}"></script>@endauth
+<!-- Citizen navigation menu --><script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/templates/citizen-inline-1.js') }}?v={{ filemtime(public_path('js/templates/citizen-inline-1.js')) }}"></script>@auth<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/templates/session-timeout.js') }}?v={{ filemtime(public_path('js/templates/session-timeout.js')) }}"></script>@endauth
 
-<script src="{{ asset('js/password-toggle.js') . '?v=1793722773' }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/password-toggle.js') . '?v=' . filemtime(public_path('js/password-toggle.js')) }}"></script>
 </body>
 </html>

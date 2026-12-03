@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-dark" data-theme="dark" data-font="xl">
+<head>
+<meta name="csp-nonce" content="0qcjyygeIR4rgofUoLkY/Z/Mfz9DPPBnQ4J1C9mTNZw=">
+<script nonce="0qcjyygeIR4rgofUoLkY/Z/Mfz9DPPBnQ4J1C9mTNZw=" src="http://localhost/js/security-runtime.js?v=1796288753"></script>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="http://localhost/css/layout.css?v=1794328027">
+    <link rel="stylesheet" href="http://localhost/css/bhw/home.css">
+    <script nonce="0qcjyygeIR4rgofUoLkY/Z/Mfz9DPPBnQ4J1C9mTNZw=" src="http://localhost/js/ui-motion.js" defer></script>
+
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" integrity="sha384-42kyIPf7HDYLkGffmxDhSx/3Z/53wGBs3nD6wEFxsbeDc7rMO6mkYbkAcpRsnMU2" crossorigin="anonymous" rel='stylesheet'>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="any" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+<link rel="shortcut icon" type="image/png" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+<link rel="apple-touch-icon" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+    <link rel="manifest" href="http://localhost/manifest.webmanifest?v=1795566236">
+<meta name="theme-color" content="#173b82">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="BHEAMS">
+
+    <style nonce="0qcjyygeIR4rgofUoLkY/Z/Mfz9DPPBnQ4J1C9mTNZw=">
+        /* CSS para sa pantay at maayos na alignment ng sidebar icons at text */
+        .sidebar ul li a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            white-space: nowrap;
+        }
+        .sidebar ul li a i {
+            font-size: 20px;
+            min-width: 25px;
+            text-align: center;
+        }
+        .sidebar ul li .logout-form button {
+            gap: 12px;
+        }
+        .sidebar ul li .logout-form button i {
+            font-size: 20px;
+            width: 40px;
+            min-width: 25px;
+        }
+        .sidebar .nav-dropdown-toggle {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            width: 100%;
+            height: 60px;
+            gap: 12px;
+            padding: 0 25px;
+            border: 0;
+            background: transparent;
+            color: #fff;
+            cursor: pointer;
+            font: inherit;
+            white-space: nowrap;
+        }
+        .sidebar .nav-dropdown-toggle i:first-child { display: flex; align-items: center; justify-content: center; width: 40px; min-width: 40px; font-size: 22px; text-align: center; }
+        .sidebar .nav-dropdown-toggle .nav-item { opacity: 1; transform: translateX(0); }
+        .sidebar .nav-dropdown-toggle .nav-chevron { margin-left: auto; font-size: 16px; transition: transform 0.24s ease; }
+        .sidebar .nav-dropdown.is-open .nav-dropdown-toggle .nav-chevron { transform: rotate(180deg); }
+        .sidebar ul li:has(.nav-dropdown.is-open) { height: auto; }
+        .sidebar .nav-dropdown-menu { position: static; display: block; width: 100%; max-height: 0; overflow: hidden; padding: 0 0 0 65px; background: #3e5894; border: 0; border-radius: 0; box-shadow: none; opacity: 0; transform: translateY(-6px); transition: max-height 0.28s ease, padding 0.28s ease, opacity 0.2s ease, transform 0.28s ease; }
+        .sidebar .nav-dropdown.is-open .nav-dropdown-menu { max-height: 96px; padding: 4px 0 8px 65px; opacity: 1; transform: translateY(0); }
+        .sidebar .nav-dropdown-menu a { height: 40px; padding: 0 12px; gap: 12px; color: #fff; background: #3e5894; border-radius: 6px; font-size: 13px; }
+        .sidebar .nav-dropdown-menu a:hover { background: #334b82; color: #fff; }
+        .sidebar .nav-dropdown-menu a i { width: 25px; min-width: 25px; font-size: 19px; color: #fff; }
+        .sidebar.collapsed .nav-dropdown-toggle { justify-content: center; padding: 0; }
+        .sidebar.collapsed .nav-dropdown-toggle .nav-item,
+        .sidebar.collapsed .nav-dropdown-toggle .nav-chevron { display: none; }
+        .sidebar.collapsed .nav-dropdown-menu { position: absolute; top: 0; left: 80px; width: 220px; max-height: 0; padding: 0 8px; background: #fff; border: 1px solid #dce4ee; border-radius: 8px; box-shadow: 0 8px 18px rgba(15,23,42,.18); }
+        .sidebar.collapsed .nav-dropdown.is-open .nav-dropdown-menu { max-height: 96px; padding: 6px 8px; }
+        .sidebar.collapsed .nav-dropdown-menu a { color: #334155; background: #fff; }
+        .sidebar.collapsed .nav-dropdown-menu a:hover { background: #eff6ff; color: #173b82; }
+        .sidebar.collapsed .nav-dropdown-menu a i { color: #334155; }
+    </style>
+
+    <link rel="stylesheet" href="http://localhost/css/bhw/shared-ui.css">
+<link rel="stylesheet" href="http://localhost/css/account-settings.css?v=1795945968">
+    <link rel="stylesheet" href="http://localhost/css/theme.css?v=1796269052">
+<link rel="stylesheet" href="http://localhost/css/form-layout.css?v=1794971906">
+<script nonce="0qcjyygeIR4rgofUoLkY/Z/Mfz9DPPBnQ4J1C9mTNZw=" src="http://localhost/js/appearance.js?v=1794971906" defer></script>
+<link rel="stylesheet" href="http://localhost/css/pagination.css?v=1794061109">
+<script nonce="0qcjyygeIR4rgofUoLkY/Z/Mfz9DPPBnQ4J1C9mTNZw=" src="http://localhost/js/pagination.js?v=1794061109" defer></script>
+<script nonce="0qcjyygeIR4rgofUoLkY/Z/Mfz9DPPBnQ4J1C9mTNZw=" src="http://localhost/js/input-autocomplete.js"></script>
+<script nonce="0qcjyygeIR4rgofUoLkY/Z/Mfz9DPPBnQ4J1C9mTNZw=" type="application/json" data-input-capitalization>{"title":["Citizen_FName","Citizen_MName","Citizen_LName","first_name","middle_name","last_name","family_name","address","referred_by","supplier"],"words":["name","title","batch_title","description","details","comments","notes","requests_for","location","venue","diagnosis","medicine_name","vaccine_name","treatment_given","medication_given","self_medication","maintenance_schedule"],"preserve_words":["mg","mcg","\u00b5g","g","kg","ml","mL","L","mm","cm","mmol","mmHg","bpm","pH","mEq","IU"]}</script>
+<script nonce="0qcjyygeIR4rgofUoLkY/Z/Mfz9DPPBnQ4J1C9mTNZw=" src="http://localhost/js/input-capitalization.js?v=1795056283" defer></script>
+<link rel="stylesheet" href="http://localhost/css/action-controls.css">
+<script nonce="0qcjyygeIR4rgofUoLkY/Z/Mfz9DPPBnQ4J1C9mTNZw=" src="http://localhost/js/button-actions.js?v=1795919305" defer></script>
+    <meta name="medical-terminology-search-url" content="http://localhost/medical-terminology/search">
+<meta name="csrf-token" content="bCIRTpoLddDqfrlbCQfB8hmVSFgMcRGWY0kUNc4i">
+<link rel="stylesheet" href="http://localhost/css/bhw/medical-autocomplete.css?v=1794061109">
+<script nonce="0qcjyygeIR4rgofUoLkY/Z/Mfz9DPPBnQ4J1C9mTNZw=" src="http://localhost/js/medical-autocomplete.js?v=1794629070" defer></script>
+    <link rel="stylesheet" href="http://localhost/css/bhw/sidebar.css?v=1793755559">
+    <link rel="stylesheet" href="http://localhost/css/bhw/mobile.css" media="screen and (max-width: 768px)">
+    <link rel="stylesheet" href="http://localhost/css/sidebar-scroll.css?v=1794629070">
+    <script nonce="0qcjyygeIR4rgofUoLkY/Z/Mfz9DPPBnQ4J1C9mTNZw=" src="http://localhost/js/bhw-mobile.js" defer></script>
+    <script nonce="0qcjyygeIR4rgofUoLkY/Z/Mfz9DPPBnQ4J1C9mTNZw=" src="http://localhost/js/sidebar-navigation.js?v=1793755559" defer></script>
+    <link rel="stylesheet" href="http://localhost/css/typography.css?v=1796269052">
+</head>
+<body data-appearance-role="bhw" class="theme-dark font-xl">
+<link rel="stylesheet" href="http://localhost/css/global-loader.css?v=1795566236">
+<div id="global-loader" class="active gl-boot" role="status" aria-live="polite">
+    <div class="logo-spinner-wrapper">
+        <div class="spinner-ring-blue"></div>
+        <div class="spinner-ring-white"></div>
+        <img src="http://localhost/images/barangay-amuyong.png" alt="" class="spinner-logo">
+    </div>
+    <span class="loader-status-text">Loading...</span>
+</div>
+<script nonce="0qcjyygeIR4rgofUoLkY/Z/Mfz9DPPBnQ4J1C9mTNZw=" src="http://localhost/js/global-loader.js?v=1795566236"></script>
+
+    <div class="dashboard">
+
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="bhwSidebar" role="navigation" aria-label="Primary navigation" tabindex="0" style="display: flex; flex-direction: column; height: 100vh;">
+        
+        <div class="top sidebar-header">
+            <a class="sidebar-brand" href="/home" aria-label="BHEAMS home">
+                <img src="http://localhost/images/barangay-amuyong.png" alt="">
+                <span>BHEAMS</span>
+            </a>
+            <button type="button" class="topbutton sidebar-toggle" aria-label="Toggle sidebar" aria-controls="bhwSidebar" aria-expanded="true">
+                <i class="bx bx-chevron-left" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <!-- MAIN NAVIGATION LINKS -->
+        <div class="sidebar-nav" tabindex="0" aria-label="Navigation links">
+        <ul style="flex-grow: 1; list-style: none; padding: 0; margin: 0;">
+            <li>
+                <a href="/home">
+                    <i class="bx bx-home"></i>
+                    <span class="nav-item">Home</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/citizenlist">
+                    <i class="bx bx-user"></i>
+                    <span class="nav-item">Citizen</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/bhw/families">
+                    <i class="bx bx-group"></i>
+                    <span class="nav-item">Families</span>
+                </a>
+            </li>
+
+            
+            <li>
+                <a href="/supplies">
+                    <i class="bx bx-package"></i>
+                    <span class="nav-item">Supplies</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/calendar">
+                    <i class="bx bx-calendar"></i>
+                    <span class="nav-item">Calendar</span>
+                </a>
+            </li>
+
+            
+            <li>
+                <a href="/referrals">
+                    <i class="bx bx-export"></i>
+                    <span class="nav-item">Referrals</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/announcements">
+                    <i class="bx bxs-megaphone"></i>
+                    <span class="nav-item">Announcements</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/qr-scanner">
+                    <i class="bx bx-scan"></i>
+                    <span class="nav-item">QR Checker</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost/archive">
+                    <i class="bx bx-archive"></i>
+                    <span class="nav-item">Archive</span>
+                </a>
+            </li>
+        </ul>
+        </div>
+
+        <div class="sidebar-bottom" style="margin-top: auto; border-top: 1px solid rgba(255,255,255,0.1);">
+            <ul style="list-style: none; padding: 0; margin: 0;">
+                <li>
+                    <a href="/settings">
+                        <i class="bx bx-cog"></i>
+                        <span class="nav-item">Settings</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-account">
+    <span class="sidebar-avatar" aria-hidden="true">
+        <i class="bx bx-user"></i>
+    </span>
+    <span class="sidebar-account-copy">
+        <span class="sidebar-account-name">Bhw Theme Test</span>
+        <span class="sidebar-account-role">BHW User</span>
+    </span>
+    <form method="POST" action="http://localhost/logout" class="logout-form sidebar-account-logout" data-no-loader="true">
+        <input type="hidden" name="_token" value="bCIRTpoLddDqfrlbCQfB8hmVSFgMcRGWY0kUNc4i" autocomplete="off">        <button type="submit" aria-label="Log out" title="Log out">
+            <i class="bx bx-log-out" aria-hidden="true"></i>
+        </button>
+    </form>
+</div>
+        </div>
+
+    </div>
+
+    <!-- MAIN -->
+    <div class="main-content">
+        <div class="top-bar" id="accountHeader">
+            <div class="header-user" style="margin-left:auto; font-weight:500; color:#334155;">Bhw Theme Test</div>
+        </div>
+        <main class="account-settings" aria-labelledby="settingsTitle">
+    <header class="account-settings-heading page-top">
+        <div class="page-title-group"><h1 id="settingsTitle">Account settings</h1><p>Manage your display preferences, notifications, and account security.</p></div>
+        <span class="settings-private"><svg class="settings-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M20 21a8 8 0 0 0-16 0 M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0" />
+</svg>
+ Personal preferences</span>
+    </header>
+    <section class="settings-profile" aria-label="Your account">
+        <div class="settings-avatar" aria-hidden="true">B</div>
+        <div class="settings-profile-info"><h2>Bhw Theme Test</h2><p>bhw-1@example.test</p></div>
+        <span class="settings-badge settings-role">Barangay Health Worker</span>
+    </section>
+    <nav class="settings-navigation" aria-label="Settings sections">
+        <a href="#display-settings"><svg class="settings-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1-3.7 1.5 1.5 0 0 1 1-2.8h2a4 4 0 0 0 4-4C21 6 17 3 12 3 M7 10h.01 M9 6h.01 M14 6h.01 M18 10h.01" />
+</svg>
+ Appearance</a>
+        <a href="#notification-settings"><svg class="settings-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9 M10 21h4" />
+</svg>
+ Notifications &amp; devices</a>
+        <a href="#security-settings"><svg class="settings-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6z M8 12l3 3 5-6" />
+</svg>
+ Security</a>
+    </nav>
+            <div class="settings-feedback settings-feedback-success" role="status">Preferences updated successfully.</div>
+                <div class="settings-columns">
+        <div class="settings-column">
+            <div id="display-settings" class="settings-anchor"><section class="settings-card appearance-card" aria-labelledby="appearanceHeading">
+    <div class="settings-card-header">
+        <h2 id="appearanceHeading">Appearance &amp; Accessibility</h2>
+        <p>Preview your personal display preferences. Changes apply only to your account when saved.</p>
+    </div>
+            <form action="http://localhost/settings/preferences" method="POST" data-appearance-form>
+        <input type="hidden" name="_token" value="bCIRTpoLddDqfrlbCQfB8hmVSFgMcRGWY0kUNc4i" autocomplete="off">        <input type="hidden" name="_method" value="PUT">        <div class="appearance-fields">
+            <label class="field" for="theme"><span>Appearance theme</span>
+                <select name="theme" id="theme">
+                    <option value="light" >Light Mode</option>
+                    <option value="dark" selected>Dark Mode</option>
+                </select>
+            </label>
+            <label class="field" for="font_size"><span>Text size</span>
+                <select name="font_size" id="font_size">
+                    <option value="normal" >Normal (Default)</option>
+                    <option value="large" >Large</option>
+                    <option value="xl" selected>Extra Large (XL)</option>
+                </select>
+            </label>
+        </div>
+        <p class="appearance-preview-status" data-appearance-status role="status" aria-live="polite">Your saved preferences are applied.</p>
+        <div class="appearance-actions">
+            <button type="reset" class="btn appearance-cancel">Cancel Preview</button>
+            <button type="submit" class="btn btn-primary">Save Preferences</button>
+        </div>
+    </form>
+</section>
+</div>
+            <div id="notification-settings" class="settings-anchor"><style nonce="0qcjyygeIR4rgofUoLkY/Z/Mfz9DPPBnQ4J1C9mTNZw=">
+    .push-notification-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 20px 24px;
+        margin-bottom: 24px;
+        border: 1px solid #dbe3ef;
+        border-radius: 12px;
+        background: #fff;
+        color: #172033;
+    }
+
+    .push-notification-card h2 {
+        margin: 0 0 6px;
+        font-size: 18px;
+    }
+
+    .push-notification-card p {
+        margin: 0;
+        color: #64748b;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .push-notification-controls {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .push-notification-controls button {
+        min-height: 40px;
+        padding: 9px 14px;
+        border: 1px solid #1d4ed8;
+        border-radius: 7px;
+        background: #1d4ed8;
+        color: #fff;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .push-notification-controls button:disabled {
+        cursor: not-allowed;
+        opacity: .6;
+    }
+
+    .push-notification-card [data-push-status] {
+        max-width: 280px;
+    }
+
+    .push-device-section {
+        margin: -8px 0 24px;
+        padding: 18px 24px;
+        border: 1px solid #dbe3ef;
+        border-radius: 12px;
+        background: #fff;
+        color: #172033;
+    }
+
+    .push-device-section h3 {
+        margin: 0 0 8px;
+        font-size: 16px;
+    }
+
+    .push-device-list {
+        list-style: none;
+        margin: 12px 0 0;
+        padding: 0;
+    }
+
+    .push-device-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 0;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    .push-device-name {
+        margin: 0 0 4px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .push-device-meta {
+        color: #64748b;
+        font-size: 13px;
+    }
+
+    .push-device-current {
+        display: inline-block;
+        margin-left: 8px;
+        color: #047857;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .push-device-remove {
+        min-height: 36px;
+        padding: 7px 12px;
+        border: 1px solid #b91c1c;
+        border-radius: 7px;
+        background: #fff;
+        color: #b91c1c;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .push-device-remove:disabled {
+        cursor: not-allowed;
+        opacity: .6;
+    }
+
+    body.theme-dark .push-notification-card {
+        border-color: #3b4658;
+        background: #1e293b;
+        color: #f8fafc;
+    }
+
+    body.theme-dark .push-notification-card p {
+        color: #cbd5e1;
+    }
+
+    body.theme-dark .push-device-section {
+        border-color: #3b4658;
+        background: #1e293b;
+        color: #f8fafc;
+    }
+
+    body.theme-dark .push-device-row {
+        border-color: #3b4658;
+    }
+
+    body.theme-dark .push-device-meta {
+        color: #cbd5e1;
+    }
+
+    body.theme-dark .push-device-remove {
+        background: #1e293b;
+    }
+
+    @media (max-width: 600px) {
+        .push-notification-card,
+        .push-notification-controls {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+        .push-notification-card {
+            padding: 18px;
+        }
+
+        .push-device-section {
+            padding: 16px 18px;
+        }
+
+        .push-device-row {
+            align-items: flex-start;
+        }
+
+        .push-notification-card [data-push-status] {
+            max-width: none;
+        }
+    }
+</style>
+
+<section
+    class="push-notification-card"
+    data-push-settings
+    data-public-key=""
+    data-devices-url="http://localhost/push-subscriptions"
+    data-subscribe-url="http://localhost/push-subscriptions"
+    data-unsubscribe-url="http://localhost/push-subscriptions"
+    data-revoke-url="http://localhost/push-subscriptions"
+    aria-labelledby="pushNotificationTitle"
+>
+    <div>
+        <h2 id="pushNotificationTitle">Browser Notifications</h2>
+        <p>Get an alert when a new barangay health announcement is posted.</p>
+    </div>
+    <div class="push-notification-controls">
+        <p data-push-status role="status" aria-live="polite">Checking this device…</p>
+        <button type="button" data-push-toggle disabled>Loading</button>
+    </div>
+    <form data-push-csrf hidden><input type="hidden" name="_token" value="bCIRTpoLddDqfrlbCQfB8hmVSFgMcRGWY0kUNc4i" autocomplete="off"></form>
+</section>
+
+<section class="push-device-section" aria-labelledby="pushDeviceTitle">
+    <h3 id="pushDeviceTitle">My Devices</h3>
+    <p data-push-device-status role="status" aria-live="polite">Loading registered devices…</p>
+    <ul class="push-device-list" data-push-device-list></ul>
+</section>
+
+<script nonce="0qcjyygeIR4rgofUoLkY/Z/Mfz9DPPBnQ4J1C9mTNZw=" src="http://localhost/js/push-notification-settings.js?v=1795919305" defer></script>
+</div>
+        </div>
+        <div class="settings-column settings-anchor" id="security-settings">
+            <section class="settings-card password-card" aria-labelledby="passwordHeading">
+                <div class="settings-card-header"><span class="settings-section-icon" aria-hidden="true"><svg class="settings-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M7 10V7a5 5 0 0 1 10 0v3 M5 10h14v11H5z M12 14v3" />
+</svg>
+</span><div><h2 id="passwordHeading">Password &amp; security</h2><p>Keep your account protected with a strong password.</p></div></div>
+                <form action="http://localhost/settings/password" method="POST" class="settings-password-form">
+                    <input type="hidden" name="_token" value="bCIRTpoLddDqfrlbCQfB8hmVSFgMcRGWY0kUNc4i" autocomplete="off">                    <input type="hidden" name="_method" value="PUT">                    <div class="settings-field">
+                        <label for="current_password">Current password</label>
+                        <input type="password" name="current_password" id="current_password" autocomplete="current-password" required placeholder="Enter your current password" >
+                                            </div>
+                    <div class="settings-field">
+                        <label for="password">New password</label>
+                        <input type="password" name="password" id="password" autocomplete="new-password" minlength="8" required placeholder="Create a new password" aria-describedby="password-hint " >
+                        <p class="settings-hint" id="password-hint">Use at least 8 characters. A mix of words, numbers, and symbols is best.</p>
+                                            </div>
+                    <div class="settings-field"><label for="password_confirmation">Confirm new password</label><input type="password" name="password_confirmation" id="password_confirmation" autocomplete="new-password" minlength="8" required placeholder="Re-enter your new password"></div>
+                    <div class="settings-form-footer"><button type="submit" class="settings-primary">Update Password</button></div>
+                </form>
+            </section>
+            <section class="settings-card" aria-labelledby="accountSecurityHeading">
+                <div class="settings-card-header"><span class="settings-section-icon" aria-hidden="true"><svg class="settings-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6z M8 12l3 3 5-6" />
+</svg>
+</span><div><h2 id="accountSecurityHeading">Sign-in protection</h2><p>Review how your account is verified.</p></div></div>
+                <div class="settings-security-item">
+                    <div class="settings-security-label"><h3>Email address</h3><span class="settings-badge settings-badge-warning">Unverified</span></div>
+                    <p class="settings-email">bhw-1@example.test</p>
+                                            <form method="POST" action="http://localhost/email/verification-notification"><input type="hidden" name="_token" value="bCIRTpoLddDqfrlbCQfB8hmVSFgMcRGWY0kUNc4i" autocomplete="off"><button type="submit" class="settings-secondary">Send Verification Email</button></form>
+                                    </div>
+                <div class="settings-security-item">
+                    <div class="settings-security-label"><h3>Email sign-in confirmation</h3><span class="settings-badge settings-badge-success">Required</span></div>
+                    <p>Every sign-in requires your password, then either a Yes confirmation from your email or a 6-digit code.</p>
+                </div>
+            </section>
+            <p class="settings-footnote"><svg class="settings-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M12 11v6 M12 7h.01 M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0" />
+</svg>
+ Changes here apply to your account. Contact an administrator to update your name or email.</p>
+        </div>
+    </div>
+</main>
+    </div>
+
+</div>
+
+<style nonce="0qcjyygeIR4rgofUoLkY/Z/Mfz9DPPBnQ4J1C9mTNZw=">
+    .app-confirm-modal {
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        max-height: none;
+        margin: 0;
+        padding: 20px;
+        box-sizing: border-box;
+        border: 0;
+        overflow: auto;
+        background: transparent;
+        color: inherit;
+    }
+
+    .app-confirm-modal[open] {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .app-confirm-modal::backdrop {
+        background: rgba(15, 23, 42, .55);
+        backdrop-filter: blur(3px);
+    }
+
+    .app-confirm-dialog {
+        width: min(400px, 100%);
+        padding: 24px;
+        border-radius: 12px;
+        background: #fff;
+        color: #1e293b;
+        box-shadow: 0 20px 50px rgba(15, 23, 42, .25);
+    }
+
+    .app-confirm-dialog h2 {
+        margin: 0 0 8px;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .app-confirm-dialog p {
+        margin: 0;
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .app-confirm-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .app-confirm-actions button {
+        border: 0;
+        border-radius: 7px;
+        padding: 9px 14px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .app-confirm-cancel {
+        background: #e2e8f0;
+        color: #334155;
+    }
+
+    .app-confirm-submit {
+        background: #dc2626;
+        color: #fff;
+    }
+</style>
+
+<dialog id="appConfirmModal" class="app-confirm-modal" aria-labelledby="appConfirmTitle">
+    <div class="app-confirm-dialog">
+        <h2 id="appConfirmTitle">Please confirm</h2>
+        <p id="appConfirmMessage"></p>
+        <div class="app-confirm-actions">
+            <button type="button" class="app-confirm-cancel" data-ui-action="secondary">Cancel</button>
+            <button type="button" class="app-confirm-submit" data-ui-action="danger">Confirm</button>
+        </div>
+    </div>
+</dialog>
+
+<script nonce="0qcjyygeIR4rgofUoLkY/Z/Mfz9DPPBnQ4J1C9mTNZw=" src="http://localhost/js/templates/partials/logout-modal-inline-1.js?v=1794629070"></script>
+
+
+<div id="session-timeout-modal" data-session-lifetime="120" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); z-index: 99999; justify-content: center; align-items: center; backdrop-filter: blur(3px);">
+    <div style="background: white; padding: 30px; border-radius: 12px; width: 400px; max-width: 90%; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+        <div style="font-size: 40px; margin-bottom: 10px;">⏰</div>
+        <h2 style="font-size: 20px; font-weight: 700; color: #111827; margin-bottom: 10px;">Session Expired</h2>
+        <p style="font-size: 14px; color: #6b7280; margin-bottom: 20px;">Your session has timed out due to inactivity or expiration. Please log back in to continue.</p>
+        <a href="http://localhost/login" style="display: block; width: 100%; padding: 12px; background: #2563eb; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 14px; box-sizing: border-box;">Log Back In</a>
+    </div>
+</div>
+
+
+<script nonce="0qcjyygeIR4rgofUoLkY/Z/Mfz9DPPBnQ4J1C9mTNZw=" src="http://localhost/js/templates/session-timeout.js?v=1794629070"></script>
+
+<script nonce="0qcjyygeIR4rgofUoLkY/Z/Mfz9DPPBnQ4J1C9mTNZw=" src="http://localhost/js/password-toggle.js?v=1796288757"></script>
+</body>
+</html>

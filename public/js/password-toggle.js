@@ -3,6 +3,7 @@
     var EYE_OFF = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19c-6.4 0-10-7-10-7a18.5 18.5 0 0 1 5.1-5.9M9.9 4.2A10.4 10.4 0 0 1 12 4c6.4 0 10 7 10 7a18.6 18.6 0 0 1-2.2 3.2M1 1l22 22"></path><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2"></path></svg>';
 
     var style = document.createElement('style');
+    style.nonce = document.querySelector('meta[name="csp-nonce"]')?.content || '';
     style.textContent =
         '.pw-toggle-wrap{position:relative;display:block;width:100%}' +
         '.pw-toggle-wrap>input{width:100%;box-sizing:border-box;padding-right:44px!important}' +

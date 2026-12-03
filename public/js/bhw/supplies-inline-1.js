@@ -263,6 +263,7 @@
 
                     depositNameInput.value =
                         itemName;
+                    document.getElementById('depositSupplyId').value = btn.dataset.supplyId;
 
                     depositModal.style.display =
                         "flex";

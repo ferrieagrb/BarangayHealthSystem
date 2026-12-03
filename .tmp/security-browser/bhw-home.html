@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-dark" data-theme="dark" data-font="normal">
+<head>
+<meta name="csp-nonce" content="tnG7bF2sFNtDe0E64yzc1elwUwhKFOVDGXAYS6wOTb4=">
+<script nonce="tnG7bF2sFNtDe0E64yzc1elwUwhKFOVDGXAYS6wOTb4=" src="http://localhost/js/security-runtime.js?v=1796288753"></script>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="http://localhost/css/layout.css?v=1794328027">
+    <link rel="stylesheet" href="http://localhost/css/bhw/home.css">
+    <script nonce="tnG7bF2sFNtDe0E64yzc1elwUwhKFOVDGXAYS6wOTb4=" src="http://localhost/js/ui-motion.js" defer></script>
+
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" integrity="sha384-42kyIPf7HDYLkGffmxDhSx/3Z/53wGBs3nD6wEFxsbeDc7rMO6mkYbkAcpRsnMU2" crossorigin="anonymous" rel='stylesheet'>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="any" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+<link rel="shortcut icon" type="image/png" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+<link rel="apple-touch-icon" href="http://localhost/site-favicon.png?v=d472e73375aeb2f8">
+    <link rel="manifest" href="http://localhost/manifest.webmanifest?v=1795566236">
+<meta name="theme-color" content="#173b82">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="BHEAMS">
+
+    <style nonce="tnG7bF2sFNtDe0E64yzc1elwUwhKFOVDGXAYS6wOTb4=">
+        /* CSS para sa pantay at maayos na alignment ng sidebar icons at text */
+        .sidebar ul li a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            white-space: nowrap;
+        }
+        .sidebar ul li a i {
+            font-size: 20px;
+            min-width: 25px;
+            text-align: center;
+        }
+        .sidebar ul li .logout-form button {
+            gap: 12px;
+        }
+        .sidebar ul li .logout-form button i {
+            font-size: 20px;
+            width: 40px;
+            min-width: 25px;
+        }
+        .sidebar .nav-dropdown-toggle {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            width: 100%;
+            height: 60px;
+            gap: 12px;
+            padding: 0 25px;
+            border: 0;
+            background: transparent;
+            color: #fff;
+            cursor: pointer;
+            font: inherit;
+            white-space: nowrap;
+        }
+        .sidebar .nav-dropdown-toggle i:first-child { display: flex; align-items: center; justify-content: center; width: 40px; min-width: 40px; font-size: 22px; text-align: center; }
+        .sidebar .nav-dropdown-toggle .nav-item { opacity: 1; transform: translateX(0); }
+        .sidebar .nav-dropdown-toggle .nav-chevron { margin-left: auto; font-size: 16px; transition: transform 0.24s ease; }
+        .sidebar .nav-dropdown.is-open .nav-dropdown-toggle .nav-chevron { transform: rotate(180deg); }
+        .sidebar ul li:has(.nav-dropdown.is-open) { height: auto; }
+        .sidebar .nav-dropdown-menu { position: static; display: block; width: 100%; max-height: 0; overflow: hidden; padding: 0 0 0 65px; background: #3e5894; border: 0; border-radius: 0; box-shadow: none; opacity: 0; transform: translateY(-6px); transition: max-height 0.28s ease, padding 0.28s ease, opacity 0.2s ease, transform 0.28s ease; }
+        .sidebar .nav-dropdown.is-open .nav-dropdown-menu { max-height: 96px; padding: 4px 0 8px 65px; opacity: 1; transform: translateY(0); }
+        .sidebar .nav-dropdown-menu a { height: 40px; padding: 0 12px; gap: 12px; color: #fff; background: #3e5894; border-radius: 6px; font-size: 13px; }
+        .sidebar .nav-dropdown-menu a:hover { background: #334b82; color: #fff; }
+        .sidebar .nav-dropdown-menu a i { width: 25px; min-width: 25px; font-size: 19px; color: #fff; }
+        .sidebar.collapsed .nav-dropdown-toggle { justify-content: center; padding: 0; }
+        .sidebar.collapsed .nav-dropdown-toggle .nav-item,
+        .sidebar.collapsed .nav-dropdown-toggle .nav-chevron { display: none; }
+        .sidebar.collapsed .nav-dropdown-menu { position: absolute; top: 0; left: 80px; width: 220px; max-height: 0; padding: 0 8px; background: #fff; border: 1px solid #dce4ee; border-radius: 8px; box-shadow: 0 8px 18px rgba(15,23,42,.18); }
+        .sidebar.collapsed .nav-dropdown.is-open .nav-dropdown-menu { max-height: 96px; padding: 6px 8px; }
+        .sidebar.collapsed .nav-dropdown-menu a { color: #334155; background: #fff; }
+        .sidebar.collapsed .nav-dropdown-menu a:hover { background: #eff6ff; color: #173b82; }
+        .sidebar.collapsed .nav-dropdown-menu a i { color: #334155; }
+    </style>
+
+    <link rel="stylesheet" href="http://localhost/css/dashboard-diagnosis.css?v=1796270024">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
+<link rel="stylesheet" href="http://localhost/css/bhw/home.css">
+<link rel="stylesheet" href="http://localhost/css/bhw/diagnosis-heatmap.css?v=1796275623">
+<style nonce="tnG7bF2sFNtDe0E64yzc1elwUwhKFOVDGXAYS6wOTb4=">
+    .bhw-home { padding-bottom: 28px; }
+    .home-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .home-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 20px; box-shadow: 0 2px 8px rgba(15, 23, 42, .05); }
+    .home-card-wide { grid-column: 1 / -1; }
+    .home-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 15px; }
+    .home-card h2 { color: #0f172a; font-size: 18px; }
+    .home-card-header p { margin-top: 4px; color: #64748b; font-size: 13px; }
+    .home-card-header a { color: #2563eb; font-size: 12px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .home-list { display: grid; gap: 9px; }
+    .home-list-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border: 1px solid #eef2f7; border-radius: 9px; }
+    .home-list-item strong { display: block; color: #1e293b; font-size: 13px; }
+    .home-list-item small { display: block; margin-top: 3px; color: #64748b; }
+    .home-list-item time { color: #2563eb; font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .home-status { padding: 4px 8px; border-radius: 999px; color: #92400e; background: #fef3c7; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .home-status.good { color: #166534; background: #dcfce7; }
+    .home-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .home-table th, .home-table td { padding: 10px 8px; border-bottom: 1px solid #eef2f7; text-align: left; }
+    .home-table th { color: #64748b; font-size: 11px; text-transform: uppercase; }
+    .home-empty { padding: 18px; color: #64748b; text-align: center; }
+    .home-map { height: 380px; overflow: hidden; border-radius: 10px; }
+    @media (max-width: 800px) { .home-grid { grid-template-columns: 1fr; } .home-card-wide { grid-column: auto; } }
+</style>
+<link rel="stylesheet" href="http://localhost/css/bhw/shared-ui.css">
+<link rel="stylesheet" href="http://localhost/css/bhw/dashboard-mobile.css">
+    <link rel="stylesheet" href="http://localhost/css/theme.css?v=1796269052">
+<link rel="stylesheet" href="http://localhost/css/form-layout.css?v=1794971906">
+<script nonce="tnG7bF2sFNtDe0E64yzc1elwUwhKFOVDGXAYS6wOTb4=" src="http://localhost/js/appearance.js?v=1794971906" defer></script>
+<link rel="stylesheet" href="http://localhost/css/pagination.css?v=1794061109">
+<script nonce="tnG7bF2sFNtDe0E64yzc1elwUwhKFOVDGXAYS6wOTb4=" src="http://localhost/js/pagination.js?v=1794061109" defer></script>
+<script nonce="tnG7bF2sFNtDe0E64yzc1elwUwhKFOVDGXAYS6wOTb4=" src="http://localhost/js/input-autocomplete.js"></script>
+<script nonce="tnG7bF2sFNtDe0E64yzc1elwUwhKFOVDGXAYS6wOTb4=" type="application/json" data-input-capitalization>{"title":["Citizen_FName","Citizen_MName","Citizen_LName","first_name","middle_name","last_name","family_name","address","referred_by","supplier"],"words":["name","title","batch_title","description","details","comments","notes","requests_for","location","venue","diagnosis","medicine_name","vaccine_name","treatment_given","medication_given","self_medication","maintenance_schedule"],"preserve_words":["mg","mcg","\u00b5g","g","kg","ml","mL","L","mm","cm","mmol","mmHg","bpm","pH","mEq","IU"]}</script>
+<script nonce="tnG7bF2sFNtDe0E64yzc1elwUwhKFOVDGXAYS6wOTb4=" src="http://localhost/js/input-capitalization.js?v=1795056283" defer></script>
+<link rel="stylesheet" href="http://localhost/css/action-controls.css">
+<script nonce="tnG7bF2sFNtDe0E64yzc1elwUwhKFOVDGXAYS6wOTb4=" src="http://localhost/js/button-actions.js?v=1795919305" defer></script>
+    <meta name="medical-terminology-search-url" content="http://localhost/medical-terminology/search">
+<meta name="csrf-token" content="VNKheAaNYH0potFzVLs4YHwAkWogNi7uEj1UPoU3">
+<link rel="stylesheet" href="http://localhost/css/bhw/medical-autocomplete.css?v=1794061109">
+<script nonce="tnG7bF2sFNtDe0E64yzc1elwUwhKFOVDGXAYS6wOTb4=" src="http://localhost/js/medical-autocomplete.js?v=1794629070" defer></script>
+    <link rel="stylesheet" href="http://localhost/css/bhw/sidebar.css?v=1793755559">
+    <link rel="stylesheet" href="http://localhost/css/bhw/mobile.css" media="screen and (max-width: 768px)">
+    <link rel="stylesheet" href="http://localhost/css/sidebar-scroll.css?v=1794629070">
+    <script nonce="tnG7bF2sFNtDe0E64yzc1elwUwhKFOVDGXAYS6wOTb4=" src="http://localhost/js/bhw-mobile.js" defer></script>
+    <script nonce="tnG7bF2sFNtDe0E64yzc1elwUwhKFOVDGXAYS6wOTb4=" src="http://localhost/js/sidebar-navigation.js?v=1793755559" defer></script>
+    <link rel="stylesheet" href="http://localhost/css/typography.css?v=1796269052">
+</head>
+<body data-appearance-role="bhw" class="theme-dark font-normal">
+<link rel="stylesheet" href="http://localhost/css/global-loader.css?v=1795566236">
+<div id="global-loader" class="active gl-boot" role="status" aria-live="polite">
+    <div class="logo-spinner-wrapper">
+        <div class="spinner-ring-blue"></div>
+        <div class="spinner-ring-white"></div>
+        <img src="http://localhost/images/barangay-amuyong.png" alt="" class="spinner-logo">
+    </div>
+    <span class="loader-status-text">Loading...</span>
+</div>
+<script nonce="tnG7bF2sFNtDe0E64yzc1elwUwhKFOVDGXAYS6wOTb4=" src="http://localhost/js/global-loader.js?v=1795566236"></script>
+
+<script nonce="tnG7bF2sFNtDe0E64yzc1elwUwhKFOVDGXAYS6wOTb4=" src="http://localhost/vendor/apexcharts.min.js" integrity="sha384-cJlvWpbmoXz6e0KOjuGvRvPAmpbT2/pv/487Wnp9XYCilJSYY343+MEW4+Ivil2k" crossorigin="anonymous"></script>
+<script nonce="tnG7bF2sFNtDe0E64yzc1elwUwhKFOVDGXAYS6wOTb4=" id="bhwHeatmapData" type="application/json">[]</script>
+<script nonce="tnG7bF2sFNtDe0E64yzc1elwUwhKFOVDGXAYS6wOTb4=" src="http://localhost/js/bhw/diagnosis-heatmap.js?v=1796275665"></script>
+<script nonce="tnG7bF2sFNtDe0E64yzc1elwUwhKFOVDGXAYS6wOTb4=" src="http://localhost/vendor/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+<script nonce="tnG7bF2sFNtDe0E64yzc1elwUwhKFOVDGXAYS6wOTb4=" src="http://localhost/js/bhw/analytics-heatmap.js?v=1796275622"></script>
+<script nonce="tnG7bF2sFNtDe0E64yzc1elwUwhKFOVDGXAYS6wOTb4=" src="http://localhost/js/bhw/home-heatmap.js?v=1795919305"></script>
+<script nonce="tnG7bF2sFNtDe0E64yzc1elwUwhKFOVDGXAYS6wOTb4=">initBhwHomeMap();</script>
+    <div class="dashboard">
+
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="bhwSidebar" role="navigation" aria-label="Primary navigation" tabindex="0" style="display: flex; flex-direction: column; height: 100vh;">
+        
+        <div class="top sidebar-header">
+            <a class="sidebar-brand" href="/home" aria-label="BHEAMS home">
+                <img src="http://localhost/images/barangay-amuyong.png" alt="">
+                <span>BHEAMS</span>
+            </a>
+            <button type="button" class="topbutton sidebar-toggle" aria-label="Toggle sidebar" aria-controls="bhwSidebar" aria-expanded="true">
+                <i class="bx bx-chevron-left" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <!-- MAIN NAVIGATION LINKS -->
+        <div class="sidebar-nav" tabindex="0" aria-label="Navigation links">
+        <ul style="flex-grow: 1; list-style: none; padding: 0; margin: 0;">
+            <li>
+                <a href="/home">
+                    <i class="bx bx-home"></i>
+                    <span class="nav-item">Home</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/citizenlist">
+                    <i class="bx bx-user"></i>
+                    <span class="nav-item">Citizen</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/bhw/families">
+                    <i class="bx bx-group"></i>
+                    <span class="nav-item">Families</span>
+                </a>
+            </li>
+
+            
+            <li>
+                <a href="/supplies">
+                    <i class="bx bx-package"></i>
+                    <span class="nav-item">Supplies</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/calendar">
+                    <i class="bx bx-calendar"></i>
+                    <span class="nav-item">Calendar</span>
+                </a>
+            </li>
+
+            
+            <li>
+                <a href="/referrals">
+                    <i class="bx bx-export"></i>
+                    <span class="nav-item">Referrals</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/announcements">
+                    <i class="bx bxs-megaphone"></i>
+                    <span class="nav-item">Announcements</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/qr-scanner">
+                    <i class="bx bx-scan"></i>
+                    <span class="nav-item">QR Checker</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost/archive">
+                    <i class="bx bx-archive"></i>
+                    <span class="nav-item">Archive</span>
+                </a>
+            </li>
+        </ul>
+        </div>
+
+        <div class="sidebar-bottom" style="margin-top: auto; border-top: 1px solid rgba(255,255,255,0.1);">
+            <ul style="list-style: none; padding: 0; margin: 0;">
+                <li>
+                    <a href="/settings">
+                        <i class="bx bx-cog"></i>
+                        <span class="nav-item">Settings</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-account">
+    <span class="sidebar-avatar" aria-hidden="true">
+        <i class="bx bx-user"></i>
+    </span>
+    <span class="sidebar-account-copy">
+        <span class="sidebar-account-name">Bhw Theme Test</span>
+        <span class="sidebar-account-role">BHW User</span>
+    </span>
+    <form method="POST" action="http://localhost/logout" class="logout-form sidebar-account-logout" data-no-loader="true">
+        <input type="hidden" name="_token" value="VNKheAaNYH0potFzVLs4YHwAkWogNi7uEj1UPoU3" autocomplete="off">        <button type="submit" aria-label="Log out" title="Log out">
+            <i class="bx bx-log-out" aria-hidden="true"></i>
+        </button>
+    </form>
+</div>
+        </div>
+
+    </div>
+
+    <!-- MAIN -->
+    <div class="main-content">
+        <div class="top-bar" id="accountHeader">
+            <div class="header-user" style="margin-left:auto; font-weight:500; color:#334155;">Bhw Theme Test</div>
+        </div>
+        <div class="bhw-home">
+    <div class="page-top">
+        <div class="page-title-group">
+            <h1>BHW Dashboard</h1>
+            <p>Daily operational view for residents, health services, inventory, and follow-up work.</p>
+        </div>
+    </div>
+
+    <div class="summary-cards">
+        <div class="summary-card"><span>Total Citizens</span><strong>0</strong><div class="dashboard-card-trend trend-neutral"><b> 0</b><small>vs previous 14 days</small></div><small>Registered residents</small></div>
+        <div class="summary-card"><span>Inventory Units</span><strong>0</strong><div class="dashboard-card-trend trend-neutral"><b> 0</b><small>vs previous 14 days</small></div><small>0 supply records</small></div>
+        <div class="summary-card"><span>Total Referrals</span><strong>0</strong><div class="dashboard-card-trend trend-neutral"><b> 0</b><small>vs previous 14 days</small></div><small>Recorded referral forms</small></div>
+        <div class="summary-card"><span>Trending Diagnosis</span><strong></strong><div class="dashboard-card-trend trend-neutral"><b> 0</b><small>vs previous 14 days</small></div><small>Most recorded diagnosis</small></div>
+    </div>
+
+    <section class="home-card home-card-wide" style="margin-bottom: 18px;">
+        <div class="home-card-header"><div><h2>Geospatial Diagnosis Heatmap</h2><p>Diagnosis hotspots in the last 7 days, by Purok and subgroup.</p></div><a href="http://localhost/healthrecord">Open health records</a></div>
+        <div id="bhwCitizenHeatmap" class="home-map" role="region" aria-label="Diagnosis concentration heatmap" aria-describedby="bhwHeatmapStatus"></div>
+        <div class="diagnosis-heatmap-controls">
+    <div class="diagnosis-heatmap-scale" aria-label="Relative diagnosis concentration: blue is lower, red is higher">
+        <span>Low</span><span class="diagnosis-heatmap-scale-bar" aria-hidden="true"></span><span>High concentration</span>
+    </div>
+    <label><input type="checkbox" id="bhwHeatmapBoundaries" checked> Show saved boundaries</label>
+    <label><input type="checkbox" id="bhwHeatmapDots" checked> Diagnosis dots</label>
+    <label for="bhwHeatmapRadius">Heat radius
+        <input type="range" id="bhwHeatmapRadius" min="100" max="800" step="50" value="300">
+        <output id="bhwHeatmapRadiusValue" for="bhwHeatmapRadius">300 m</output>
+    </label>
+</div>
+<div class="diagnosis-type-key">
+    <strong>Diagnosis types</strong>
+    <div id="bhwHeatmapDiagnosisLegend" class="diagnosis-type-legend" aria-label="Diagnosis dot colors"></div>
+</div>
+<p id="bhwHeatmapStatus" class="diagnosis-heatmap-status" role="status">Loading heatmap…</p>
+    </section>
+
+    <section class="dashboard-diagnosis" aria-labelledby="dashboardDiagnosisHeading">
+    <div class="dashboard-diagnosis-heading">
+        <h2 id="dashboardDiagnosisHeading">Diagnosis insights &amp; predictive analysis</h2>
+        <p>Fixture citizens · Based on recorded diagnosis dates. Counts are records, not confirmed new cases. Groups with fewer than three distinct citizens are hidden.</p>
+    </div>
+    <div class="dashboard-diagnosis-grid">
+        <article class="dashboard-diagnosis-card">
+            <h3>Most recorded diagnoses</h3>
+            <p>Top six diagnoses in the last 30 days.</p>
+                            <div class="dashboard-diagnosis-empty">No diagnoses meet the minimum of three distinct citizens in the last 30 days.</div>
+                    </article>
+        <article class="dashboard-diagnosis-card">
+            <h3>Monthly diagnosis activity</h3>
+            <p>Records and distinct citizens over the latest 12 completed months and the current partial month. Gaps indicate hidden totals.</p>
+            <div id="dashboardDiagnosisMonthly" class="dashboard-diagnosis-chart" role="img" aria-label="Monthly diagnosis records and distinct citizens"></div>
+            <details><summary>View monthly counts</summary>
+                <table><thead><tr><th>Month</th><th>Records</th><th>Citizens</th></tr></thead><tbody>
+                                    </tbody></table>
+            </details>
+        </article>
+        <article class="dashboard-diagnosis-card dashboard-diagnosis-wide">
+            <div class="dashboard-diagnosis-title">
+                <h3>Diagnosis workload forecast</h3>
+                <span class="dashboard-diagnosis-status">Waiting for sufficient history</span>
+            </div>
+            <p>Completed-month records compared with estimates for the current month and the following two months. The partial current month is excluded from model fitting.</p>
+                            <div class="dashboard-diagnosis-empty">At least 12 completed months are required; only 0 are available.</div>
+                    </article>
+    </div>
+</section>
+<script nonce="tnG7bF2sFNtDe0E64yzc1elwUwhKFOVDGXAYS6wOTb4=" id="dashboardDiagnosisData" type="application/json">{"scope":"Fixture citizens","rankingLabels":[],"rankingRecords":[],"monthlyLabels":[],"monthlyRecords":[],"monthlyCitizens":[],"forecast":{"available":false,"reason":"At least 12 completed months are required; only 0 are available.","history_months":0,"forecast_values":[],"method":null,"mae":null,"baseline_mae":null,"wape":null,"backtest_folds":0},"forecastLabels":[],"observed":[],"estimated":[]}</script>
+<script nonce="tnG7bF2sFNtDe0E64yzc1elwUwhKFOVDGXAYS6wOTb4=" src="http://localhost/js/dashboard-diagnosis.js?v=1796270024" defer></script>
+
+    <div class="home-grid">
+        <section class="home-card">
+            <div class="home-card-header"><div><h2>Upcoming Events</h2><p>0 scheduled activities</p></div><a href="http://localhost/calendar">Open calendar</a></div>
+            <div class="home-list">
+                 <div class="home-empty">No upcoming events.</div>             </div>
+        </section>
+
+        <section class="home-card">
+            <div class="home-card-header"><div><h2>Inventory Watch</h2><p>Supply items below their minimum level</p></div><a href="http://localhost/supplies">Manage stock</a></div>
+            <div class="home-list">
+                 <div class="home-empty">Inventory levels are currently stable.</div>             </div>
+        </section>
+
+        <section class="home-card home-card-wide">
+            <div class="home-card-header"><div><h2>Recent Referrals</h2><p>Referral forms prepared at the health center</p></div><a href="http://localhost/referrals">View referrals</a></div>
+            <table class="home-table" role="table" aria-label="Recent referrals"><thead role="rowgroup"><tr role="row"><th scope="col">Date</th><th scope="col">Patient</th><th scope="col">Generated By</th></tr></thead><tbody role="rowgroup">
+                 <tr><td colspan="3" class="home-empty">No referrals recorded.</td></tr>             </tbody></table>
+        </section>
+
+        <section class="home-card home-card-wide">
+            <div class="home-card-header"><div><h2>Announcements</h2><p>Latest community notices</p></div><a href="http://localhost/announcements">View all</a></div>
+            <div class="home-list">
+                                    <div class="home-list-item"><div><strong>Community Health Notice</strong><small>General notice</small></div><time>Dec 04</time></div>
+                            </div>
+        </section>
+    </div>
+</div>
+    </div>
+
+</div>
+
+<style nonce="tnG7bF2sFNtDe0E64yzc1elwUwhKFOVDGXAYS6wOTb4=">
+    .app-confirm-modal {
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        max-height: none;
+        margin: 0;
+        padding: 20px;
+        box-sizing: border-box;
+        border: 0;
+        overflow: auto;
+        background: transparent;
+        color: inherit;
+    }
+
+    .app-confirm-modal[open] {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .app-confirm-modal::backdrop {
+        background: rgba(15, 23, 42, .55);
+        backdrop-filter: blur(3px);
+    }
+
+    .app-confirm-dialog {
+        width: min(400px, 100%);
+        padding: 24px;
+        border-radius: 12px;
+        background: #fff;
+        color: #1e293b;
+        box-shadow: 0 20px 50px rgba(15, 23, 42, .25);
+    }
+
+    .app-confirm-dialog h2 {
+        margin: 0 0 8px;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .app-confirm-dialog p {
+        margin: 0;
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .app-confirm-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .app-confirm-actions button {
+        border: 0;
+        border-radius: 7px;
+        padding: 9px 14px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .app-confirm-cancel {
+        background: #e2e8f0;
+        color: #334155;
+    }
+
+    .app-confirm-submit {
+        background: #dc2626;
+        color: #fff;
+    }
+</style>
+
+<dialog id="appConfirmModal" class="app-confirm-modal" aria-labelledby="appConfirmTitle">
+    <div class="app-confirm-dialog">
+        <h2 id="appConfirmTitle">Please confirm</h2>
+        <p id="appConfirmMessage"></p>
+        <div class="app-confirm-actions">
+            <button type="button" class="app-confirm-cancel" data-ui-action="secondary">Cancel</button>
+            <button type="button" class="app-confirm-submit" data-ui-action="danger">Confirm</button>
+        </div>
+    </div>
+</dialog>
+
+<script nonce="tnG7bF2sFNtDe0E64yzc1elwUwhKFOVDGXAYS6wOTb4=" src="http://localhost/js/templates/partials/logout-modal-inline-1.js?v=1794629070"></script>
+
+
+<div id="session-timeout-modal" data-session-lifetime="120" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); z-index: 99999; justify-content: center; align-items: center; backdrop-filter: blur(3px);">
+    <div style="background: white; padding: 30px; border-radius: 12px; width: 400px; max-width: 90%; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+        <div style="font-size: 40px; margin-bottom: 10px;">⏰</div>
+        <h2 style="font-size: 20px; font-weight: 700; color: #111827; margin-bottom: 10px;">Session Expired</h2>
+        <p style="font-size: 14px; color: #6b7280; margin-bottom: 20px;">Your session has timed out due to inactivity or expiration. Please log back in to continue.</p>
+        <a href="http://localhost/login" style="display: block; width: 100%; padding: 12px; background: #2563eb; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 14px; box-sizing: border-box;">Log Back In</a>
+    </div>
+</div>
+
+
+<script nonce="tnG7bF2sFNtDe0E64yzc1elwUwhKFOVDGXAYS6wOTb4=" src="http://localhost/js/templates/session-timeout.js?v=1794629070"></script>
+
+<script nonce="tnG7bF2sFNtDe0E64yzc1elwUwhKFOVDGXAYS6wOTb4=" src="http://localhost/js/password-toggle.js?v=1796288757"></script>
+</body>
+</html>

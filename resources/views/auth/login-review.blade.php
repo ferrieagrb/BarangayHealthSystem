@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+@include('partials.security-runtime')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Is This You? - BHEAMS</title>
@@ -38,7 +39,7 @@
                     @csrf
                     <button class="verification-button" type="submit">Continue to my account</button>
                 </form>
-                <script>document.getElementById('complete-sign-in').requestSubmit();</script>
+                <script nonce="{{ request()->attributes->get('csp_nonce') }}">document.getElementById('complete-sign-in').requestSubmit();</script>
             @else
                 <p class="verification-note">Return to your original sign-in browser to continue.</p>
             @endif

@@ -4,7 +4,7 @@
 @if(request('export_format') === 'pdf')
     @include('bhw.partials.report-pdf-styles')
 @else
-<style>
+<style nonce="{{ request()->attributes->get('csp_nonce') }}">
     .reports-page { padding: 24px; color: #172033; font-family: Poppins, sans-serif; }
     .reports-grid { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: start; }
     .report-panel { padding: 22px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; box-shadow: 0 3px 12px rgba(15,23,42,.06); }
@@ -106,7 +106,7 @@
 @endsection
 
 @section('scripts')
-<script src="{{ asset('js/bhw/reports-inline-1.js') }}?v={{ filemtime(public_path('js/bhw/reports-inline-1.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/bhw/reports-inline-1.js') }}?v={{ filemtime(public_path('js/bhw/reports-inline-1.js')) }}"></script>
 @endsection
 
 @section('content')
@@ -340,7 +340,7 @@
                     <h3>Household Profiles ({{ $households->count() }})</h3>
                     @if($households->isEmpty()) <div class="report-empty">No households match the selected filters.</div>
                     @else
-                        <style>
+                        <style nonce="{{ request()->attributes->get('csp_nonce') }}">
                             .household-table tr.household-purok-row td { background: #eef2ff; color: #173b82; font-weight: 700; }
                             .household-table tr.household-subgroup-row td { background: #f8fafc; color: #334155; font-weight: 600; }
                             .household-table tr.is-head td { font-weight: 700; }
@@ -586,7 +586,7 @@
             @endif
 
             @if(in_array('supplies', $selectedSections))
-                <section class="report-section"><h3>Supply Inventory ({{ $supplies->count() }})</h3><table class="report-table"><thead><tr><th>Supply</th><th>Category</th><th>Quantity</th><th>Minimum</th></tr></thead><tbody>@forelse($supplies as $supply)<tr><td>{{ $supply->name }}</td><td>{{ $supply->category ?? 'Uncategorized' }}</td><td>{{ $supply->quantity }}</td><td>{{ $supply->min_stock }}</td></tr>@empty<tr><td colspan="4" class="report-empty">No supplies match the selected filters.</td></tr>@endforelse</tbody></table></section>
+                <section class="report-section"><h3>Supply Inventory ({{ $supplies->count() }})</h3><table class="report-table"><thead><tr><th>Supply</th><th>Category</th><th>Quantity</th><th>Minimum</th></tr></thead><tbody>@forelse($supplies as $supply)<tr><td>{{ $supply->display_name }}</td><td>{{ $supply->category ?? 'Uncategorized' }}</td><td>{{ $supply->quantity }}</td><td>{{ $supply->min_stock }}</td></tr>@empty<tr><td colspan="4" class="report-empty">No supplies match the selected filters.</td></tr>@endforelse</tbody></table></section>
             @endif
 
             @if(in_array('events', $selectedSections))
@@ -599,7 +599,7 @@
     </div>
 </div>
 @if(request('export_format') !== 'pdf')
-    <script src="{{ asset('js/bhw/reports-inline-2.js') }}?v={{ filemtime(public_path('js/bhw/reports-inline-2.js')) }}"></script>
-    <script src="{{ asset('js/bhw/reports-inline-3.js') }}?v={{ filemtime(public_path('js/bhw/reports-inline-3.js')) }}"></script>
+    <script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/bhw/reports-inline-2.js') }}?v={{ filemtime(public_path('js/bhw/reports-inline-2.js')) }}"></script>
+    <script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/bhw/reports-inline-3.js') }}?v={{ filemtime(public_path('js/bhw/reports-inline-3.js')) }}"></script>
 @endif
 @endsection
