@@ -219,6 +219,26 @@ class SupplyStockMovementTest extends TestCase
         $this->assertDatabaseHas('supplies', ['name' => 'Paracetamol', 'quantity' => 0]);
     }
 
+    public function test_variant_migration_unblocks_bhw_catalog_creation_and_preserves_existing_stock(): void
+    {
+        $existing = $this->stock(20, ['name' => 'Existing medicine']);
+        Schema::table('supplies', fn (Blueprint $table) => $table->dropColumn(['dosage_form', 'strength']));
+        $item = [
+            'name' => 'Paracetamol', 'category' => 'Medicine', 'dosage_form' => 'Tablet',
+            'strength' => '500mg', 'min_stock' => 10,
+        ];
+        $this->postJson('/supplies/store', $item)
+            ->assertUnprocessable()->assertJsonValidationErrors('dosage_form');
+
+        (require database_path('migrations/2026_12_04_000001_add_medicine_variants_to_supplies_table.php'))->up();
+
+        $this->post('/supplies/store', $item)
+            ->assertRedirect(route('supplies.index'))->assertSessionHasNoErrors();
+        $this->assertDatabaseHas('supplies', $item + ['quantity' => 0, 'status' => 'Out of Stock']);
+        $this->assertSame(20, $existing->fresh()->quantity);
+        $this->assertDatabaseCount('supplies', 2);
+    }
+
     public function test_duplicate_pack_codes_return_validation_errors_without_changing_stock(): void
     {
         $catalog = $this->stock(10, ['item_number' => 'EXISTING-1']);
