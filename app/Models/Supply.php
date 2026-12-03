@@ -43,19 +43,21 @@ class Supply extends Model
 
     public function getDisplayNameAttribute(): string
     {
-        return implode(' — ', array_filter([$this->name, $this->strength, $this->dosage_form], fn ($value) => filled($value)));
+        return implode(' — ', array_filter([$this->name, $this->attributes['strength'] ?? null, $this->attributes['dosage_form'] ?? null], fn ($value) => filled($value)));
+    }
+
+    public function variantColumns(): array
+    {
+        return array_values(array_intersect(
+            ['dosage_form', 'strength'],
+            $this->getConnection()->getSchemaBuilder()->getColumnListing($this->getTable())
+        ));
     }
 
     public function scopeMedicineOptions(\Illuminate\Database\Eloquent\Builder $query): void
     {
         // Citizen pages must also work while the inventory migration is pending.
-        $columns = ['name'];
-        $schema = $query->getConnection()->getSchemaBuilder();
-        foreach (['dosage_form', 'strength'] as $column) {
-            if ($schema->hasColumn($this->getTable(), $column)) {
-                $columns[] = $column;
-            }
-        }
+        $columns = array_merge(['name'], $this->variantColumns());
 
         $query->where('quantity', '>', 0)->select($columns)->groupBy($columns)->orderBy('name');
     }
@@ -63,7 +65,7 @@ class Supply extends Model
     public function scopeSameCatalog(\Illuminate\Database\Eloquent\Builder $query, self $item): void
     {
         $query->where('name', $item->name)->where('category', $item->category);
-        foreach (['dosage_form', 'strength'] as $field) {
+        foreach ($this->variantColumns() as $field) {
             if (filled($item->$field)) {
                 $query->where($field, $item->$field);
             } else {

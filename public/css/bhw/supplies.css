@@ -21,6 +21,9 @@
     color: #166534;
 }
 
+.supplies-alert-error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+.supplies-alert-error p { margin: 4px 0; }
+
 .summary-card-trend span {
     display: inline-flex;
     align-items: center;

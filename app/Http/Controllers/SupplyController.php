@@ -33,12 +33,14 @@ class SupplyController extends Controller
         // Allow searching by name or item/serial number if requested
         if ($request->filled('search')) {
             $search = $request->search;
-            $query->where(function($q) use ($search) {
+            $variantColumns = (new Supply)->variantColumns();
+            $query->where(function($q) use ($search, $variantColumns) {
                 $q->where('name', 'like', "%{$search}%")
                   ->orWhere('item_number', 'like', "%{$search}%")
                   ->orWhere('serial_number', 'like', "%{$search}%");
-                $q->orWhere('dosage_form', 'like', "%{$search}%")
-                  ->orWhere('strength', 'like', "%{$search}%");
+                foreach ($variantColumns as $column) {
+                    $q->orWhere($column, 'like', "%{$search}%");
+                }
             });
         }
 
@@ -118,7 +120,7 @@ class SupplyController extends Controller
             'supply_id' => 'nullable|integer|exists:supplies,id|required_without:name',
             'name' => 'nullable|string|max:255|required_without:supply_id',
             'packs' => 'required|array|min:1', // Updated from 'batches' to 'packs'
-            'packs.*.item_number' => 'nullable|string|max:255',
+            'packs.*.item_number' => 'nullable|string|max:255|distinct:ignore_case|unique:supplies,item_number',
             'packs.*.serial_number' => 'nullable|string|max:255',
             'packs.*.quantity' => 'required|integer|min:1',
             'packs.*.unit' => 'nullable|string|max:50',
@@ -127,33 +129,32 @@ class SupplyController extends Controller
         ]);
 
         $template = $this->resolveCatalog($request->only('supply_id', 'name'));
+        $variantAttributes = $template->only($template->variantColumns());
 
-        DB::transaction(function () use ($request, $template) {
-        foreach ($request->input('packs') as $batchData) {
-            $supply = Supply::create([
-                'name' => $template->name,
-                'dosage_form' => $template->dosage_form,
-                'strength' => $template->strength,
-                'category' => $template->category ?? 'Supplies',
-                'min_stock' => $template->min_stock ?? 5,
-                'item_number' => $batchData['item_number'] ?? null,
-                'serial_number' => $batchData['serial_number'] ?? null,
-                'quantity' => $batchData['quantity'],
-                'unit' => $batchData['unit'] ?? null,
-                'expiration_date' => $batchData['expiration_date'],
-                'supplier' => $batchData['supplier'] ?? null,
-                'status' => 'Available'
-            ]);
+        DB::transaction(function () use ($request, $template, $variantAttributes) {
+            foreach ($request->input('packs') as $batchData) {
+                $supply = Supply::create([
+                    'name' => $template->name,
+                    'category' => $template->category ?? 'Supplies',
+                    'min_stock' => $template->min_stock ?? 5,
+                    'item_number' => $batchData['item_number'] ?? null,
+                    'serial_number' => $batchData['serial_number'] ?? null,
+                    'quantity' => $batchData['quantity'],
+                    'unit' => $batchData['unit'] ?? null,
+                    'expiration_date' => $batchData['expiration_date'],
+                    'supplier' => $batchData['supplier'] ?? null,
+                    'status' => 'Available'
+                ] + $variantAttributes);
 
-            SupplyLog::create([
-                'action' => 'deposit',
-                'supply_id' => $supply->id,
-                'quantity' => $batchData['quantity'],
-                'user_id' => Auth::id(),
-                'citizen_id' => null,
-                'notes' => 'New batch deposited',
-            ]);
-        }
+                SupplyLog::create([
+                    'action' => 'deposit',
+                    'supply_id' => $supply->id,
+                    'quantity' => $batchData['quantity'],
+                    'user_id' => Auth::id(),
+                    'citizen_id' => null,
+                    'notes' => 'New batch deposited',
+                ]);
+            }
         });
 
         return back()->with('success', 'New batches deposited successfully.');
@@ -196,9 +197,16 @@ class SupplyController extends Controller
             'strength' => 'nullable|string|max:100',
         ]);
 
-        if (!auth()->user()->hasWriteAccess('supplies')) {
-        abort(403, 'Unauthorized action. Your account has read-only access to supplies.');
-    }
+        $this->requireSupplyWrite();
+
+        $variantColumns = (new Supply)->variantColumns();
+        foreach (array_diff(['dosage_form', 'strength'], $variantColumns) as $column) {
+            if ($request->filled($column)) {
+                throw ValidationException::withMessages([
+                    $column => 'Medicine variants are temporarily unavailable. Please contact your administrator before adding this item.',
+                ]);
+            }
+        }
 
         $name = trim($request->name);
         $category = trim($request->category);
@@ -218,13 +226,11 @@ class SupplyController extends Controller
         Supply::create([
             'name' => $name,
             'category' => $category,
-            'dosage_form' => $variant->dosage_form,
-            'strength' => $variant->strength,
             'description' => $request->input('description'),
             'quantity' => 0, // Starts at zero until a batch is deposited
             'min_stock' => $request->min_stock,
             'status' => 'Out of Stock'
-        ]);
+        ] + $variant->only($variantColumns));
 
         return redirect()->route(auth()->user()->role === 'admin' ? 'admin.supplies' : 'supplies.index')->with('success', 'Item catalog created successfully.');
     }

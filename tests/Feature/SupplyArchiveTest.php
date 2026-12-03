@@ -52,6 +52,22 @@ class SupplyArchiveTest extends TestCase
         $this->assertSoftDeleted($catalog);
     }
 
+    public function test_catalog_archive_works_before_the_medicine_variant_migration(): void
+    {
+        Schema::table('supplies', fn ($table) => $table->dropColumn(['dosage_form', 'strength']));
+        $catalog = $this->supply('Paracetamol', 0);
+        $pack = $this->supply('Paracetamol', 10);
+        $otherCategory = Supply::create(['name' => 'Paracetamol', 'category' => 'Other', 'quantity' => 8]);
+        $this->actingAs($this->user(true))->delete(route('supplies.archive-item', $catalog))
+            ->assertRedirect()->assertSessionHas('success');
+        $this->assertSoftDeleted($catalog);
+        $this->assertSoftDeleted($pack);
+        $this->assertNotSoftDeleted($otherCategory);
+        $this->assertDatabaseCount('supply_logs', 2);
+        $pack->restore();
+        $this->assertSame(10, $pack->fresh()->quantity);
+    }
+
     public function test_archiving_a_variant_preserves_other_forms_strengths_categories_and_legacy_stock(): void
     {
         $base = ['name' => 'Paracetamol', 'category' => 'Medicine', 'quantity' => 0, 'dosage_form' => 'Tablet', 'strength' => '500 mg'];
