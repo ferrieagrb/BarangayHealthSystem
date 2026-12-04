@@ -391,7 +391,7 @@ class BhwDiseaseMonitoringTest extends TestCase
         $this->assertTrue($access->canAccessCitizen($purokFourAssignee, $purokFourCitizen));
     }
 
-    public function test_bhw_can_assign_an_unassigned_citizen_within_the_same_purok_but_not_across_puroks(): void
+    public function test_bhw_can_assign_and_transfer_accessible_citizens_across_puroks(): void
     {
         $this->withoutMiddleware([
             SystemMaintenance::class,
@@ -411,7 +411,7 @@ class BhwDiseaseMonitoringTest extends TestCase
             $matchingCitizen = $this->createCitizen($purokOne, null, "Assign Resident {$number}");
             $matchingCitizen->update(['Citizen_Sex' => 'Female']);
         }
-        $otherPurokCitizen = $this->createCitizen($purokOne, null, 'Reject');
+        $otherPurokCitizen = $this->createCitizen($purokOne, $groupOne, 'Transfer');
         $foreignCitizen = $this->createCitizen($purokTwo, null, 'Foreign');
         $this->assertFalse(app(BhwCitizenAccess::class)->canAccessCitizen($bhw, $foreignCitizen));
 
@@ -460,9 +460,12 @@ class BhwDiseaseMonitoringTest extends TestCase
             ->put(route('citizen.update', $otherPurokCitizen->id), array_merge($payload, [
                 'subgroup_id' => $groupTwo->id,
             ]))
-            ->assertRedirect('/citizendetails/' . $otherPurokCitizen->id)
-            ->assertSessionHasErrors('subgroup_id');
-        $this->assertNull($otherPurokCitizen->fresh()->subgroup_id);
+            ->assertRedirect(route('citizenlist'))
+            ->assertSessionHasNoErrors();
+        $this->assertSame($groupTwo->id, $otherPurokCitizen->fresh()->subgroup_id);
+        $this->assertSame($purokTwo->name, $otherPurokCitizen->fresh()->Citizen_Purok);
+        $this->assertNull($otherPurokCitizen->fresh()->family_id);
+        $this->assertFalse(app(BhwCitizenAccess::class)->canAccessCitizen($bhw, $otherPurokCitizen->fresh()));
 
         $this->actingAs($bhw)
             ->put(route('citizen.update', $foreignCitizen->id), $payload)
@@ -478,6 +481,49 @@ class BhwDiseaseMonitoringTest extends TestCase
                 'Citizen_Sex' => 'Female',
             ])
             ->assertSessionHasErrors('Citizen_BirthDate');
+    }
+
+    public function test_bhw_edit_options_and_family_transfer_include_other_puroks(): void
+    {
+        $this->withoutMiddleware(EnsurePasswordIsChanged::class);
+        Schema::create('health_record_activity_logs', function (Blueprint $table) {
+            $table->id();
+            $table->string('action');
+            $table->unsignedBigInteger('citizen_id')->nullable();
+            $table->unsignedBigInteger('health_record_id')->nullable();
+            $table->text('description')->nullable();
+            $table->timestamps();
+        });
+        $source = Purok::create(['name' => 'Purok 4']);
+        $target = Purok::create(['name' => 'Purok 3']);
+        $sourceGroup = PurokSubgroup::create(['purok_id' => $source->id, 'name' => '4A']);
+        $targetGroup = PurokSubgroup::create(['purok_id' => $target->id, 'name' => '3A']);
+        $bhw = $this->createBhw();
+        $bhw->assignedSubgroups()->attach($sourceGroup->id);
+        $citizen = $this->createCitizen($source, $sourceGroup, 'Moving');
+        $family = \App\Models\Family::create([
+            'family_name' => 'Destination', 'family_code' => 'F3A-0001',
+            'purok_id' => $target->id, 'subgroup_id' => $targetGroup->id,
+        ]);
+
+        foreach (['citizendetails', 'citizen.show'] as $route) {
+            $this->actingAs($bhw)->get(route($route, $citizen->id))
+                ->assertOk()
+                ->assertViewHas('puroks', fn ($puroks) => $puroks->contains('id', $target->id))
+                ->assertViewHas('families', fn ($families) => $families->contains('id', $family->id));
+        }
+
+        $this->actingAs($bhw)->put(route('citizen.update', $citizen->id), [
+            'Citizen_FName' => 'Moving', 'Citizen_LName' => 'Test',
+            'Citizen_Purok' => $source->name,
+            'subgroup_id' => $sourceGroup->id, 'family_id' => $family->id,
+        ])->assertRedirect(route('citizenlist'))->assertSessionHasNoErrors();
+
+        $citizen->refresh();
+        $this->assertSame($family->id, $citizen->family_id);
+        $this->assertSame($targetGroup->id, $citizen->subgroup_id);
+        $this->assertSame($target->name, $citizen->Citizen_Purok);
+        $this->assertFalse(app(BhwCitizenAccess::class)->canAccessCitizen($bhw, $citizen));
     }
 
     public function test_small_results_are_suppressed_from_aggregate_details(): void
