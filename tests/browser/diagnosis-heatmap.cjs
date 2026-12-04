@@ -63,7 +63,7 @@ function pixels(page) {
             const page = await browser.newPage({ viewport: { width, height: 900 } });
             const errors = [];
             page.on('pageerror', error => errors.push(error.message));
-            await page.setContent(`<meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:16px;font:14px Arial;background:#fff}#map{height:420px;background:#eef4f7}</style><div id="map"></div>${controls('test')}`);
+            await page.setContent(`<meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:16px;font:14px Arial;background:#fff}#map{height:420px;background:#eef4f7}button{min-height:44px!important;padding:10px!important;background:white!important}</style><div id="map"></div>${controls('test')}`);
             await page.addStyleTag({ path: path.join(root, 'public/css/bhw/diagnosis-heatmap.css') });
             if (process.env.LEAFLET_SOURCE) {
                 await page.addStyleTag({ path: path.join(process.env.LEAFLET_SOURCE, 'leaflet.css') });
@@ -87,6 +87,11 @@ function pixels(page) {
             assert.ok(initial.red > 0 && initial.blue > 0, `Continuous color ramp: ${JSON.stringify(initial)}`);
             assert.equal(await page.locator('#testStatus').textContent(), '');
             assert.equal(await page.locator('.diagnosis-dot').count(), 4);
+            const dotStyles = await page.locator('.diagnosis-dot').evaluateAll(dots => dots.filter(dot => !dot.hidden).map(dot => ({
+                width:dot.getBoundingClientRect().width, height:dot.getBoundingClientRect().height, color:getComputedStyle(dot).backgroundColor,
+            })));
+            assert.ok(dotStyles.length > 0);
+            assert.ok(dotStyles.every(dot => dot.width <= 10 && dot.height <= 10 && dot.color !== 'rgb(255, 255, 255)'), 'Map dots must resist regular button sizes and theme colors');
             assert.equal(await page.locator('#testDiagnosisLegend span').count(), 2);
             await page.locator('.diagnosis-dot').first().click();
             assert.ok((await page.locator('.leaflet-popup-content').textContent()).includes('Cough'));
@@ -108,6 +113,22 @@ function pixels(page) {
             await page.evaluate(() => qaMap.setZoom(16));
             await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
             assert.ok((await pixels(page)).colored > 0, 'Heat survives pan and zoom');
+            for (const zoom of [13, 14, 15, 17]) {
+                await page.evaluate(zoom => qaMap.setZoom(zoom), zoom);
+                const safe = await page.evaluate(boundary => {
+                    let safe = true;
+                    qaMap.eachLayer(layer => {
+                        if (!(layer instanceof L.Marker)) return;
+                        const dot = layer.getElement()?.querySelector('.diagnosis-dot');
+                        if (!dot || dot.hidden || !/Purok A|Boundary only/.test(dot.getAttribute('aria-label'))) return;
+                        const point = layer.getLatLng();
+                        const clearance = DiagnosisHeatmap.boundaryClearance(point, boundary) / DiagnosisHeatmap.metersPerPixel(point.lat, qaMap.getZoom());
+                        if (clearance < dot.getBoundingClientRect().width / 2 + 5.5) safe = false;
+                    });
+                    return safe;
+                }, boundary);
+                assert.ok(safe, `Visible dots must remain inset from the boundary at zoom ${zoom}`);
+            }
             assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, 'Controls fit the viewport');
             await page.setViewportSize({ width: width - 30, height: 800 });
             await page.waitForFunction(() => {

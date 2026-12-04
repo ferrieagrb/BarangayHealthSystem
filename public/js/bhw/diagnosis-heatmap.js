@@ -61,6 +61,32 @@
         return inRing(point, polygon[0]) && !polygon.slice(1).some(hole => inRing(point, hole));
     }
 
+    function polygonClearance(point, polygon) {
+        const longitudeScale = Math.cos(point.lat * Math.PI / 180);
+        let minimum = Infinity;
+        polygon.forEach(ring => {
+            for (let i = 0; i < ring.length; i++) {
+                const a = ring[i], b = ring[(i + 1) % ring.length];
+                const ax = (a[0] - point.lng) * longitudeScale * 111320;
+                const ay = (a[1] - point.lat) * 111320;
+                const bx = (b[0] - point.lng) * longitudeScale * 111320;
+                const by = (b[1] - point.lat) * 111320;
+                const dx = bx - ax, dy = by - ay;
+                const length = dx * dx + dy * dy;
+                const t = length ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / length)) : 0;
+                minimum = Math.min(minimum, Math.hypot(ax + t * dx, ay + t * dy));
+            }
+        });
+        return minimum;
+    }
+
+    function boundaryClearance(point, boundary) {
+        const shapes = polygons(boundary);
+        if (!shapes.length) return Infinity;
+        const polygon = shapes.find(shape => inPolygon(point, shape));
+        return polygon ? polygonClearance(point, polygon) : 0;
+    }
+
     // These are representative area positions, never patient coordinates.
     // Seeded sampling keeps the scatter fixed across reloads, panning and zooming.
     function scatterLocations(area, count) {
@@ -94,6 +120,7 @@
         }
         const candidates = [];
         shapes.forEach(polygon => {
+            const interior = [];
             const outer = polygon[0];
             const west = Math.min(...outer.map(point => point[0]));
             const east = Math.max(...outer.map(point => point[0]));
@@ -103,8 +130,16 @@
             let accepted = 0;
             for (let attempt = 0; attempt < 8192 && accepted < target; attempt++) {
                 const point = { lat: south + random() * (north - south), lng: west + random() * (east - west) };
-                if (inPolygon(point, polygon)) { candidates.push(point); accepted++; }
+                if (inPolygon(point, polygon)) {
+                    interior.push({ point, clearance: polygonClearance(point, polygon) });
+                    accepted++;
+                }
             }
+            // Farthest-point sampling otherwise pushes dots against the edges.
+            // Keep an interior buffer, adapting to thin and irregular polygons.
+            const deepest = Math.max(0, ...interior.map(candidate => candidate.clearance));
+            const inset = Math.min(deepest * 0.65, Math.max(20, deepest * 0.2));
+            candidates.push(...interior.filter(candidate => candidate.clearance >= inset).map(candidate => candidate.point));
         });
         if (!candidates.length) return [];
         const positions = [candidates.splice(Math.floor(random() * candidates.length), 1)[0]];
@@ -184,5 +219,5 @@
         return state;
     }
 
-    root.DiagnosisHeatmap = { polygons, location, scatterLocations, metersPerPixel, density, render, controls, diagnosisColor };
+    root.DiagnosisHeatmap = { polygons, location, scatterLocations, boundaryClearance, metersPerPixel, density, render, controls, diagnosisColor };
 })(typeof window === 'undefined' ? globalThis : window);

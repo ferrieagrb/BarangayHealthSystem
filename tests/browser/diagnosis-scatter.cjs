@@ -67,14 +67,14 @@ test('Leaflet gives each diagnosis its own scattered marker and retains popup an
     const heat = sandbox.DiagnosisHeatmap;
     const markers = [];
     const toggle = { checked: true, addEventListener: (_event, callback) => { toggle.change = callback; } };
-    const map = { removeLayer: layer => { map.removed = layer; } };
+    const map = { getZoom: () => 15, on() {}, removeLayer: layer => { map.removed = layer; } };
     const group = { addTo() { return this; } };
     const popup = { setLatLng(point) { this.point = point; return this; }, setContent(content) { this.content = content; return this; }, openOn() {} };
     const context = {
         window: { DiagnosisHeatmap: heat },
         document: {
             getElementById: id => id.endsWith('Dots') ? toggle : null,
-            createElement: () => ({ style: {}, setAttribute() {}, append(...items) { this.children = items; }, addEventListener(_event, callback) { this.click = callback; } }),
+            createElement: () => ({ style: { setProperty(name, value) { this[name] = value; } }, setAttribute() {}, append(...items) { this.children = items; }, addEventListener(_event, callback) { this.click = callback; } }),
         },
         L: {
             layerGroup: () => group,
@@ -92,7 +92,8 @@ test('Leaflet gives each diagnosis its own scattered marker and retains popup an
     assert.equal(markers.length, 2);
     assert.notDeepEqual(plain(markers[0].point), plain(markers[1].point));
     const button = markers[0].options.icon.html;
-    assert.equal(button.style.backgroundColor, heat.diagnosisColor('Cough'));
+    assert.equal(button.style['--diagnosis-dot-color'], heat.diagnosisColor('Cough'));
+    assert.deepEqual(plain(markers[0].options.icon.iconSize), [10, 10]);
     button.click();
     assert.deepEqual(plain(popup.point), plain(markers[0].point));
     assert.equal(popup.content.children[0].textContent, 'Cough');
@@ -100,4 +101,21 @@ test('Leaflet gives each diagnosis its own scattered marker and retains popup an
     toggle.checked = false;
     toggle.change();
     assert.equal(map.removed, group);
+});
+
+test('scatter keeps a useful inset from outer edges and hole boundaries', () => {
+    const boundary = { type: 'Polygon', coordinates: [square(120.85, 14.06, 0.003), square(120.851, 14.061, 0.001)] };
+    const points = scatter({ boundary }, 20);
+    assert.equal(points.length, 20);
+    for (const point of points) {
+        assert.ok(sandbox.DiagnosisHeatmap.boundaryClearance(point, boundary) >= 20, 'Dots must have at least a 20m interior buffer where the polygon permits it');
+    }
+    assert.equal(sandbox.DiagnosisHeatmap.boundaryClearance({ lat:14.0615, lng:120.8515 }, boundary), 0, 'A hole is outside the permitted interior');
+});
+
+test('thin polygons retain interior dots without putting their centers on the edge', () => {
+    const boundary = { type:'Polygon', coordinates:[[[120.85,14.06],[120.85003,14.06],[120.85003,14.063],[120.85,14.063],[120.85,14.06]]] };
+    const points = scatter({ boundary }, 5);
+    assert.equal(points.length, 5);
+    assert.ok(points.every(point => sandbox.DiagnosisHeatmap.boundaryClearance(point, boundary) > 0.9));
 });

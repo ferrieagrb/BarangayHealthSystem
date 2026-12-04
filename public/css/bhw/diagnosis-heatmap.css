@@ -8,7 +8,26 @@
 .diagnosis-heatmap-note, .diagnosis-heatmap-status { margin: 8px 0 !important; color: var(--theme-muted, #475569) !important; font-size: 13px !important; line-height: 1.5; }
 .diagnosis-heatmap-status:empty { display: none; }
 .diagnosis-heatmap-canvas { position: absolute; pointer-events: none; }
-.diagnosis-dot-marker .diagnosis-dot { display: block; box-sizing: border-box; width: 16px; height: 16px; min-width: 0; padding: 0; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 1px 4px #0f172a99; cursor: pointer; }
+.diagnosis-dot-marker { display: grid; place-items: center; }
+/* Map symbols must not inherit the page's 44px button targets or theme fills. */
+.leaflet-container .diagnosis-dot-marker .diagnosis-dot {
+    display: block;
+    box-sizing: border-box;
+    width: var(--diagnosis-dot-size, 10px) !important;
+    height: var(--diagnosis-dot-size, 10px) !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: 10px !important;
+    max-height: 10px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 1px solid #fff !important;
+    border-radius: 50% !important;
+    background: var(--diagnosis-dot-color) !important;
+    box-shadow: 0 1px 2px #0f172a66 !important;
+    cursor: pointer;
+}
+.leaflet-container .diagnosis-dot-marker .diagnosis-dot[hidden] { display: none !important; }
 .diagnosis-dot:focus-visible { outline: 3px solid #0f172a; outline-offset: 2px; }
 .diagnosis-type-key { padding: 12px; background: var(--theme-raised, #f8fafc); border: 1px solid var(--theme-border, #e2e8f0); border-radius: 8px; color: var(--theme-text, #334155); font-size: 13px; }
 .diagnosis-type-legend { display: flex; flex-wrap: wrap; gap: 10px 18px; max-height: 150px; overflow-y: auto; margin-top: 8px; }
