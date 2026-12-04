@@ -34,6 +34,7 @@
     heat.addDiagnosisDots = function (map, areas, prefix) {
         const dots = L.layerGroup().addTo(map);
         const types = new Map();
+        const markerSizes = [];
         areas.forEach(area => {
             const entries = (area.diagnoses || []).filter(entry => Number(entry.count) > 0)
                 .sort((a, b) => a.diagnosis.localeCompare(b.diagnosis));
@@ -47,7 +48,8 @@
                 const dot = document.createElement('button');
                 dot.type = 'button';
                 dot.className = 'diagnosis-dot';
-                dot.style.backgroundColor = heat.diagnosisColor(name);
+                dot.style.setProperty('--diagnosis-dot-color', heat.diagnosisColor(name));
+                markerSizes.push({ dot, position, clearance: heat.boundaryClearance(position, area.boundary || area.dot_boundary) });
                 dot.title = `${name}: ${entry.count} diagnosis records`;
                 dot.setAttribute('aria-label', `${area.label || area.name}: ${dot.title}`);
                 L.DomEvent.disableClickPropagation(dot);
@@ -63,11 +65,20 @@
                     L.popup().setLatLng([position.lat, position.lng]).setContent(popup).openOn(map);
                 });
                 L.marker([position.lat, position.lng], {
-                    icon: L.divIcon({ html: dot, className: 'diagnosis-dot-marker', iconSize: [16, 16], iconAnchor: [8, 8] }),
+                    icon: L.divIcon({ html: dot, className: 'diagnosis-dot-marker', iconSize: [10, 10], iconAnchor: [5, 5] }),
                     keyboard: false, zIndexOffset: 500
                 }).addTo(dots);
             });
         });
+        const resizeDots = () => {
+            markerSizes.forEach(({ dot, position, clearance }) => {
+                const size = Math.min(10, Math.floor(2 * (clearance / heat.metersPerPixel(position.lat, map.getZoom()) - 6)));
+                dot.hidden = size < 4;
+                dot.style.setProperty('--diagnosis-dot-size', Math.max(4, size) + 'px');
+            });
+        };
+        map.on('zoomend', resizeDots);
+        resizeDots();
         const legend = document.getElementById(prefix + 'DiagnosisLegend');
         if (legend) {
             legend.replaceChildren();
