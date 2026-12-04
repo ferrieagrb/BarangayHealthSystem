@@ -857,14 +857,8 @@ class CitizenController extends Controller
 
         $this->authorizeCitizenEdit($citizen);
         $canEdit = $this->canEditCitizen($citizen);
-        $access = app(BhwCitizenAccess::class);
         $familiesQuery = Family::with(['purok', 'subgroup'])->orderBy('family_name');
         $puroks = Purok::orderedWithSubgroups();
-        if (Auth::user()?->role === 'bhw') {
-            $motherPurokId = $access->motherPurok($citizen)?->id;
-            $familiesQuery->where('purok_id', $motherPurokId ?? 0);
-            $puroks = $puroks->where('id', $motherPurokId)->values();
-        }
         $families = $familiesQuery->get();
 
         $availableMedicines = Supply::medicineOptions()
@@ -914,14 +908,8 @@ class CitizenController extends Controller
         ])->findOrFail($id);
 
         $canEdit = $this->canEditCitizen($citizen);
-        $access = app(BhwCitizenAccess::class);
         $familiesQuery = Family::with(['purok', 'subgroup'])->orderBy('family_name');
         $puroks = Purok::orderedWithSubgroups();
-        if (Auth::user()?->role === 'bhw') {
-            $motherPurokId = $access->motherPurok($citizen)?->id;
-            $familiesQuery->where('purok_id', $motherPurokId ?? 0);
-            $puroks = $puroks->where('id', $motherPurokId)->values();
-        }
         $families = $familiesQuery->get();
 
         $availableMedicines = Supply::medicineOptions()
@@ -1100,41 +1088,26 @@ class CitizenController extends Controller
         $family = !empty($validated['family_id'])
             ? Family::with(['purok', 'subgroup'])->findOrFail($validated['family_id'])
             : null;
-        $user = Auth::user();
-        $isBhw = $user?->role === 'bhw';
-        $access = app(BhwCitizenAccess::class);
-        $motherPurok = $access->motherPurok($citizen);
         $currentSubgroupId = $citizen->subgroup_id ?? $citizen->family?->subgroup_id;
 
         if ($family) {
             $familySubgroupMismatch = $family->subgroup
                 && (int) $family->subgroup->purok_id !== (int) $family->purok_id;
-            if ($isBhw && (
-                !$motherPurok
-                || (int) $family->purok_id !== (int) $motherPurok->id
-                || $familySubgroupMismatch
-            )) {
-                return back()->withErrors(['family_id' => 'The selected family must belong to the citizen\'s mother Purok.'])->withInput();
+            if (!$family->purok || $familySubgroupMismatch) {
+                return back()->withErrors(['family_id' => 'The selected family must have a valid Purok and matching subgroup.'])->withInput();
             }
 
             $validated['family_id'] = $family->id;
             $validated['subgroup_id'] = $family->subgroup_id;
-            if (!$isBhw) {
-                $validated['Citizen_Purok'] = $family->purok->name;
-            }
+            $validated['Citizen_Purok'] = $family->purok->name;
         } elseif (!empty($validated['subgroup_id'])) {
             $manualSubgroup = PurokSubgroup::with('purok')->findOrFail($validated['subgroup_id']);
-            if (!$manualSubgroup->purok
-                || ($isBhw
-                    ? (!$motherPurok || (int) $manualSubgroup->purok_id !== (int) $motherPurok->id)
-                    : $manualSubgroup->purok->name !== ($validated['Citizen_Purok'] ?? $citizen->Citizen_Purok))) {
+            if (!$manualSubgroup->purok) {
                 return back()->withErrors(['subgroup_id' => 'The selected subgroup must belong to the selected Purok.'])->withInput();
             }
 
             $validated['family_id'] = null;
-            if (!$isBhw) {
-                $validated['Citizen_Purok'] = $manualSubgroup->purok->name;
-            }
+            $validated['Citizen_Purok'] = $manualSubgroup->purok->name;
         } else {
             if ($currentSubgroupId !== null) {
                 return back()->withErrors(['subgroup_id' => 'An assigned citizen must remain assigned to a subgroup or family.'])->withInput();
@@ -1142,10 +1115,6 @@ class CitizenController extends Controller
 
             $validated['family_id'] = null;
             $validated['subgroup_id'] = null;
-        }
-
-        if ($isBhw) {
-            $validated['Citizen_Purok'] = $citizen->Citizen_Purok;
         }
 
         $assignmentChanged = $citizen->family_id !== ($validated['family_id'] ?? null)
