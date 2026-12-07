@@ -3,6 +3,7 @@
 @section('title', 'User Management')
 
 @section('CSSown')
+@include('partials.live-search-assets')
 <link rel="stylesheet" href="{{ asset('css/superadmin/users.css') }}?v={{ filemtime(public_path('css/superadmin/users.css')) }}">
 @endsection
 
@@ -84,12 +85,12 @@
             </div>
         </div>
 
-        <form method="GET" action="{{ route('superadmin.users') }}" class="users-search-form">
+        <form method="GET" action="{{ route('superadmin.users') }}" class="users-search-form" data-live-search="superadmin-user-search-results">
             @if($showArchived)
                 <input type="hidden" name="archived" value="1">
             @endif
-            <input type="search" name="search" value="{{ request('search') }}" placeholder="Search name, email or username..." aria-label="Search users">
-            <select name="role" aria-label="Filter by role">
+            <input type="search" name="search" data-live-search-input value="{{ request('search') }}" placeholder="Search name, email or username..." aria-label="Search users">
+            <select name="role" aria-label="Filter by role" data-live-search-change>
                 @foreach(['all' => 'All roles', 'superadmin' => 'Super Admin', 'admin' => 'Admin', 'bhw' => 'Barangay Health Worker', 'citizen' => 'Citizen'] as $value => $label)
                     <option value="{{ $value }}" @selected(request('role', 'all') === $value)>{{ $label }}</option>
                 @endforeach
@@ -103,6 +104,7 @@
             @endif
         </form>
 
+        <div id="superadmin-user-search-results">
         <div class="table-responsive">
             <table>
                 <thead>
@@ -253,6 +255,7 @@
                 {{ $users->links('partials.pagination') }}
             </div>
         @endif
+        </div>
     </section>
 </div>
 

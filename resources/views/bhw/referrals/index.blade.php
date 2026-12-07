@@ -3,6 +3,7 @@
 @section('CSSown')
 <link rel="stylesheet" href="{{ asset('css/bhw/referral.css') }}?v={{ filemtime(public_path('css/bhw/referral.css')) }}">
 <link rel="stylesheet" href="{{ asset('css/bhw/shared-ui.css') }}">
+@include('partials.live-search-assets')
 @endsection
 
 @section('content')
@@ -26,13 +27,13 @@
     @endif
 
     <div class="toolbar referral-toolbar">
-        <form method="GET" action="{{ route('referrals.index') }}" class="search-box referral-search">
+        <form method="GET" action="{{ route('referrals.index') }}" class="search-box referral-search" data-live-search="referral-search-results">
             @if(($filter ?? 'all') !== 'all')
                 <input type="hidden" name="filter" value="{{ $filter }}">
             @endif
             <div class="referral-search-field">
                 <i class="bx bx-search" aria-hidden="true"></i>
-                <input type="search" name="search" aria-label="Search referral records by patient name"
+                <input type="search" name="search" data-live-search-input aria-label="Search referral records by patient name"
                     placeholder="Search patient..." value="{{ $search ?? '' }}">
             </div>
             <button type="submit" class="btn-primary">Search</button>
@@ -50,7 +51,7 @@
         @endif
     </div>
 
-    <div class="table-container referral-results">
+    <div class="table-container referral-results" id="referral-search-results">
         <table class="bhw-referrals-table" role="table" aria-label="Generated referral records">
             <thead role="rowgroup">
                 <tr role="row">

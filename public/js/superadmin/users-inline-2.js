@@ -114,20 +114,19 @@ document.addEventListener('DOMContentLoaded', function () {
         openAddButton.addEventListener('click', openAddModal);
     }
 
-    // Open Edit User modal and populate its fields.
-    document.querySelectorAll('.js-edit-user').forEach(function (button) {
-        button.addEventListener('click', function () {
-            openEditModal(button);
-        });
-    });
+    document.getElementById('superadmin-user-search-results')?.addEventListener('click', function (event) {
+        const button = event.target.closest('.js-edit-user, .js-reset-user');
+        if (!button) return;
 
-    document.querySelectorAll('.js-reset-user').forEach(function (button) {
-        button.addEventListener('click', function () {
-            document.getElementById('resetPasswordForm').action = `/superadmin/users/${encodeURIComponent(button.dataset.id)}/reset-password`;
-            document.getElementById('reset_user_name').textContent = button.dataset.name || '';
-            document.getElementById('reset_confirm_password').value = '';
-            openModal(resetModal);
-        });
+        if (button.matches('.js-edit-user')) {
+            openEditModal(button);
+            return;
+        }
+
+        document.getElementById('resetPasswordForm').action = `/superadmin/users/${encodeURIComponent(button.dataset.id)}/reset-password`;
+        document.getElementById('reset_user_name').textContent = button.dataset.name || '';
+        document.getElementById('reset_confirm_password').value = '';
+        openModal(resetModal);
     });
 
     // Close modal using its Close or Cancel button.

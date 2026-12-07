@@ -132,7 +132,8 @@
             ];
         @endphp
         @if(request('export_format') !== 'pdf')
-        <form class="report-panel report-builder no-print" method="GET" action="{{ route('bhw.reports') }}" id="reportBuilder">
+        @include('partials.live-search-assets')
+        <form class="report-panel report-builder no-print" method="GET" action="{{ route('bhw.reports') }}" id="reportBuilder" data-live-search="printableReport">
             <h2>Report Builder</h2>
             <p>Select a report and adjust only the filters that apply to it.</p>
             @if($errors->any())
@@ -187,7 +188,7 @@
                     </div>
                     <div class="report-field" data-reports="citizens,health_records,immunization,diagnosis_summary,diagnosis_by_purok">
                         <label for="reportSearch">Search citizens</label>
-                        <input id="reportSearch" type="search" name="search" value="{{ request('search') }}" placeholder="Name or citizen ID">
+                        <input id="reportSearch" type="search" name="search" data-live-search-input value="{{ request('search') }}" placeholder="Name or citizen ID">
                     </div>
                     <div class="report-field" data-reports="citizens">
                         <label for="citizenStatus">Citizen status</label>

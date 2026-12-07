@@ -1,6 +1,7 @@
 @extends('templates.admin')
 
 @section('CSSown')
+@include('partials.live-search-assets')
 <link rel="stylesheet" href="{{ asset('css/admin/admin_users.css') }}?v={{ filemtime(public_path('css/admin/admin_users.css')) }}">
 @endsection
 
@@ -53,28 +54,30 @@
 <div class="toolbar">
     <div class="toolbar-left">
         <div class="search-box">
-            <form method="GET" action="{{ route('admin.users') }}">
-                <input type="text"
+            <form method="GET" action="{{ route('admin.users') }}" id="adminUserSearch" data-live-search="admin-user-search-results">
+                @if($showArchived)
+                    <input type="hidden" name="archived" value="1">
+                @endif
+                <input type="search"
                     name="search"
                     value="{{ request('search') }}"
                     placeholder="Search user name or email"
-                    data-csp-action="submitForm" data-csp-event="input">
+                    aria-label="Search users by name or email"
+                    data-live-search-input>
             </form>
         </div>
 
         <div class="filter-box">
-            <form method="GET" action="{{ route('admin.users') }}">
-                <select name="role" data-csp-action="submitForm" data-csp-event="change">
-                    <option value="">All Roles</option>
-                    <option value="admin" {{ request('role') == 'admin' ? 'selected' : '' }}>Admin</option>
-                    <option value="bhw" {{ request('role') == 'bhw' ? 'selected' : '' }}>Barangay Health Worker</option>
-                </select>
-            </form>
+            <select name="role" form="adminUserSearch" aria-label="Filter by role" data-live-search-change>
+                <option value="">All Roles</option>
+                <option value="admin" {{ request('role') == 'admin' ? 'selected' : '' }}>Admin</option>
+                <option value="bhw" {{ request('role') == 'bhw' ? 'selected' : '' }}>Barangay Health Worker</option>
+            </select>
         </div>
     </div>
 </div>
 
-<div class="table-container">
+<div class="table-container" id="admin-user-search-results">
 
     <div class="table-header" style="display:flex; justify-content:space-between; align-items:center;">
         <div>
