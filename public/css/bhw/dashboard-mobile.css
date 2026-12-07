@@ -1,4 +1,19 @@
-/* Dashboard-only adjustments. Desktop presentation remains in home.css. */
+.bhw-home .home-map-panel { margin-bottom: 18px; }
+.bhw-home .home-map-tools:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.bhw-home .home-map-tools :is(select, button) {
+    min-height: 44px;
+    padding: 6px 10px;
+    border: 1px solid var(--theme-border, #dce4ee);
+    border-radius: 8px;
+    background: var(--theme-raised, #f1f5f9);
+    color: var(--theme-text, #172b4d);
+    font: inherit;
+}
+
+@media (min-width: 769px) {
+    .bhw-home .home-visual[open] > summary { display: none; }
+}
+
 @media (max-width: 1024px) {
     .bhw-home { min-width: 0; line-height: 1.5; }
     .bhw-home :is(.home-grid, .summary-cards) {
@@ -29,9 +44,7 @@
     .bhw-home :is(.home-list-item small, .home-list-item time, .summary-card > small) { font-size: 14px; }
     .bhw-home .home-status {
         display: inline-block;
-        max-width: 100%;
-        white-space: normal;
-        overflow-wrap: anywhere;
+        flex-shrink: 0;
         font-size: 13px;
     }
     .bhw-home .dashboard-card-trend {
@@ -40,9 +53,6 @@
     }
     .bhw-home .dashboard-card-trend :is(b, small) { font-size: 12px; }
     .bhw-home .heatmap-legend { flex-wrap: wrap; gap: 8px 16px; }
-
-    /* Override the shared mobile table minimum; keep headers available to
-       assistive technology while showing a label beside each stacked value. */
     .main-content .bhw-home .home-table {
         display: block;
         width: 100%;
@@ -58,6 +68,124 @@
         clip-path: inset(50%);
         white-space: nowrap;
     }
+}
+
+@media (max-width: 768px) {
+    .bhw-home .page-top { margin-bottom: 14px; }
+    .bhw-home .home-grid { gap: 12px; }
+    .dashboard #bhwSidebar ~ .main-content .bhw-home .summary-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px;
+        margin-bottom: 14px;
+    }
+    .bhw-home .summary-card { padding: 12px; }
+    .bhw-home .summary-card span { margin-bottom: 3px; }
+    .bhw-home .summary-card strong { font-size: clamp(18px, 5vw, 24px); line-height: 1.25; }
+    .bhw-home .dashboard-card-trend { margin: 4px 0 0; gap: 3px 5px; }
+    .bhw-home .dashboard-card-trend b { padding: 2px 5px; }
+    .bhw-home :is(.summary-card > small, .page-title-group > p, .home-referrals .home-card-header p) { display: none; }
+
+    .bhw-home .home-card { padding: 14px; }
+    .bhw-home .home-referrals { margin-bottom: 10px; }
+    .bhw-home .home-card-header { align-items: center; gap: 3px 12px; margin-bottom: 4px; }
+    .bhw-home .home-card-header > div { flex: 1 1 140px; }
+    .bhw-home .home-card-header a { font-size: 13px; }
+    .bhw-home .home-referrals .home-card-header { flex-wrap: nowrap; }
+    .bhw-home .home-referrals .home-card-header > div { flex-basis: 0; }
+    .bhw-home .home-referrals .home-card-header a { flex-shrink: 0; }
+    .bhw-home .home-list { gap: 0; }
+    .bhw-home .home-list-item { flex-wrap: nowrap; align-items: center; gap: 8px; padding: 8px 0; border: 0; border-radius: 0; }
+    .bhw-home .home-list-item + .home-list-item { border-top: 1px solid var(--theme-border, #e2e8f0); }
+    .bhw-home .home-list-item > div { flex: 1 1 auto; }
+    .bhw-home .home-list-item :is(small, time) { font-size: 12px; }
+    .bhw-home .home-list-item time { flex-shrink: 0; }
+    .bhw-home .home-list-item:nth-child(n+4) { display: none; }
+    .bhw-home .home-empty { padding: 8px 0; }
+
+    .bhw-home :is(.home-map-panel, .home-diagnosis-panel) {
+        margin-bottom: 8px;
+        padding: 0;
+        border: 1px solid var(--theme-border, #dce4ee);
+        border-radius: var(--bhw-radius, 12px);
+        background: var(--theme-surface, #fff);
+    }
+    .bhw-home .home-visual > summary {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 1px 10px;
+        padding: 9px 12px;
+        cursor: pointer;
+        list-style: none;
+    }
+    .bhw-home .home-visual > summary::-webkit-details-marker { display: none; }
+    .bhw-home .home-visual > summary strong { font-size: 15px; font-weight: 600; }
+    .bhw-home .home-visual > summary small { color: var(--theme-muted, #475569); font-size: 12px; }
+    .bhw-home .home-visual > summary::after {
+        content: '';
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        width: 8px;
+        height: 8px;
+        margin-right: 3px;
+        border: solid currentColor;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+    }
+    .bhw-home .home-visual[open] > summary::after { transform: rotate(225deg); }
+    .bhw-home .home-visual[open] { padding: 0 12px 12px; }
+    .bhw-home .home-visual[open] > summary { margin: 0 -12px 8px; border-bottom: 1px solid var(--theme-border, #e2e8f0); }
+    .bhw-home .home-map-panel .home-card-header > div { display: none; }
+    .bhw-home .home-map { height: clamp(320px, 54svh, 440px); }
+    .bhw-home .home-map-tools :is(select, button) { flex: 1 1 auto; width: auto; }
+    .bhw-home .diagnosis-heatmap-controls label[for="bhwHeatmapRadius"] {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        flex-basis: 100%;
+    }
+    .bhw-home #bhwHeatmapRadius { width: 100%; min-width: 0; min-height: 44px; margin: 0; }
+    .bhw-home .dashboard-diagnosis { margin-bottom: 0; }
+    .bhw-home .dashboard-diagnosis-heading h2 { display: none; }
+    .bhw-home .dashboard-diagnosis-grid { gap: 8px; }
+    .bhw-home .dashboard-diagnosis-card { padding: 12px; }
+    .bhw-home .dashboard-diagnosis-chart { min-height: 220px; }
+    .bhw-home .dashboard-diagnosis-empty { display: block; min-height: 0; padding: 0; text-align: left; }
+    .bhw-home .dashboard-diagnosis-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .bhw-home .dashboard-diagnosis-metrics > div { padding: 6px; overflow-wrap: anywhere; }
+    .bhw-home .dashboard-diagnosis-metrics strong { font-size: 18px; }
+
+    .bhw-home .home-table tbody { display: block; }
+    .bhw-home .home-table tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas: 'patient date' 'author date';
+        gap: 2px 10px;
+        min-width: 0;
+        padding: 8px 0;
+    }
+    .bhw-home .home-table tr + tr { border-top: 1px solid var(--theme-border, #e2e8f0); }
+    .bhw-home .home-table tbody tr:nth-child(n+4) { display: none; }
+    .bhw-home .home-table td {
+        display: block;
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        font-size: 13px;
+        line-height: 1.35;
+    }
+    body.theme-dark .bhw-home .home-table td { background-color: transparent !important; }
+    .bhw-home .home-referral-patient { grid-area: patient; font-weight: 600; }
+    .bhw-home .home-table :is(.home-referral-author, .home-referral-date) { color: var(--theme-muted, #475569); font-size: 12px; }
+    .bhw-home .home-referral-author { grid-area: author; }
+    .bhw-home .home-referral-author::before { content: 'By '; }
+    .bhw-home .home-referral-date { grid-area: date; align-self: start; text-align: right; }
+    .bhw-home .home-table .home-empty { grid-column: 1 / -1; }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .bhw-home .summary-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .bhw-home .home-table tbody { display: grid; gap: 14px; }
     .bhw-home .home-table tr {
         display: block;
@@ -86,17 +214,4 @@
     }
     body.theme-dark .bhw-home .home-table tr { border-color: var(--theme-border); }
     body.theme-dark .bhw-home .home-table td[data-label]::before { color: var(--theme-muted); }
-}
-
-@media (min-width: 641px) and (max-width: 1024px) {
-    .bhw-home .summary-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (max-width: 480px) {
-    .bhw-home .home-card { padding: 14px; }
-    .bhw-home .home-card-header { flex-direction: column; gap: 6px; }
-    .bhw-home .home-card-header > div { flex: 0 1 auto; }
-    .bhw-home .home-list-item { flex-direction: column; }
-    .bhw-home .home-list-item > div { flex: 0 1 auto; width: 100%; }
-    .bhw-home .home-map { height: 300px; }
 }

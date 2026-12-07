@@ -9,7 +9,7 @@
 
 @section('content')
 
-<div class="page-top">
+<div class="page-top citizen-details-heading">
 
     <div class="page-title">
 
@@ -31,7 +31,7 @@
     </div>
 </div>
 
-<div class="info-card">
+<div class="info-card citizen-details-card">
     <div class="card">
         <form id="vaccinationForm" method="POST" action="{{ route('citizen.vaccination.store', $citizen->id) }}" data-citizen-birth-date="{{ $citizen->validBirthDate()?->format('Y-m-d') ?? '' }}">
             @csrf
@@ -1235,5 +1235,6 @@ if (document.readyState === 'loading') {
 <script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/bhw/citizendetails-inline-3.js') }}?v={{ filemtime(public_path('js/bhw/citizendetails-inline-3.js')) }}"></script>
 
 <script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/bhw/citizendetails-inline-4.js') }}?v={{ filemtime(public_path('js/bhw/citizendetails-inline-4.js')) }}"></script>
+
 
 @endsection

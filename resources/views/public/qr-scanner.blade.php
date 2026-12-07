@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
-    <link rel="stylesheet" href="{{ asset('css/citizenhome.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/citizenhome.css') }}?v={{ filemtime(public_path('css/citizenhome.css')) }}">
     @include('partials.button-action-assets')
     <style nonce="{{ request()->attributes->get('csp_nonce') }}">
         .public-qr { color: #172033; }
@@ -42,8 +42,16 @@
         .public-qr-table th, .public-qr-table td { padding: 10px 8px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
         .public-qr-table th { background: #f8fafc; color: #475569; white-space: nowrap; }
         .public-qr-empty { padding: 20px 10px; border: 1px dashed #cbd5e1; border-radius: 9px; color: #64748b; text-align: center; }
-        @media (max-width: 760px) { .public-qr-layout { grid-template-columns: 1fr; } .public-qr-panel { padding: 17px; } }
-        @media (max-width: 440px) { .public-qr-facts { grid-template-columns: 1fr; } .public-qr-actions > * { flex: 1 1 100%; } }
+        @media screen and (max-width: 768px) {
+            .public-qr-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+            .public-qr-panel { padding: clamp(14px, 4vw, 20px); }
+            .public-qr-input-group input:not([type="file"]) { font-size: 16px; }
+            .public-qr-actions .public-qr-button { min-height: 44px !important; }
+        }
+        @media screen and (max-width: 440px) {
+            .public-qr-facts { grid-template-columns: minmax(0, 1fr); }
+            .public-qr-actions > * { flex: 1 1 100%; }
+        }
     </style>
 @include('partials.favicon')
     <link rel="stylesheet" href="{{ asset('css/typography.css') }}">

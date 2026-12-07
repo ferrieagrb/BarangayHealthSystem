@@ -12,6 +12,7 @@
         touch-action: none;
     }
     .bhw-mobile-backdrop[hidden] { display: none; }
+    #bhwSidebar:not(.collapsed) { display: none !important; }
     #bhwSidebar { overscroll-behavior-y: contain; }
     #bhwSidebar .top { position: sticky; top: 0; z-index: 2; background: inherit; }
     #bhwSidebar .topbutton { min-height: 44px; }
@@ -19,10 +20,28 @@
     #bhwSidebar .sidebar-bottom { padding-bottom: env(safe-area-inset-bottom); }
     #bhwSidebar a[aria-current="page"] { background: rgba(255, 255, 255, .1); box-shadow: inset 3px 0 #00bcb2; }
 
-    #bhwSidebar ~ .main-content {
+    .dashboard #bhwSidebar.sidebar ~ .main-content {
+        width: 100% !important;
+        margin-left: 0 !important;
         min-width: 0;
         overflow-wrap: anywhere;
     }
+    #bhwMobileMenuButton:not([hidden]) {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 6px;
+        min-height: 44px;
+        padding: 0 12px;
+        border: 1px solid var(--theme-border, #dce4ee);
+        border-radius: 8px;
+        background: var(--theme-surface, #fff);
+        color: inherit;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+    }
+    #bhwMobileMenuButton i { font-size: 22px; }
     #bhwSidebar ~ .main-content :is(.main, .content-wrapper, .qr-page, .batch-release-page, .settings-container) {
         width: 100%;
         min-width: 0;
@@ -95,10 +114,43 @@
     #bhwSidebar ~ .main-content .bhw-mobile-table-scroll .report-details-table { min-width: 1500px; }
     #bhwSidebar ~ .main-content .bhw-mobile-table-scroll .pack-table { min-width: 780px; }
     #bhwSidebar ~ .main-content :is(.analytics-panel, .archive-card, .batch-release-assignments) { min-width: 0; }
-    #bhwSidebar ~ .main-content .archive-card { overflow: visible; }
     #bhwSidebar ~ .main-content :is(.log-table, .archive-table) :is(td, th) { padding: 10px; }
 
     /* Clinical details: keep field labels and action controls out of narrow rows. */
+    #bhwSidebar ~ .main-content .citizen-details-heading { margin-bottom: 14px; }
+    #bhwSidebar ~ .main-content .citizen-details-heading .right {
+        justify-content: flex-start;
+        align-items: stretch;
+    }
+    .citizen-details-heading .right > :is(a, button) {
+        flex: 0 1 auto;
+        min-height: 44px !important;
+    }
+    #bhwSidebar ~ .main-content .citizen-details-card {
+        padding: clamp(14px, 4vw, 20px);
+        border-color: var(--theme-border);
+        border-radius: 14px;
+    }
+    .citizen-details-card > .card {
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+    }
+    .citizen-details-card #citizenForm > h2 {
+        padding: 12px 14px;
+        border: 1px solid var(--theme-border);
+        border-radius: 10px;
+        background: var(--theme-raised);
+        color: var(--theme-text);
+    }
+    .citizen-details-card .citizen-section-title {
+        border-color: var(--theme-border);
+        color: var(--theme-text);
+    }
+    .citizen-details-card .citizen-photo-frame {
+        background: var(--theme-raised);
+        color: var(--theme-muted);
+    }
     #bhwSidebar ~ .main-content :is(.family-info-row, .immunization-fields, .qr-info-grid) { grid-template-columns: minmax(0, 1fr) !important; }
     #bhwSidebar ~ .main-content :is(.diagnosis-history-top, .family-info-field, .medicine-option, .edit-assignment-option) { flex-wrap: wrap; gap: 8px; }
     #bhwSidebar ~ .main-content :is(.diagnosis-vitals, .maintenance-vitals) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -145,9 +197,30 @@
     #bhwSidebar ~ .main-content dialog.family-modal :is(.modal-header, .modal-footer) { flex-wrap: wrap; gap: 10px; }
     #bhwSidebar ~ .main-content :is(.settings-header, .settings-card-header) { padding: 16px; }
     #bhwSidebar ~ .main-content .security-row { align-items: flex-start; }
-    /* Six referral columns were squeezing descriptions and controls into short
-       fragments. Show each record as a labeled card on phones and small tablets. */
-    #bhwSidebar ~ .main-content .bhw-referrals-page .table-container { padding: 12px; }
+    #bhwSidebar ~ .main-content .bhw-referrals-page .page-top { margin-bottom: 14px; }
+    #bhwSidebar ~ .main-content .bhw-referrals-page .referral-generate {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+        min-height: 44px !important;
+        border-radius: 14px;
+    }
+    #bhwSidebar ~ .main-content .bhw-referrals-page .referral-toolbar {
+        margin-bottom: 14px;
+        padding: 12px;
+        border: 1px solid var(--theme-border);
+        background: var(--theme-surface);
+    }
+    #bhwSidebar ~ .main-content .referral-search { max-width: none; }
+    #bhwSidebar ~ .main-content .referral-search button { min-height: 44px; border-radius: 12px; }
+    #bhwSidebar ~ .main-content .bhw-referrals-page .referral-results {
+        padding: 0;
+        border: 0;
+        background: transparent !important;
+        box-shadow: none;
+    }
     #bhwSidebar ~ .main-content .bhw-referrals-table {
         display: block;
         width: 100%;
@@ -163,63 +236,75 @@
         clip-path: inset(50%);
         white-space: nowrap;
     }
-    #bhwSidebar ~ .main-content .bhw-referrals-table tbody { display: grid; gap: 16px; }
+    #bhwSidebar ~ .main-content .bhw-referrals-table tbody { display: grid; gap: 10px; }
     #bhwSidebar ~ .main-content .bhw-referrals-table tbody tr {
-        display: block;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas: 'date date' 'patient patient' 'author download';
+        align-items: center;
+        gap: 6px 8px;
         min-width: 0;
-        padding: 14px;
-        border: 1px solid var(--bhw-border, #dce4ee);
-        border-radius: 10px;
+        padding: 12px;
+        border: 1px solid var(--theme-border);
+        border-radius: 14px;
+        background: var(--theme-surface);
     }
     #bhwSidebar ~ .main-content .bhw-referrals-table td {
         display: block;
-        padding: 9px 0;
+        min-width: 0;
+        padding: 0;
         border: 0;
-        font-size: 16px;
-        line-height: 1.6;
-        white-space: normal;
-        word-break: normal;
-        overflow-wrap: break-word;
-    }
-    #bhwSidebar ~ .main-content .bhw-referrals-table td[data-label]::before {
-        content: attr(data-label);
-        display: block;
-        margin-bottom: 5px;
-        color: var(--bhw-muted, #64748b);
+        color: var(--theme-text);
         font-size: 13px;
-        font-weight: 600;
-    }
-    #bhwSidebar ~ .main-content .bhw-referrals-table :is(.citizen-name, .citizen-sub) {
-        display: block;
+        line-height: 1.5;
         white-space: normal;
         overflow-wrap: anywhere;
     }
-    #bhwSidebar ~ .main-content .bhw-referrals-table .citizen-sub { font-size: 14px; }
-    #bhwSidebar ~ .main-content .bhw-referrals-table .action-group { flex-direction: column; align-items: stretch; }
-    #bhwSidebar ~ .main-content .bhw-referrals-table :is(.status-select, .btn-primary) {
-        display: inline-flex;
-        justify-content: center;
+    #bhwSidebar ~ .main-content .bhw-referrals-page .referral-phone-icon { display: inline-block; }
+    #bhwSidebar ~ .main-content .bhw-referrals-table .referral-date {
+        grid-area: date;
+        display: flex;
+        flex-wrap: wrap;
         align-items: center;
-        width: 100%;
-        min-height: 44px;
-        font-size: 15px;
-        white-space: normal;
-        line-height: 1.5;
+        justify-content: space-between;
+        gap: 4px 6px;
     }
-    #bhwSidebar ~ .main-content .bhw-referrals-table .status-badge {
-        padding: 5px 10px;
-        border-radius: 8px;
-        background: #eef2f7;
-        color: #334155;
-        font-size: 14px;
+    #bhwSidebar ~ .main-content .referral-date-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: var(--theme-hover);
+        color: var(--theme-link);
+        font-size: 11px;
+        font-weight: 600;
     }
-    body.theme-dark #bhwSidebar ~ .main-content .bhw-referrals-table tbody tr { border-color: var(--theme-border); }
-    body.theme-dark #bhwSidebar ~ .main-content .bhw-referrals-table .citizen-name { color: var(--theme-text); }
-    body.theme-dark #bhwSidebar ~ .main-content .bhw-referrals-table .citizen-sub { color: var(--theme-muted); }
-    body.theme-dark #bhwSidebar ~ .main-content .bhw-referrals-table .status-badge {
-        background: var(--theme-raised);
-        color: var(--theme-text);
+    #bhwSidebar ~ .main-content .referral-reference { display: inline; color: var(--theme-muted); font-size: 11px; }
+    #bhwSidebar ~ .main-content .bhw-referrals-table .referral-patient {
+        grid-area: patient;
+        padding: 6px 0 10px;
+        border-bottom: 1px solid var(--theme-border);
     }
+    #bhwSidebar ~ .main-content .referral-card-label { display: block; color: var(--theme-muted); font-size: 11px; }
+    #bhwSidebar ~ .main-content .referral-patient .referral-card-label { text-transform: uppercase; letter-spacing: .04em; }
+    #bhwSidebar ~ .main-content .referral-patient .citizen-name { color: var(--theme-text); font-size: 15px; white-space: normal; }
+    #bhwSidebar ~ .main-content .referral-patient .citizen-sub { margin-top: 2px; color: var(--theme-muted); }
+    #bhwSidebar ~ .main-content .bhw-referrals-table .referral-author { grid-area: author; }
+    #bhwSidebar ~ .main-content .bhw-referrals-table .referral-download { grid-area: download; color: var(--theme-muted); }
+    #bhwSidebar ~ .main-content .bhw-referrals-table .referral-download .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 44px !important;
+        border-radius: 12px;
+        font-size: 12px;
+    }
+    #bhwSidebar ~ .main-content .bhw-referrals-table .referral-empty td {
+        grid-column: 1 / -1;
+        text-align: center;
+    }
+    body.theme-dark #bhwSidebar ~ .main-content .bhw-referrals-table td { background: transparent !important; }
     #bhwSidebar ~ .main-content .referral-form-card { padding: 16px; }
     #bhwSidebar ~ .main-content .referral-form-card label { font-size: 16px; line-height: 1.5; }
     /* Audit log columns become labeled records on small screens. Keep every

@@ -11,15 +11,20 @@
         '.pw-toggle-btn:hover,.pw-toggle-btn:active,.pw-toggle-btn:focus{background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important}' +
         '.pw-toggle-btn:hover{color:#1d4ed8!important}' +
         '.pw-toggle-btn:focus-visible{outline:2px solid #2563eb!important;outline-offset:1px}' +
-        '.pw-toggle-btn svg{width:19px;height:19px}';
+        '.pw-toggle-btn svg{width:19px;height:19px}' +
+        '@media screen and (max-width:768px){' +
+        '.pw-toggle-wrap{--pw-toggle-size:44px;--pw-toggle-right:2px}' +
+        '.pw-toggle-wrap>input{padding-right:48px!important}' +
+        '.pw-toggle-btn:focus-visible::after{content:"";position:absolute;inset:4px;border:2px solid currentColor;border-radius:6px;pointer-events:none}' +
+        '}';
     document.head.appendChild(style);
 
     // Inline !important beats any page stylesheet, so the button never regains a border.
     function lockStyle(button) {
         var props = {
-            'all': 'unset', 'box-sizing': 'border-box', 'position': 'absolute', 'top': '50%', 'right': '10px',
+            'all': 'unset', 'box-sizing': 'border-box', 'position': 'absolute', 'top': '50%', 'right': 'var(--pw-toggle-right, 10px)',
             'transform': 'translateY(-50%)', 'display': 'flex', 'align-items': 'center', 'justify-content': 'center',
-            'width': '28px', 'height': '28px', 'padding': '0', 'margin': '0', 'border': '0', 'border-radius': '5px',
+            'width': 'var(--pw-toggle-size, 28px)', 'height': 'var(--pw-toggle-size, 28px)', 'padding': '0', 'margin': '0', 'border': '0', 'border-radius': '5px',
             'background': 'transparent', 'box-shadow': 'none', 'outline': '0', 'color': '#2563eb', 'cursor': 'pointer', 'z-index': '3'
         };
         Object.keys(props).forEach(function (key) { button.style.setProperty(key, props[key], 'important'); });

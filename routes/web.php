@@ -461,6 +461,8 @@ Route::middleware(['auth', 'password.changed'])->group(function () {
     Route::get('/referrals/create', [ReferralController::class, 'create'])->name('referrals.create');
     Route::post('/referrals/store', [ReferralController::class, 'store'])->name('referrals.store');
     Route::get('/referrals/{referral}/download', [ReferralController::class, 'download'])->name('referrals.download');
+    Route::patch('/referrals/{referral}/archive', [ReferralController::class, 'archive'])->name('referrals.archive');
+    Route::patch('/referrals/{referral}/restore', [ReferralController::class, 'restore'])->name('referrals.restore');
 
     Route::post('/vaccination/store', [CitizenController::class, 'storeVaccinationRecord'])->name('vaccination.store');
     Route::get('/citizen-photo/{id}', [CitizenController::class, 'photo'])->whereNumber('id')->name('citizen.photo');

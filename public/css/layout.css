@@ -368,6 +368,11 @@
     width: calc(100% - 90px);
 }
 
+.main-content #accountHeader > .mobile-menu-button[hidden],
+.main-content .sa-topbar > .mobile-menu-button[hidden] {
+    display: none;
+}
+
 
 /* ==========================================
    USER POPUP

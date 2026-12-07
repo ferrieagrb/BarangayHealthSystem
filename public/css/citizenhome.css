@@ -631,14 +631,19 @@ ul {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 44px;
+        gap: 6px;
+        width: auto;
+        min-width: 44px;
         height: 44px;
-        flex: 0 0 44px;
-        border: 1px solid var(--border-color);
+        min-height: 44px !important;
+        flex: 0 0 auto;
+        padding-inline: 10px;
+        border: 1px solid var(--border-color) !important;
         border-radius: var(--radius-sm);
-        background: var(--surface-white);
-        color: var(--secondary-color);
-        font-size: 1.15rem;
+        background: var(--surface-white) !important;
+        color: var(--secondary-color) !important;
+        font-size: .875rem;
+        font-weight: 600;
         cursor: pointer;
     }
 
@@ -741,6 +746,10 @@ ul {
         overflow-wrap: anywhere;
     }
 
+    .topbar-item span {
+        min-width: 0;
+    }
+
     /* Navigation */
     .nav-container {
         height: auto;
@@ -780,6 +789,10 @@ ul {
         overflow-wrap: anywhere;
     }
 
+    .nav-menu a[aria-current="page"] {
+        box-shadow: inset 3px 0 var(--accent-color);
+    }
+
     /* Hero */
     .hero,
     .hero.page-hero {
@@ -793,6 +806,14 @@ ul {
     .hero-content {
         width: 100%;
         max-width: 100%;
+    }
+
+    .hero:not(.page-hero) .hero-content {
+        width: calc(100% - 32px);
+        padding: clamp(16px, 5vw, 28px);
+        border: 1px solid rgb(255 255 255 / 18%);
+        border-radius: var(--radius-md);
+        background: rgb(15 23 42 / 58%);
     }
 
     .hero-title {
@@ -815,6 +836,7 @@ ul {
     .hero-actions .btn {
         width: 100%;
         max-width: 100%;
+        min-height: 44px !important;
         justify-content: center;
         text-align: center;
     }
@@ -839,6 +861,13 @@ ul {
 
     .section-header h2 {
         font-size: clamp(1.15rem, 4.5vw, 1.4rem);
+    }
+
+    .section-header .view-all {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 44px;
     }
 
     /* Cards */

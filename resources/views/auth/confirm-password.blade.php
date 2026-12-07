@@ -17,6 +17,13 @@
         button, .cancel { flex: 1; padding: 10px 14px; border-radius: 8px; border: 0; font-size: .95rem; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer; }
         button { background: #2563eb; color: #fff; }
         .cancel { background: #e2e8f0; color: #0f172a; }
+        @media screen and (max-width: 768px) {
+            body { min-height: 100svh; }
+            .card { min-width: 0; padding: 18px; }
+            .actions { flex-wrap: wrap; }
+            .actions > * { min-height: 44px; box-sizing: border-box; display: grid; place-items: center; }
+            input { min-height: 46px; }
+        }
     </style>
 </head>
 <body>

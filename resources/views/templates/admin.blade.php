@@ -24,6 +24,7 @@
     @include('partials.appearance-assets')
     <link rel="stylesheet" href="{{ asset('css/typography.css') }}?v={{ filemtime(public_path('css/typography.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/sidebar-scroll.css') }}?v={{ filemtime(public_path('css/sidebar-scroll.css')) }}">
+    @include('partials.mobile-layout-assets')
     @yield('CSSown')
 </head>
 
@@ -123,6 +124,8 @@
     <!-- MAIN -->
     <div class="main-content">
         <div class="top-bar" id="accountHeader">
+            @include('templates.partials.mobile-menu-button')
+            @include('templates.partials.mobile-account-brand', ['homeUrl' => route('admin.home'), 'roleLabel' => 'Admin'])
             <div class="header-user" style="margin-left:auto; font-weight:500; color:#334155;">{{ auth()->user()->name }}</div>
         </div>
         @yield('content')

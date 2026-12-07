@@ -23,6 +23,7 @@
 
         <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false">
             <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            <span>Menu</span>
         </button>
 
         <nav class="nav-menu" id="primary-navigation" aria-label="Public navigation">
