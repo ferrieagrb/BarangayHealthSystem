@@ -35,9 +35,9 @@
 
             <!-- CATEGORY (Dynamic from Database) -->
             <div class="form-group supply-field-full">
-                <label>Category</label>
-                <select name="category" required>
-                    <option value="" disabled selected>Select Category</option>
+                <label for="supplyCategory">Category</label>
+                <select id="supplyCategory" name="category" required>
+                    <option value="" disabled @selected(!old('category'))>Select Category</option>
                     @isset($categories)
                         @foreach($categories as $cat)
                             <option value="{{ $cat->name }}" @selected(old('category') === $cat->name)>{{ $cat->name }}</option>

@@ -12,29 +12,30 @@
 </div>
 
 <header class="main-header">
-    <div class="container nav-container">
-        <a href="{{ route('landing') }}" class="brand">
-            <img src="{{ \App\Models\SystemSetting::logoUrl() }}" alt="Barangay Amuyong Logo" class="brand-logo">
-            <div class="brand-text">
-                <span class="brand-title">BARANGAY AMUYONG</span>
-                <span class="brand-subtitle">Health Services Portal</span>
-            </div>
-        </a>
+    <div class="public-header-bar">
+        <div class="container nav-container">
+            <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
 
-        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false">
-            <i class="fa-solid fa-bars" aria-hidden="true"></i>
-            <span>Menu</span>
-        </button>
+            <a href="{{ route('landing') }}" class="brand">
+                <img src="{{ \App\Models\SystemSetting::logoUrl() }}" alt="Barangay Amuyong Logo" class="brand-logo">
+                <div class="brand-text">
+                    <span class="brand-title">BARANGAY AMUYONG</span>
+                    <span class="brand-subtitle">Health Services Portal</span>
+                </div>
+            </a>
 
-        <nav class="nav-menu" id="primary-navigation" aria-label="Public navigation">
-            <ul>
-                <li><a href="{{ route('landing') }}" @class(['active' => ($activeNav ?? '') === 'home']) @if(($activeNav ?? '') === 'home') aria-current="page" @endif>Home</a></li>
-                <li><a href="{{ route('publiccalendar') }}" @class(['active' => ($activeNav ?? '') === 'calendar']) @if(($activeNav ?? '') === 'calendar') aria-current="page" @endif>Calendar</a></li>
-                <li><a href="{{ route('public.announcements') }}" @class(['active' => ($activeNav ?? '') === 'announcements']) @if(($activeNav ?? '') === 'announcements') aria-current="page" @endif>Announcements</a></li>
-                <li><a href="{{ route('public.qr-scanner', [], false) }}" @class(['active' => ($activeNav ?? '') === 'qr']) @if(($activeNav ?? '') === 'qr') aria-current="page" @endif>QR Scanner</a></li>
-                <li><a href="{{ route('login') }}" class="btn-login"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Login</a></li>
-            </ul>
-        </nav>
+            <nav class="nav-menu" id="primary-navigation" aria-label="Public navigation">
+                <ul>
+                    <li><a href="{{ route('landing') }}" @class(['active' => ($activeNav ?? '') === 'home']) @if(($activeNav ?? '') === 'home') aria-current="page" @endif><i class="fa-solid fa-house menu-link-icon" aria-hidden="true"></i> Home</a></li>
+                    <li><a href="{{ route('publiccalendar') }}" @class(['active' => ($activeNav ?? '') === 'calendar']) @if(($activeNav ?? '') === 'calendar') aria-current="page" @endif><i class="fa-regular fa-calendar-days menu-link-icon" aria-hidden="true"></i> Calendar</a></li>
+                    <li><a href="{{ route('public.announcements') }}" @class(['active' => ($activeNav ?? '') === 'announcements']) @if(($activeNav ?? '') === 'announcements') aria-current="page" @endif><i class="fa-solid fa-bullhorn menu-link-icon" aria-hidden="true"></i> Announcements</a></li>
+                    <li><a href="{{ route('public.qr-scanner', [], false) }}" @class(['active' => ($activeNav ?? '') === 'qr']) @if(($activeNav ?? '') === 'qr') aria-current="page" @endif><i class="fa-solid fa-qrcode menu-link-icon" aria-hidden="true"></i> QR Scanner</a></li>
+                    <li><a href="{{ route('login') }}" class="btn-login"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Login</a></li>
+                </ul>
+            </nav>
+        </div>
     </div>
 </header>
 

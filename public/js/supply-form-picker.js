@@ -1,133 +1,332 @@
 (() => {
-    function initialize() {
-        document.querySelectorAll('[data-supply-form-picker]').forEach(select => {
-            if (select.dataset.pickerReady) return;
-            select.dataset.pickerReady = 'true';
-            const label = document.querySelector(`label[for="${select.id}"]`);
-            const trigger = document.createElement('button');
-            trigger.type = 'button';
-            trigger.className = 'supply-form-trigger';
-            trigger.id = `${select.id}_trigger`;
-            trigger.setAttribute('role', 'combobox');
-            trigger.setAttribute('aria-haspopup', 'listbox');
-            trigger.setAttribute('aria-expanded', 'false');
-            trigger.setAttribute('aria-label', label?.textContent.trim() || 'Medicine form');
-            const list = document.createElement('div');
-            list.id = `${select.id}_options`;
-            list.className = 'supply-form-options';
-            list.setAttribute('role', 'listbox');
-            list.setAttribute('aria-label', 'Medicine form');
-            list.hidden = true;
-            trigger.setAttribute('aria-controls', list.id);
-            const options = Array.from(select.options).filter(option => !option.disabled);
-            let active = 0;
-            let prefix = '';
-            let timer;
-            const rows = options.map((option, index) => {
-                const row = document.createElement('div');
-                row.id = `${select.id}_option_${index}`;
-                row.className = 'supply-form-option';
-                row.setAttribute('role', 'option');
-                row.textContent = option.textContent;
-                row.addEventListener('pointermove', () => highlight(index, false));
-                row.addEventListener('pointerdown', event => event.preventDefault());
-                row.addEventListener('click', () => {
-                    select.value = option.value;
-                    select.dispatchEvent(new Event('change', { bubbles: true }));
-                    close();
-                    trigger.focus({ preventScroll: true });
-                });
-                list.appendChild(row);
-                return row;
-            });
-            select.after(trigger);
-            document.body.appendChild(list);
-            select.hidden = true;
-            if (label) label.htmlFor = trigger.id;
+    const eligible = 'body[data-appearance-role="bhw"] .main-content select, select[data-supply-form-picker]';
+    const widgets = new Map();
+    let openWidget = null;
+    let sequence = 0;
 
-            function sync() {
-                trigger.textContent = select.selectedOptions[0]?.textContent || 'Select form';
-                trigger.disabled = select.disabled;
-                rows.forEach((row, index) => row.setAttribute('aria-selected', String(options[index].selected)));
-            }
-            function close() {
-                list.hidden = true;
-                trigger.setAttribute('aria-expanded', 'false');
-                trigger.removeAttribute('aria-activedescendant');
-            }
-            function highlight(index, scroll = true) {
-                active = Math.max(0, Math.min(rows.length - 1, index));
-                rows.forEach((row, i) => row.classList.toggle('is-active', i === active));
-                const row = rows[active];
-                if (!row) return;
-                trigger.setAttribute('aria-activedescendant', row.id);
-                if (scroll) {
-                    if (row.offsetTop < list.scrollTop) list.scrollTop = row.offsetTop;
-                    else if (row.offsetTop + row.offsetHeight > list.scrollTop + list.clientHeight) {
-                        list.scrollTop = row.offsetTop + row.offsetHeight - list.clientHeight;
-                    }
-                }
-            }
-            function position() {
-                const bounds = trigger.getBoundingClientRect();
-                const viewport = window.visualViewport;
-                const top = viewport?.offsetTop || 0;
-                const bottom = top + (viewport?.height || window.innerHeight);
-                const below = Math.max(0, bottom - bounds.bottom - 12);
-                const above = Math.max(0, bounds.top - top - 12);
-                const up = below < 260 && above > below;
-                const height = Math.min(260, up ? above : below);
-                list.style.width = `${Math.min(bounds.width, document.documentElement.clientWidth - 16)}px`;
-                list.style.left = `${Math.max(8, Math.min(bounds.left, document.documentElement.clientWidth - list.offsetWidth - 8))}px`;
-                list.style.maxHeight = `${height}px`;
-                list.style.top = `${up ? bounds.top - list.offsetHeight - 6 : bounds.bottom + 6}px`;
-            }
-            function open(index = options.findIndex(option => option.selected)) {
-                if (select.disabled || !rows.length) return;
-                list.hidden = false;
-                trigger.setAttribute('aria-expanded', 'true');
-                position();
-                highlight(index);
-            }
-            trigger.addEventListener('click', () => list.hidden ? open() : close());
-            trigger.addEventListener('keydown', event => {
-                if (event.key === 'Tab' || event.key === 'Escape') {
-                    if (event.key === 'Escape' && !list.hidden) event.preventDefault();
-                    close();
-                    return;
-                }
-                if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
-                    event.preventDefault();
-                    if (list.hidden) open();
-                    highlight(event.key === 'Home' ? 0 : event.key === 'End' ? rows.length - 1 : active + (event.key === 'ArrowDown' ? 1 : -1));
-                } else if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    if (list.hidden) open();
-                    else rows[active]?.click();
-                } else if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
-                    prefix += event.key.toLowerCase();
-                    clearTimeout(timer);
-                    timer = setTimeout(() => { prefix = ''; }, 700);
-                    const index = options.findIndex(option => option.textContent.toLowerCase().startsWith(prefix));
-                    if (index >= 0) {
-                        event.preventDefault();
-                        if (list.hidden) open(index);
-                        else highlight(index);
-                    }
-                }
+    function initialize(select) {
+        if (widgets.has(select) || !select.matches(eligible) || select.multiple || select.size > 1 ||
+            select.hasAttribute('data-medical-autocomplete') || select.hasAttribute('data-native-select')) return;
+
+        const id = select.id || `select-picker-${++sequence}`;
+        const labels = Array.from(select.labels);
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.id = `${id}_trigger`;
+        trigger.className = 'select-picker-trigger';
+        trigger.setAttribute('role', 'combobox');
+        trigger.setAttribute('aria-haspopup', 'listbox');
+        trigger.setAttribute('aria-expanded', 'false');
+
+        const caption = document.createElement('span');
+        caption.className = 'select-picker-value';
+        trigger.append(caption);
+
+        const labelIds = labels.map((label, index) => {
+            if (!label.id) label.id = `${id}_label_${index}`;
+            label.addEventListener('click', event => {
+                if (event.target.closest('button, a')) return;
+                event.preventDefault();
+                trigger.focus();
+                open();
             });
-            document.addEventListener('pointerdown', event => {
-                if (!trigger.contains(event.target) && !list.contains(event.target)) close();
-            });
-            document.addEventListener('scroll', event => {
-                if (!list.hidden && !list.contains(event.target)) close();
-            }, true);
-            window.addEventListener('resize', close);
-            select.addEventListener('change', sync);
-            select.form?.addEventListener('reset', () => setTimeout(() => { sync(); close(); }, 0));
-            sync();
+            return label.id;
         });
+        const labelledBy = select.getAttribute('aria-labelledby') || labelIds.join(' ');
+        if (labelledBy) {
+            trigger.setAttribute('aria-labelledby', labelledBy);
+        } else {
+            const field = select.name.split(/[\[\]]/).filter(Boolean).pop()?.replaceAll('_', ' ');
+            trigger.setAttribute('aria-label', select.getAttribute('aria-label') || field || 'Choose an option');
+        }
+
+        const list = document.createElement('div');
+        list.id = `${id}_options`;
+        list.className = 'select-picker-options';
+        list.setAttribute('role', 'listbox');
+        if (labelledBy) list.setAttribute('aria-labelledby', labelledBy);
+        else list.setAttribute('aria-label', trigger.getAttribute('aria-label'));
+        list.hidden = true;
+        trigger.setAttribute('aria-controls', list.id);
+
+        if (select.hasAttribute('data-supply-form-picker')) {
+            trigger.classList.add('supply-form-trigger');
+            list.classList.add('supply-form-options');
+        }
+
+        const error = document.createElement('div');
+        error.id = `${id}_error`;
+        error.className = 'select-picker-error';
+        error.hidden = true;
+        error.setAttribute('role', 'status');
+        trigger.setAttribute('aria-describedby', [select.getAttribute('aria-describedby'), error.id].filter(Boolean).join(' '));
+
+        select.after(trigger, error);
+        const dialog = select.closest('dialog');
+        (dialog || document.body).append(list);
+        if (dialog && typeof list.showPopover === 'function') list.popover = 'manual';
+        select.classList.add('select-picker-native');
+        select.setAttribute('aria-hidden', 'true');
+        select.tabIndex = -1;
+
+        let rows = [];
+        let active = -1;
+        let prefix = '';
+        let lastTyped = 0;
+        const widget = { trigger, list, close, refresh };
+        widgets.set(select, widget);
+
+        function sync() {
+            const selected = select.selectedOptions[0];
+            caption.textContent = selected?.label.trim() || 'Choose an option';
+            trigger.dataset.placeholder = String(!selected || (selected.disabled && selected.value === ''));
+            trigger.disabled = select.matches(':disabled');
+            trigger.hidden = select.hidden || select.style.display === 'none';
+            trigger.setAttribute('aria-required', String(select.required));
+            if (select.validity.valid || trigger.disabled) {
+                trigger.removeAttribute('aria-invalid');
+                error.hidden = true;
+            }
+            if (trigger.disabled || trigger.hidden) close();
+        }
+
+        function rebuild() {
+            const options = document.createDocumentFragment();
+            rows = [];
+
+            function addOption(option, parent) {
+                if (option.hidden) return;
+                const row = document.createElement('div');
+                row.id = `${id}_option_${option.index}`;
+                row.className = 'select-picker-option';
+                if (select.hasAttribute('data-supply-form-picker')) row.classList.add('supply-form-option');
+                row.textContent = option.label.trim();
+                row.dataset.optionIndex = option.index;
+                row.setAttribute('role', 'option');
+                row.setAttribute('aria-selected', String(option.selected));
+                const disabled = option.disabled || !!option.closest('optgroup:disabled');
+                if (disabled) row.setAttribute('aria-disabled', 'true');
+                else rows.push({ option, row });
+                parent.append(row);
+            }
+
+            for (const node of select.children) {
+                if (node instanceof HTMLOptionElement) {
+                    if (node.disabled && node.value === '') continue;
+                    addOption(node, options);
+                } else if (node instanceof HTMLOptGroupElement && !node.hidden) {
+                    const group = document.createElement('div');
+                    group.className = 'select-picker-group';
+                    group.setAttribute('role', 'group');
+                    group.setAttribute('aria-label', node.label);
+                    const heading = document.createElement('div');
+                    heading.className = 'select-picker-group-label';
+                    heading.setAttribute('aria-hidden', 'true');
+                    heading.textContent = node.label;
+                    group.append(heading);
+                    Array.from(node.children).forEach(option => addOption(option, group));
+                    options.append(group);
+                }
+            }
+            list.replaceChildren(options);
+        }
+
+        function close() {
+            if (list.hidden) return;
+            if (list.popover) list.hidePopover();
+            list.hidden = true;
+            trigger.setAttribute('aria-expanded', 'false');
+            trigger.removeAttribute('aria-activedescendant');
+            if (openWidget === widget) openWidget = null;
+            active = -1;
+            prefix = '';
+        }
+
+        function highlight(index, scroll = true) {
+            if (!rows.length) return;
+            rows[active]?.row.classList.remove('is-active');
+            active = Math.max(0, Math.min(rows.length - 1, index));
+            const row = rows[active].row;
+            row.classList.add('is-active');
+            trigger.setAttribute('aria-activedescendant', row.id);
+            if (!scroll) return;
+            const rowBounds = row.getBoundingClientRect();
+            const listBounds = list.getBoundingClientRect();
+            if (rowBounds.top < listBounds.top) list.scrollTop += rowBounds.top - listBounds.top;
+            else if (rowBounds.bottom > listBounds.bottom) list.scrollTop += rowBounds.bottom - listBounds.bottom;
+        }
+
+        function position() {
+            const bounds = trigger.getBoundingClientRect();
+            const viewport = window.visualViewport;
+            const left = viewport?.offsetLeft ?? 0;
+            const top = viewport?.offsetTop ?? 0;
+            const width = viewport?.width ?? document.documentElement.clientWidth;
+            const height = viewport?.height ?? window.innerHeight;
+            const below = top + height - bounds.bottom - 14;
+            const above = bounds.top - top - 14;
+            const up = below < Math.min(260, list.scrollHeight) && above > below;
+            const menuWidth = Math.max(0, Math.min(bounds.width, width - 16));
+            list.style.width = `${menuWidth}px`;
+            list.style.left = `${Math.max(left + 8, Math.min(bounds.left, left + width - menuWidth - 8))}px`;
+            list.style.maxHeight = `${Math.max(0, Math.min(260, up ? above : below))}px`;
+            list.style.top = `${up ? bounds.top - list.offsetHeight - 6 : bounds.bottom + 6}px`;
+        }
+
+        function open() {
+            sync();
+            if (trigger.disabled || trigger.hidden || !list.hidden) return;
+            rebuild();
+            if (!list.childElementCount) return;
+            openWidget?.close();
+            openWidget = widget;
+            list.hidden = false;
+            if (list.popover) list.showPopover();
+            trigger.setAttribute('aria-expanded', 'true');
+            position();
+            highlight(rows.findIndex(({ option }) => option.selected));
+        }
+
+        function refresh() {
+            sync();
+            if (list.hidden) return;
+            rebuild();
+            position();
+            highlight(rows.findIndex(({ option }) => option.selected));
+        }
+
+        function choose(index) {
+            const choice = rows[index];
+            if (!choice) return;
+            const changed = select.selectedIndex !== choice.option.index;
+            select.selectedIndex = choice.option.index;
+            close();
+            sync();
+            trigger.focus({ preventScroll: true });
+            if (changed) {
+                select.dispatchEvent(new Event('input', { bubbles: true }));
+                select.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+        }
+
+        trigger.addEventListener('click', () => list.hidden ? open() : close());
+        trigger.addEventListener('focus', sync);
+        trigger.addEventListener('keydown', event => {
+            const key = event.key;
+            if (key === 'Tab') {
+                close();
+            } else if (key === 'Escape' && !list.hidden) {
+                event.preventDefault();
+                event.stopPropagation();
+                close();
+            } else if (key === 'Enter' || key === ' ') {
+                event.preventDefault();
+                if (list.hidden) open();
+                else choose(active);
+            } else if (['ArrowDown', 'ArrowUp', 'Home', 'End', 'PageUp', 'PageDown'].includes(key)) {
+                event.preventDefault();
+                open();
+                const shift = { ArrowDown: 1, ArrowUp: -1, PageUp: -5, PageDown: 5 };
+                highlight(key === 'Home' ? 0 : key === 'End' ? rows.length - 1 : active + shift[key]);
+            } else if (key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
+                const text = key.toLocaleLowerCase();
+                prefix = Date.now() - lastTyped > 700 || prefix === text ? text : prefix + text;
+                lastTyped = Date.now();
+                const typed = prefix;
+                open();
+                if (!rows.length) return;
+                const start = typed.length > 1 ? Math.max(0, active) : active + 1;
+                const options = [...rows.slice(start), ...rows.slice(0, start)];
+                const match = options.find(({ option }) => option.label.trim().toLocaleLowerCase().startsWith(typed));
+                if (match) {
+                    event.preventDefault();
+                    highlight(rows.indexOf(match));
+                }
+            }
+        });
+
+        function optionIndex(event) {
+            const row = event.target.closest('[data-option-index]');
+            return rows.findIndex(item => item.row === row);
+        }
+
+        list.addEventListener('mousedown', event => event.preventDefault());
+        list.addEventListener('pointermove', event => {
+            if (event.pointerType !== 'mouse') return;
+            const index = optionIndex(event);
+            if (index >= 0 && index !== active) highlight(index, false);
+        });
+        list.addEventListener('click', event => choose(optionIndex(event)));
+
+        select.addEventListener('invalid', event => {
+            if (trigger.hidden) return;
+            event.preventDefault();
+            trigger.setAttribute('aria-invalid', 'true');
+            error.textContent = select.validationMessage;
+            error.hidden = false;
+            const firstInvalid = Array.from(select.form?.elements || [select])
+                .find(field => field.willValidate && !field.validity.valid);
+            if (firstInvalid === select) trigger.focus();
+        });
+
+        sync();
     }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialize);
-    else initialize();
+
+    function scan(root) {
+        if (root instanceof HTMLSelectElement) initialize(root);
+        root.querySelectorAll?.('select').forEach(initialize);
+    }
+
+    function start() {
+        scan(document);
+        new MutationObserver(records => {
+            const refresh = new Set();
+            let removed = false;
+            for (const record of records) {
+                const select = record.target.closest?.('select');
+                if (select) refresh.add(select);
+                if (record.type === 'attributes' && record.target instanceof HTMLFieldSetElement) {
+                    record.target.querySelectorAll('select').forEach(select => refresh.add(select));
+                }
+                record.addedNodes.forEach(scan);
+                if (record.removedNodes.length) removed = true;
+            }
+            if (removed) {
+                widgets.forEach((widget, select) => {
+                    if (select.isConnected) return;
+                    widget.close();
+                    widget.list.remove();
+                    widgets.delete(select);
+                });
+            }
+            refresh.forEach(select => widgets.get(select)?.refresh());
+        }).observe(document.body, {
+            subtree: true,
+            childList: true,
+            characterData: true,
+            attributes: true,
+            attributeFilter: ['disabled', 'hidden', 'label', 'required', 'selected', 'style']
+        });
+
+        function closeOutside(event) {
+            if (openWidget && !openWidget.trigger.contains(event.target) && !openWidget.list.contains(event.target)) {
+                openWidget.close();
+            }
+        }
+        document.addEventListener('pointerdown', closeOutside);
+        document.addEventListener('focusin', closeOutside);
+        document.addEventListener('scroll', event => {
+            if (openWidget && !openWidget.list.contains(event.target)) openWidget.close();
+        }, true);
+        window.addEventListener('resize', () => openWidget?.close());
+        window.visualViewport?.addEventListener('resize', () => openWidget?.close());
+        document.addEventListener('change', event => {
+            if (event.target instanceof HTMLSelectElement) queueMicrotask(() => widgets.forEach(widget => widget.refresh()));
+        });
+        document.addEventListener('reset', () => setTimeout(() => widgets.forEach(widget => widget.refresh()), 0));
+        window.addEventListener('pageshow', () => widgets.forEach(widget => widget.refresh()));
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+    else start();
 })();

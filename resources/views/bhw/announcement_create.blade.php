@@ -52,9 +52,9 @@
 
             <!-- CATEGORY -->
             <div class="form-group">
-                <label>Category</label>
-                <select name="category" required>
-                    <option value="">Select Category</option>
+                <label for="announcementCategory">Category</label>
+                <select id="announcementCategory" name="category" required>
+                    <option value="" disabled selected>Select Category</option>
                     <option value="Health Advisory">Health Advisory</option>
                     <option value="Urgent Alert">Urgent Alert</option>
                     <option value="Community Program">Community Program</option>

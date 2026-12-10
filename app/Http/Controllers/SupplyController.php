@@ -17,6 +17,10 @@ class SupplyController extends Controller
     {
         $query = Supply::query();
 
+        if ($request->filled('category')) {
+            $query->where('category', $request->string('category')->toString());
+        }
+
         if ($request->status == 'low_stock') {
             $query->whereColumn('quantity', '<=', 'min_stock')
                   ->where('quantity', '>', 0);

@@ -4,9 +4,9 @@
             <input type="hidden" name="{{ $key }}" value="{{ $value }}">
         @endif
     @endforeach
-    <label for="auditActionLevel">Action level:</label>
+    <label for="auditActionLevel">Action level</label>
     <select id="auditActionLevel" name="action_level" class="audit-level-select">
-        <option value="all" @selected(\App\Support\AuditActionLevel::selected() === 'all')>All</option>
+        <option value="all" @selected(\App\Support\AuditActionLevel::selected() === 'all')>{{ $allLevelsLabel ?? 'All' }}</option>
         @foreach(\App\Support\AuditActionLevel::LEVELS as $level)
             <option value="{{ $level }}" @selected(\App\Support\AuditActionLevel::selected() === $level)>{{ ucfirst($level) }}</option>
         @endforeach

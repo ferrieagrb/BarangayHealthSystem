@@ -1,5 +1,9 @@
-[data-supply-form-picker][hidden], .supply-form-options[hidden] { display: none !important; }
-.supply-form-trigger {
+.select-picker-native,
+.select-picker-trigger[hidden],
+.select-picker-options[hidden],
+.select-picker-error[hidden] { display: none !important; }
+
+button.select-picker-trigger {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -7,42 +11,93 @@
     width: 100%;
     min-width: 0;
     min-height: 44px;
-    padding: 10px 12px;
-    border: 1px solid var(--theme-border, #cbd5e1);
-    border-radius: 8px;
+    box-sizing: border-box;
+    padding: 9px 13px;
+    border: 1px solid var(--theme-border, #cfd9e9);
+    border-radius: 10px;
     background: var(--theme-surface, #fff);
     color: var(--theme-text, #172b4d);
     font: inherit;
-    font-size: 14px;
-    text-align: left;
+    font-size: .875rem;
+    font-weight: 500;
+    text-align: start;
     cursor: pointer;
 }
-.supply-form-trigger::after {
+
+.select-picker-value { min-width: 0; overflow-wrap: anywhere; }
+.select-picker-trigger[data-placeholder="true"] .select-picker-value { color: var(--theme-muted, #52647c); }
+.select-picker-trigger::after {
     content: '';
     flex: 0 0 7px;
     height: 7px;
-    border-right: 2px solid var(--theme-muted, #64748b);
-    border-bottom: 2px solid var(--theme-muted, #64748b);
+    margin-inline-end: 2px;
+    border-right: 2px solid var(--theme-muted, #52647c);
+    border-bottom: 2px solid var(--theme-muted, #52647c);
     transform: rotate(45deg) translateY(-2px);
 }
-.supply-form-trigger:focus-visible { outline: 3px solid #93b4ec; outline-offset: 2px; }
-.supply-form-trigger:disabled { opacity: .6; cursor: default; }
-.supply-form-options {
+.select-picker-trigger[aria-expanded="true"]::after { transform: rotate(225deg); }
+.select-picker-trigger:focus-visible { outline: 2px solid var(--theme-link, #2458bb); outline-offset: 2px; }
+.select-picker-trigger:disabled { opacity: .65; cursor: default; }
+.select-picker-trigger[aria-invalid="true"] { border-color: #b91c1c; }
+.select-picker-error { margin-block-start: 4px; color: #b91c1c; font-size: .8125rem; }
+body.theme-dark .select-picker-error { color: #fca5a5; }
+
+.select-picker-options {
     position: fixed;
+    inset: auto;
     z-index: 100100;
+    margin: 0;
     box-sizing: border-box;
     max-height: 260px;
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 5px;
-    border: 1px solid var(--theme-border, #cbd5e1);
-    border-radius: 10px;
+    border: 1px solid var(--theme-border, #cfd9e9);
+    border-radius: 12px;
     background: var(--theme-surface, #fff);
     color: var(--theme-text, #172b4d);
-    box-shadow: 0 10px 28px #0f172a26;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, .18);
     font: inherit;
-    font-size: 14px;
+    font-size: .875rem;
 }
-.supply-form-option { padding: 10px 12px; border-radius: 6px; line-height: 1.4; cursor: pointer; overflow-wrap: anywhere; }
-.supply-form-option[aria-selected="true"] { font-weight: 600; color: var(--theme-link, #234f9b); }
-.supply-form-option.is-active, .supply-form-option:hover { background: var(--theme-hover, #e8eef7); }
+
+.select-picker-group + .select-picker-group {
+    margin-block-start: 4px;
+    padding-block-start: 4px;
+    border-top: 1px solid var(--theme-border, #dce4f0);
+}
+.select-picker-group-label {
+    padding: 5px 10px;
+    color: var(--theme-muted, #52647c);
+    font-size: .75rem;
+    font-weight: 650;
+}
+.select-picker-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 40px;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    border-radius: 7px;
+    line-height: 1.4;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+.select-picker-option[aria-selected="true"] {
+    background: var(--theme-raised, #edf3fe);
+    color: var(--theme-link, #234f9b);
+    font-weight: 650;
+}
+.select-picker-option[aria-selected="true"]::after {
+    content: '';
+    flex: 0 0 5px;
+    height: 9px;
+    margin-inline-end: 3px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+}
+.select-picker-option.is-active { background: var(--theme-hover, #e8eef7); outline: 1px solid var(--theme-border, #cfd9e9); outline-offset: -1px; }
+.select-picker-option[aria-disabled="true"] { opacity: .55; cursor: default; }

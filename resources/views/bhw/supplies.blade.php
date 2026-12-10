@@ -220,6 +220,7 @@
 @if(session('success'))
     <div class="supplies-alert" role="status">{{ session('success') }}</div>
 @endif
+<div class="bhw-inventory-page">
 <div class="page-top">
     <div class="page-title">
         <h1>Health Supplies Inventory</h1>
@@ -228,10 +229,10 @@
 
     @if(auth()->user()->hasWriteAccess('supplies'))
         <div class="supplies-header-actions">
-        <a href="{{ route('archive.index', ['type' => 'supplies']) }}" class="btn-secondary" data-ui-action="secondary">View Archive</a>
         <a href="{{ route('supplies.create') }}" class="btn-primary" data-ui-action="primary">
-            + Add New Item
+            <i class="bx bx-plus" aria-hidden="true"></i> Add New Item
         </a>
+        <a href="{{ route('archive.index', ['type' => 'supplies']) }}" class="btn-secondary" data-ui-action="secondary"><i class="bx bx-archive" aria-hidden="true"></i> View Archive</a>
         </div>
     @endif
 </div>
@@ -264,13 +265,25 @@
 
 <!-- TOOLBAR -->
 <div class="toolbar">
-    <form method="GET" action="{{ url('/supplies') }}">
-        <select name="status" data-csp-action="submitForm" data-csp-event="change">
-            <option value="all">All</option>
-            <option value="in_stock">In Stock</option>
-            <option value="low_stock">Low Stock</option>
-            <option value="out_of_stock">Out of Stock</option>
+    <form class="inventory-filters" method="GET" action="{{ url('/supplies') }}">
+        @if(request()->filled('search'))
+            <input type="hidden" name="search" value="{{ request('search') }}">
+        @endif
+        <select name="category" aria-label="Supply category" data-csp-action="submitForm" data-csp-event="change">
+            <option value="">All Categories</option>
+            @foreach($categories->pluck('name')->merge($supplies->pluck('category'))->push(request('category'))->filter()->unique()->sort() as $category)
+                <option value="{{ $category }}" @selected(request('category') === $category)>{{ $category }}</option>
+            @endforeach
         </select>
+        <details class="inventory-stock-filter" @if(request()->filled('status') && request('status') !== 'all') open @endif>
+            <summary>Stock status</summary>
+            <select name="status" aria-label="Stock status" data-csp-action="submitForm" data-csp-event="change">
+                <option value="all">All stock levels</option>
+                <option value="in_stock" @selected(request('status') === 'in_stock')>In Stock</option>
+                <option value="low_stock" @selected(request('status') === 'low_stock')>Low Stock</option>
+                <option value="out_of_stock" @selected(request('status') === 'out_of_stock')>Out of Stock</option>
+            </select>
+        </details>
     </form>
 </div>
 
@@ -338,7 +351,7 @@
                 $groupedSupplies = $supplies->groupBy('catalog_key');
             @endphp
 
-            @foreach ($groupedSupplies as $itemName => $itemsOfKind)
+            @forelse ($groupedSupplies as $itemsOfKind)
 
                 @php
                     $itemName = $itemsOfKind->first()->display_name;
@@ -367,6 +380,14 @@
                 >
 
                     <td>
+                        <button type="button" class="inventory-item-button" aria-expanded="false" aria-controls="packs-{{ $loop->index }}">
+                            <span class="inventory-item-meta">
+                                <span>{{ $category }}</span>
+                                <small @class(['inventory-zero' => $actualPacks->isEmpty()])>{{ $actualPacks->count() }} {{ Str::plural('pack', $actualPacks->count()) }}</small>
+                            </span>
+                            <strong>{{ $itemName }}</strong>
+                        </button>
+                        <div class="inventory-desktop-item">
                         <span class="arrow-icon">▶</span>
 
                         <strong>{{ $itemName }}</strong>
@@ -374,14 +395,17 @@
                         <small class="text-muted">
                             ({{ $actualPacks->count() }} packs)
                         </small>
+                        </div>
                     </td>
 
                     <td>
                         {{ $category }}
                     </td>
 
-                    <td>
+                    <td @class(['inventory-quantity', 'inventory-zero' => $totalQty <= 0])>
                         {{ $totalQty }}
+                        <span class="inventory-quantity-label">Qty</span>
+                        <i class="bx bx-chevron-right inventory-chevron" aria-hidden="true"></i>
                     </td>
 
                     <td>
@@ -638,12 +662,15 @@
 
                 </tr>
 
-            @endforeach
+            @empty
+                <tr><td colspan="6" class="inventory-empty">No supplies match these filters.</td></tr>
+            @endforelse
 
         </tbody>
 
     </table>
 
+</div>
 </div>
 
 <!-- ================================================================

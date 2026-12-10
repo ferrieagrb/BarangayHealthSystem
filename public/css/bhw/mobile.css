@@ -18,6 +18,11 @@
     #bhwSidebar .topbutton { min-height: 44px; }
     #bhwSidebar > ul { flex-shrink: 0; }
     #bhwSidebar .sidebar-bottom { padding-bottom: env(safe-area-inset-bottom); }
+    #bhwSidebar .sidebar-account-logout { margin-inline-end: 6px; }
+    #bhwSidebar.sidebar.collapsed .sidebar-bottom .sidebar-account-logout > button {
+        justify-content: center;
+        padding: 0;
+    }
     #bhwSidebar a[aria-current="page"] { background: rgba(255, 255, 255, .1); box-shadow: inset 3px 0 #00bcb2; }
 
     .dashboard #bhwSidebar.sidebar ~ .main-content {
