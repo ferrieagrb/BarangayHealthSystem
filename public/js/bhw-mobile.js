@@ -1,8 +1,8 @@
-// The BHW mobile rail uses .collapsed for its OPEN drawer. Do not change the
-// existing desktop toggle or navigation handlers.
+// The BHW sidebar uses .collapsed for the open drawer on phones.
 (() => {
     const sidebar = document.getElementById('bhwSidebar');
-    if (!sidebar) return;
+    const opener = document.getElementById('bhwMobileMenuButton');
+    if (!sidebar || !opener) return;
     const media = window.matchMedia('(max-width: 768px)');
     const main = sidebar.parentElement.querySelector('.main-content');
     const toggle = sidebar.querySelector('.topbutton');
@@ -11,8 +11,9 @@
     let priorInert = false;
     let savedScroll = 0;
     let savedPosition;
+    let desktopCollapsed = sidebar.classList.contains('collapsed');
 
-    function closeDrawer(restoreFocus = false) {
+    function closeDrawer() {
         if (!media.matches) return;
         sidebar.classList.remove('collapsed');
         toggle.setAttribute('aria-expanded', 'false');
@@ -22,12 +23,13 @@
             dropdown.querySelector('.nav-dropdown-menu').inert = true;
         });
         syncDrawer();
-        if (restoreFocus) toggle.focus({ preventScroll: true });
     }
 
     function syncDrawer() {
         const open = media.matches && sidebar.classList.contains('collapsed');
         const expanded = media.matches ? open : !sidebar.classList.contains('collapsed');
+        opener.hidden = !media.matches;
+        opener.setAttribute('aria-expanded', String(open));
         toggle.setAttribute('aria-expanded', String(expanded));
         toggle.setAttribute('aria-label', media.matches
             ? (open ? 'Close sidebar' : 'Open sidebar')
@@ -39,7 +41,7 @@
             backdrop.hidden = true;
             backdrop.setAttribute('aria-hidden', 'true');
             sidebar.after(backdrop);
-            backdrop.addEventListener('click', () => closeDrawer(true));
+            backdrop.addEventListener('click', closeDrawer);
         }
         if (backdrop) backdrop.hidden = !open;
         document.body.classList.toggle('bhw-mobile-drawer-open', open);
@@ -53,11 +55,13 @@
             priorInert = main.inert;
             main.inert = true;
             locked = true;
+            toggle.focus({ preventScroll: true });
         } else if (!open && locked) {
             ['position', 'top', 'width'].forEach((property, index) => { document.body.style[property] = savedPosition[index]; });
             main.inert = priorInert;
             locked = false;
             window.scrollTo(0, savedScroll);
+            if (media.matches) opener.focus({ preventScroll: true });
         }
         if (!media.matches) {
             backdrop?.remove();
@@ -75,7 +79,7 @@
             return;
         }
         main.querySelectorAll('table').forEach(table => {
-            if (table.matches('.home-table') || table.closest('#calendar, .fc, .bhw-mobile-table-scroll, .citizen-table-scroll')) return;
+            if (table.matches('.home-table, .bhw-referrals-table, .supplies-main-table') || table.closest('#calendar, .fc, .bhw-mobile-table-scroll, .citizen-table-scroll')) return;
             const wrapper = document.createElement('div');
             wrapper.className = 'bhw-mobile-table-scroll';
             wrapper.tabIndex = 0;
@@ -99,6 +103,7 @@
         }
     }
 
+    opener.addEventListener('click', () => sidebar.classList.add('collapsed'));
     sidebar.addEventListener('click', event => {
         if (!media.matches || !event.target.closest('a[href]') || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         closeDrawer();
@@ -108,7 +113,7 @@
     });
     document.addEventListener('keydown', event => {
         if (!locked) return;
-        if (event.key === 'Escape') { event.preventDefault(); closeDrawer(true); }
+        if (event.key === 'Escape') { event.preventDefault(); closeDrawer(); }
         if (event.key !== 'Tab') return;
         const items = [...sidebar.querySelectorAll('a[href], button:not([disabled])')]
             .filter(item => !item.closest('[inert]') && item.getClientRects().length);
@@ -123,7 +128,16 @@
         pending = true;
         requestAnimationFrame(() => { pending = false; prepareMobileContent(); });
     }).observe(main, { childList: true, subtree: true });
-    media.addEventListener('change', () => { syncDrawer(); prepareMobileContent(); });
+    media.addEventListener('change', () => {
+        if (media.matches) {
+            desktopCollapsed = sidebar.classList.contains('collapsed');
+            closeDrawer();
+        } else {
+            sidebar.classList.toggle('collapsed', desktopCollapsed);
+            syncDrawer();
+        }
+        prepareMobileContent();
+    });
     window.addEventListener('pageshow', () => { if (media.matches) closeDrawer(); });
     prepareMobileContent();
     syncDrawer();

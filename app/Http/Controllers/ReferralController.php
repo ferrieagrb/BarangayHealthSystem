@@ -18,16 +18,34 @@ class ReferralController extends Controller
     {
         if (!Auth::check() || Auth::user()->role !== 'bhw') abort(403);
 
-        $referrals = Referral::with('user')
-            ->when($request->filled('search'), function ($query) use ($request) {
-                $search = trim($request->input('search'));
-                $query->where('name', 'like', '%' . $search . '%');
-            })
+        $filters = ['all' => 'All', 'recent' => 'Recent', 'downloaded' => 'Downloaded', 'archived' => 'Archived'];
+        $requestedFilter = $request->input('filter');
+        $filter = is_string($requestedFilter) && isset($filters[$requestedFilter]) ? $requestedFilter : 'all';
+        $requestedSearch = $request->input('search');
+        $search = is_string($requestedSearch) ? trim($requestedSearch) : '';
+
+        $query = Referral::with('user')
+            ->when($search !== '', fn ($query) => $query->where('name', 'like', '%'.$search.'%'));
+
+        match ($filter) {
+            'recent' => $query->whereBetween('date_of_referral', [today()->subDays(6)->toDateString(), today()->toDateString()]),
+            'downloaded' => $query->whereNotNull('downloaded_at'),
+            default => null,
+        };
+
+        if ($filter === 'archived') {
+            $query->whereNotNull('archived_at')->latest('archived_at');
+        } else {
+            $query->whereNull('archived_at');
+        }
+
+        $referrals = $query
             ->latest()
+            ->orderByDesc('id')
             ->paginate(10)
             ->withQueryString();
 
-        return view('bhw.referrals.index', compact('referrals'));
+        return view('bhw.referrals.index', compact('referrals', 'filters', 'filter', 'search'));
     }
 
     public function create(Request $request, BhwCitizenAccess $access)
@@ -134,7 +152,42 @@ class ReferralController extends Controller
         ];
     }
 
-    public function download(Referral $referral)
+    public function archive(Request $request, Referral $referral)
+    {
+        return $this->setArchived($request, $referral, true);
+    }
+
+    public function restore(Request $request, Referral $referral)
+    {
+        return $this->setArchived($request, $referral, false);
+    }
+
+    private function setArchived(Request $request, Referral $referral, bool $archive)
+    {
+        abort_unless($request->user()?->isBhw(), 403);
+
+        DB::transaction(function () use ($request, $referral, $archive): void {
+            $query = Referral::whereKey($referral->id);
+            $changed = $archive
+                ? $query->whereNull('archived_at')->update(['archived_at' => now()])
+                : $query->whereNotNull('archived_at')->update(['archived_at' => null]);
+
+            if ($changed) {
+                CitizenActivityLog::create([
+                    'user_id' => $request->user()->id,
+                    'action' => $archive ? 'archive' : 'restore',
+                    'module' => 'referral',
+                    'citizen_id' => $referral->citizen_id,
+                    'description' => ($archive ? 'Archived' : 'Restored').' medical referral '.$referral->referenceNumber(),
+                ]);
+            }
+        });
+
+        return redirect()->route('referrals.index', $request->only('filter', 'search'))
+            ->with('success', $archive ? 'Referral archived.' : 'Referral restored.');
+    }
+
+    public function download(Request $request, Referral $referral)
     {
         if (!Auth::check() || Auth::user()->role !== 'bhw') abort(403);
 
@@ -148,6 +201,10 @@ class ReferralController extends Controller
             $response = Pdf::loadView($view, compact('referral'))
                 ->setPaper('a4', 'portrait')
                 ->download(basename($path));
+            if ($request->isMethod('GET') && $referral->downloaded_at === null) {
+                $referral->newQuery()->whereKey($referral->id)->whereNull('downloaded_at')
+                    ->toBase()->update(['downloaded_at' => now()]);
+            }
         } catch (\Throwable $exception) {
             report($exception);
 

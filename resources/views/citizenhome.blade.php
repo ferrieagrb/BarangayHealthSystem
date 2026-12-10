@@ -12,93 +12,127 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
     
-    <link rel="stylesheet" href="{{ asset('css/citizenhome.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/typography.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/citizenhome.css') }}?v={{ filemtime(public_path('css/citizenhome.css')) }}">
     @include('partials.button-action-assets')
+    <link rel="stylesheet" href="{{ asset('css/public-home.css') }}?v={{ filemtime(public_path('css/public-home.css')) }}">
 @include('partials.favicon')
 </head>
-<body>
+<body class="public-home">
 
     @include('public.partials.header', ['activeNav' => 'home'])
 
-    <!-- Hero Section -->
-    <section class="hero" style="background-image: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(30, 41, 59, 0.85) 100%), url('{{ asset('images/mission.jpg') }}');">
-        <div class="hero-overlay"></div>
-        <div class="container hero-content">
-            <span class="badge">Community Health Care</span>
-            <h1 class="hero-title">Aksyon sa <br><span class="text-accent">Iyong Kalusugan</span></h1>
-            <p class="hero-description">Connecting residents to accessible health services, real-time announcements, and community updates.</p>
-            
-            <div class="hero-actions">
-                <a href="{{ url('/contactdirectory') }}" class="btn btn-secondary"><i class="fa-solid fa-address-book"></i> Contact Directory</a>
-            </div>
-        </div>
-    </section>
+    @php
+        $clinicTime = now('Asia/Manila');
+        $clinicOpen = $clinicTime->isWeekday() && $clinicTime->hour >= 8 && $clinicTime->hour < 17;
+    @endphp
 
-    <!-- Main Content Area -->
-    <main class="container main-content">
-
-        <!-- Recent Events Section -->
-        <section class="content-section">
-            <div class="section-header">
-                <h2>Recent Events</h2>
-                <a href="{{ route('publiccalendar') }}" class="view-all">View Calendar <i class="fa-solid fa-arrow-right"></i></a>
+    <main class="container portal-main">
+        <section class="portal-hero" aria-labelledby="portal-title">
+            <div class="portal-intro">
+                <span class="portal-kicker"><i class="fa-regular fa-circle-check" aria-hidden="true"></i> Public Health Portal</span>
+                <h1 id="portal-title">Accessible health care for Barangay Amuyong.</h1>
+                <p>Check clinic hours, community announcements, and verify your resident QR health pass in seconds.</p>
             </div>
 
-            <div class="cards-grid">
-                @forelse($recentEvents as $event)
-                    <article class="card event-list-item">
-                        <div class="card-body">
-                            <span class="card-date-badge">
-                                <i class="fa-regular fa-calendar"></i> {{ \Carbon\Carbon::parse($event->start)->format('M d, Y') }}
-                            </span>
-                            <h3 class="card-title">{{ $event->title }}</h3>
-                            <p class="card-text">{{ \Illuminate\Support\Str::limit($event->description ?? 'No description available', 120) }}</p>
-                        </div>
-                    </article>
-                @empty
-                    <div class="empty-state">
-                        <i class="fa-regular fa-calendar-xmark"></i>
-                        <p>No recent events available at the moment.</p>
-                    </div>
-                @endforelse
+            <div class="portal-hero-frame">
+                <img src="{{ asset('images/amuyong-health-center.webp') }}" alt="" width="1280" height="720" fetchpriority="high">
+            </div>
+
+            <div class="portal-actions">
+                <a class="portal-action portal-action-primary" href="{{ route('public.qr-scanner', [], false) }}">
+                    <i class="fa-solid fa-qrcode" aria-hidden="true"></i> QR Scanner
+                </a>
+                <a class="portal-action" href="{{ route('publiccalendar') }}">
+                    <i class="fa-regular fa-calendar" aria-hidden="true"></i> Calendar
+                </a>
             </div>
         </section>
 
-        <!-- Announcements Section -->
-        <section class="content-section">
-            <div class="section-header">
-                <h2>Announcements</h2>
-                <a href="{{ route('public.announcements') }}" class="view-all">All Announcements <i class="fa-solid fa-arrow-right"></i></a>
+        <section class="portal-services" aria-label="Health services">
+            <a class="portal-service" href="{{ route('contactdirectory') }}">
+                <span class="portal-icon"><i class="fa-regular fa-hospital" aria-hidden="true"></i></span>
+                <span class="portal-service-copy">
+                    <strong>Health Center</strong>
+                    <span>Mon–Fri · 8 AM–5 PM</span>
+                </span>
+                <span @class(['portal-status', 'is-open' => $clinicOpen]) title="Based on regular clinic hours">
+                    {{ $clinicOpen ? 'Open' : 'Closed' }}
+                </span>
+            </a>
+            <a class="portal-service" href="{{ route('public.qr-scanner', [], false) }}">
+                <span class="portal-icon"><i class="fa-solid fa-qrcode" aria-hidden="true"></i></span>
+                <span class="portal-service-copy">
+                    <strong>QR Health Pass</strong>
+                    <span>Instant check-in &amp; verification</span>
+                </span>
+                <i class="fa-solid fa-arrow-right portal-service-arrow" aria-hidden="true"></i>
+            </a>
+        </section>
+
+        <section class="portal-events" aria-labelledby="portal-events-title">
+            <div class="portal-section-header">
+                <h2 id="portal-events-title">Recent Events</h2>
+                <a href="{{ route('publiccalendar') }}">View Calendar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
 
-            <div class="announcements-list">
+            @if ($recentEvents->isEmpty())
+                <div class="portal-empty">
+                    <span class="portal-icon"><i class="fa-regular fa-calendar" aria-hidden="true"></i></span>
+                    <p>No recent events available at the moment.</p>
+                </div>
+            @else
+                <div class="portal-event-grid">
+                    @foreach ($recentEvents as $event)
+                        @php $eventDate = \Illuminate\Support\Carbon::parse($event->start); @endphp
+                        <article class="portal-event">
+                            <time datetime="{{ $eventDate->toDateString() }}">
+                                <i class="fa-regular fa-calendar" aria-hidden="true"></i> {{ $eventDate->format('M d, Y') }}
+                            </time>
+                            <h3>{{ $event->title }}</h3>
+                            @if ($event->description)
+                                <p>{{ \Illuminate\Support\Str::limit($event->description, 120) }}</p>
+                            @endif
+                        </article>
+                    @endforeach
+                </div>
+            @endif
+        </section>
+
+        <section class="portal-announcements" aria-labelledby="portal-announcements-title">
+            <div class="portal-section-header">
+                <h2 id="portal-announcements-title">
+                    Announcements
+                    @if ($recentAnnouncements->isNotEmpty())
+                        <span class="portal-count">{{ $recentAnnouncements->count() }}</span>
+                    @endif
+                </h2>
+                <a href="{{ route('public.announcements') }}" aria-label="All announcements">All <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+
+            @if ($recentAnnouncements->isNotEmpty())
+                @php $logoUrl = \App\Models\SystemSetting::logoUrl(); @endphp
+            @endif
+            <div class="portal-announcement-grid">
                 @forelse($recentAnnouncements as $announcement)
-                    <a href="{{ route('public.announcements.show', $announcement) }}" class="announcement-item announcement-link">
-                        @php $logoUrl = \App\Models\SystemSetting::logoUrl(); @endphp
-                        <img src="{{ $announcement->images->isNotEmpty() ? $announcement->images->first()->url : $logoUrl }}" alt="{{ $announcement->title }}" class="announcement-image" data-csp-fallback-src="{{ $logoUrl }}">
-                        <div class="announcement-icon">
-                            <i class="fa-solid fa-bullhorn"></i>
+                    <a href="{{ route('public.announcements.show', $announcement) }}" class="portal-announcement">
+                        <img src="{{ $announcement->images->first()?->url ?? $logoUrl }}" alt="" loading="lazy" data-csp-fallback-src="{{ $logoUrl }}">
+                        <div class="portal-announcement-meta">
+                            <span>{{ $announcement->category ?: 'General' }}</span>
+                            @if ($announcement->created_at)
+                                <time datetime="{{ $announcement->created_at->toDateString() }}">{{ $announcement->created_at->format('M d, Y') }}</time>
+                            @endif
                         </div>
-                        <div class="announcement-details">
-                            <div class="announcement-meta">
-                                <h3 class="announcement-title">{{ $announcement->title }}</h3>
-                                <time class="announcement-date">
-                                    <i class="fa-regular fa-clock"></i> {{ \Carbon\Carbon::parse($announcement->created_at)->format('M d, Y') }}
-                                </time>
-                            </div>
-                            <p class="announcement-text">{{ \Illuminate\Support\Str::limit($announcement->description, 150) }}</p>
-                        </div>
+                        <h3>{{ $announcement->title }}</h3>
+                        <p>{{ \Illuminate\Support\Str::limit($announcement->description, 150) }}</p>
                     </a>
                 @empty
-                    <div class="empty-state">
-                        <i class="fa-solid fa-inbox"></i>
+                    <div class="portal-empty portal-empty-announcements">
+                        <span class="portal-icon"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></span>
                         <p>No announcements posted right now.</p>
                     </div>
                 @endforelse
             </div>
         </section>
-
     </main>
 
     @include('public.partials.footer')

@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Confirm Sign In - BHEAMS</title>
-    <link rel="stylesheet" href="{{ asset('css/verification.css') }}?v=20261129-3">
+    <link rel="stylesheet" href="{{ asset('css/verification.css') }}?v={{ filemtime(public_path('css/verification.css')) }}">
     @include('partials.favicon')
 </head>
 <body>

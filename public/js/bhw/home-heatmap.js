@@ -8,6 +8,11 @@
         }
         const element = document.getElementById('bhwCitizenHeatmap');
         if (!element || element.dataset.initialized) return;
+        const disclosure = element.closest('details');
+        if (disclosure && !disclosure.open) {
+            disclosure.addEventListener('toggle', window.initBhwHomeMap, { once: true });
+            return;
+        }
         if (!window.L || !window.DiagnosisHeatmap?.addToLeaflet) {
             window.bhwHeatmapLoadError();
             return;
@@ -20,6 +25,9 @@
             records_count: area.weight
         }));
         const map = L.map(element, { zoomAnimation: false }).setView([14.0668, 120.8531], 15);
+        disclosure?.addEventListener('toggle', () => {
+            if (disclosure.open) map.invalidateSize({ pan: false });
+        });
         heat.addBasemap(map, 'bhwHeatmap');
         const boundaries = L.layerGroup().addTo(map);
         const bounds = L.latLngBounds([]);
@@ -54,7 +62,8 @@
                 }
             }
         });
-        if (bounds.isValid()) map.fitBounds(bounds, { padding: [60, 60], maxZoom: 16 });
+        const padding = window.matchMedia('(max-width: 768px)').matches ? 25 : 60;
+        if (bounds.isValid()) map.fitBounds(bounds, { padding: [padding, padding], maxZoom: 16 });
         heat.addToLeaflet(map, areas, boundaries, 'bhwHeatmap');
         document.getElementById('bhwHeatmapStatus').textContent = mappedDiagnoses ? ''
             : (areas.length ? 'No mapped diagnoses were recorded in the last 7 days. Saved boundaries remain visible.'

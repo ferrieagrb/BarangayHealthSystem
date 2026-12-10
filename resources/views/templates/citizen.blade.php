@@ -866,6 +866,7 @@ body,
     <link rel="stylesheet" href="{{ asset('css/typography.css') }}?v={{ filemtime(public_path('css/typography.css')) }}">
         <link rel="stylesheet" href="{{ asset('css/sidebar-scroll.css') }}?v={{ filemtime(public_path('css/sidebar-scroll.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/citizen/page-layout.css') }}?v={{ filemtime(public_path('css/citizen/page-layout.css')) }}">
+    @include('partials.mobile-layout-assets')
 </head>
 <body data-appearance-role="{{ auth()->user()->role }}" class="theme-{{ $currentTheme }} font-{{ $currentFontSize }}" data-font="{{ $currentFontSize }}">
 @include('partials.global-loader')
@@ -935,10 +936,11 @@ body,
 <div class="main-content">
     <div class="top-bar">
         <div class="c-header-brand">
-            <button type="button" class="citizen-menu-button" id="citizenMenuOpen" aria-expanded="false" aria-label="Open citizen navigation menu">
+            <button type="button" class="citizen-menu-button" id="citizenMenuOpen" aria-controls="citizenSidebar" aria-expanded="false" aria-label="Open citizen navigation menu">
                 <i class="bx bx-menu" aria-hidden="true"></i>
                 <span>Menu</span>
             </button>
+            @include('templates.partials.mobile-account-brand', ['homeUrl' => route('citizen.dashboard'), 'roleLabel' => 'Citizen'])
             <a class="c-header-logo" href="{{ route('citizen.dashboard') }}" aria-label="Citizen dashboard">
                 <img src="{{ asset('images/barangay-amuyong.png') }}" alt="Barangay Amuyong logo">
             </a>

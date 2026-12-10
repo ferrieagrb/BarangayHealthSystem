@@ -3,20 +3,22 @@
         const toggleIcon = toggle?.querySelector('i');
         const navigation = document.querySelector('#primary-navigation');
         const header = document.querySelector('.main-header');
+        const headerBar = header?.querySelector('.public-header-bar');
         const backdrop = document.querySelector('.mobile-nav-backdrop');
 
-        if (!toggle || !toggleIcon || !navigation || !header || !backdrop) return;
+        if (!toggle || !toggleIcon || !navigation || !headerBar || !backdrop) return;
 
         const mobileNavigation = window.matchMedia('(max-width: 768px)');
         let isOpen = false;
 
-        const updateMenuPosition = () => {
-            const menuTop = Math.max(0, header.getBoundingClientRect().bottom);
-            navigation.style.setProperty('--menu-top', `${menuTop}px`);
+        const updateHeaderHeight = () => {
+            const height = headerBar.getBoundingClientRect().height;
+            header.style.setProperty('--public-header-height', `${height}px`);
         };
 
         const setMenuOpen = (open) => {
             isOpen = open && mobileNavigation.matches;
+            if (isOpen) updateHeaderHeight();
             navigation.classList.toggle('is-open', isOpen);
             toggle.setAttribute('aria-expanded', String(isOpen));
             toggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
@@ -24,8 +26,6 @@
             toggleIcon.classList.toggle('fa-xmark', isOpen);
             backdrop.hidden = !isOpen;
             document.body.classList.toggle('nav-menu-open', isOpen);
-
-            if (isOpen) updateMenuPosition();
         };
 
         toggle.addEventListener('click', () => setMenuOpen(!isOpen));
@@ -44,11 +44,10 @@
         const refreshNavigation = () => {
             if (!mobileNavigation.matches) {
                 setMenuOpen(false);
-                navigation.classList.remove('is-open');
                 return;
             }
 
-            if (isOpen) updateMenuPosition();
+            if (isOpen) updateHeaderHeight();
         };
 
         window.addEventListener('resize', refreshNavigation);

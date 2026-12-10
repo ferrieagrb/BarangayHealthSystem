@@ -99,6 +99,7 @@ class ReferralCreationTest extends TestCase
         Schema::table('referrals', fn (Blueprint $table) => $table->unsignedBigInteger('user_id')->nullable());
         (require database_path('migrations/2026_11_19_000001_add_patient_snapshot_to_referrals.php'))->up();
         (require database_path('migrations/2026_11_20_000001_make_referral_approval_status_optional.php'))->up();
+        (require database_path('migrations/2026_12_07_000001_add_archive_and_download_dates_to_referrals.php'))->up();
     }
 
     public function test_picker_search_and_selection_autofill_the_preview(): void
@@ -198,6 +199,69 @@ class ReferralCreationTest extends TestCase
 
         $this->get(route('referrals.index', ['search' => 'Missing Patient']))->assertOk()
             ->assertDontSee('Maria Santos Cruz')->assertSee('No referral records found.');
+    }
+
+    public function test_referral_filters_preserve_search_and_use_saved_dates_and_download_history(): void
+    {
+        $patient = ['gender' => 'Female', 'address' => 'Purok 1'];
+        $recent = Referral::create([
+            'name' => 'Recent Match', 'date_of_referral' => today()->subDays(6)->toDateString(),
+            'file_path' => 'referrals/generated.pdf',
+        ] + $patient);
+        $older = Referral::create([
+            'name' => 'Older Match', 'date_of_referral' => today()->subDays(7)->toDateString(),
+            'file_path' => null,
+        ] + $patient);
+        $this->actingAs($this->bhw());
+        $this->get(route('referrals.index', ['filter' => 'downloaded']))
+            ->assertOk()->assertDontSee('Recent Match');
+        $this->get(route('referrals.download', $recent))->assertDownload('generated.pdf');
+        $this->assertNotNull($recent->fresh()->downloaded_at);
+        foreach ([
+            [['filter' => 'recent', 'search' => 'Match'], [$recent->id]],
+            [['filter' => 'downloaded'], [$recent->id]],
+            [['filter' => ['invalid'], 'search' => 'Older'], [$older->id]],
+        ] as [$query, $ids]) {
+            $response = $this->get(route('referrals.index', $query))->assertOk();
+            $this->assertSame($ids, $response->viewData('referrals')->pluck('id')->all());
+        }
+
+        $this->get(route('referrals.index', ['filter' => 'downloaded', 'search' => 'Match']))
+            ->assertOk()
+            ->assertSee($recent->referenceNumber())
+            ->assertSee(route('referrals.index', ['filter' => 'recent', 'search' => 'Match']))
+            ->assertDontSee('PDF Ready')
+            ->assertDontSee('No PDF');
+    }
+
+    public function test_archiving_hides_a_referral_until_restored_and_leaves_the_pdf_available(): void
+    {
+        $referral = Referral::create([
+            'name' => 'Patient to Archive', 'date_of_referral' => today()->toDateString(),
+            'gender' => 'Female', 'address' => 'Purok 1', 'file_path' => 'referrals/existing.pdf',
+        ]);
+        $user = $this->bhw();
+        $this->actingAs($user)->get(route('referrals.index'))
+            ->assertOk()->assertSee(route('referrals.archive', $referral));
+
+        $this->patch(route('referrals.archive', ['referral' => $referral, 'search' => 'Patient']))
+            ->assertRedirect(route('referrals.index', ['search' => 'Patient']));
+        $this->assertNotNull($referral->fresh()->archived_at);
+        $this->patch(route('referrals.archive', $referral))->assertRedirect();
+        $this->assertSame(1, DB::table('citizen_activity_logs')->where('action', 'archive')->count());
+        foreach ([[], ['filter' => 'recent'], ['filter' => 'downloaded']] as $query) {
+            $this->get(route('referrals.index', $query))->assertOk()->assertDontSee('Patient to Archive');
+        }
+        $this->get(route('referrals.index', ['filter' => 'archived']))
+            ->assertOk()->assertSee('Patient to Archive')->assertSee(route('referrals.restore', [
+                'referral' => $referral, 'filter' => 'archived',
+            ]));
+        $this->get(route('referrals.download', $referral))->assertDownload('existing.pdf');
+
+        $this->patch(route('referrals.restore', $referral))->assertRedirect(route('referrals.index'));
+        $this->assertNull($referral->fresh()->archived_at);
+        $this->get(route('referrals.index', ['filter' => 'downloaded']))->assertOk()->assertSee('Patient to Archive');
+        $this->get(route('referrals.index', ['filter' => 'archived']))->assertOk()->assertDontSee('Patient to Archive');
     }
 
     public function test_download_renders_the_latest_logo_instead_of_the_previously_saved_pdf(): void
@@ -314,6 +378,7 @@ class ReferralCreationTest extends TestCase
 
         $this->assertDatabaseCount('referrals', 1);
         $this->assertSame('referrals/existing.pdf', $referral->fresh()->file_path);
+        $this->assertNull($referral->fresh()->downloaded_at);
         $this->get(route('referrals.index'))->assertOk()
             ->assertSee('Unable to download the referral PDF.')->assertDontSee('PDF rendering failed.');
     }

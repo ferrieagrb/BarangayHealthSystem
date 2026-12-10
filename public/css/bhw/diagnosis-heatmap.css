@@ -7,7 +7,9 @@
 .diagnosis-heatmap-scale-bar { flex: 1; min-width: 90px; height: 12px; border-radius: 6px; background: linear-gradient(90deg, rgb(0,55,255), rgb(0,190,255), rgb(0,210,90), rgb(255,225,0), rgb(255,120,0), rgb(225,25,30)); }
 .diagnosis-heatmap-note, .diagnosis-heatmap-status { margin: 8px 0 !important; color: var(--theme-muted, #475569) !important; font-size: 13px !important; line-height: 1.5; }
 .diagnosis-heatmap-status:empty { display: none; }
-.diagnosis-heatmap-canvas { position: absolute; pointer-events: none; }
+/* Keep Leaflet controls below navigation overlays. */
+:is(.home-map, .disease-map).leaflet-container { isolation: isolate; }
+.leaflet-container .diagnosis-heatmap-canvas { position: absolute; max-width: none; pointer-events: none; }
 .diagnosis-dot-marker { display: grid; place-items: center; }
 /* Map symbols must not inherit the page's 44px button targets or theme fills. */
 .leaflet-container .diagnosis-dot-marker .diagnosis-dot {

@@ -1786,6 +1786,75 @@ body.theme-dark .bhw-citizen-page :is(.citizen-export-dialog, .citizen-password-
 .citizen-management-page .action-group a:hover { filter: brightness(.96); }
 .citizen-management-page .citizen-pagination { margin-top: 18px; }
 .citizen-management-page :is(button, a, input, select, [tabindex]):focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
+
+#citizenFilterForm .citizen-phone-filter-icon { display: none; }
+
+@media screen and (max-width: 768px) {
+    .bhw-citizen-page > .toolbar {
+        padding: 12px;
+        border-color: var(--theme-border);
+        border-radius: 16px;
+        background: var(--theme-surface);
+    }
+
+    #citizenFilterForm {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    #citizenFilterForm > .citizen-filter-field {
+        grid-template-rows: auto minmax(44px, auto);
+        gap: 4px;
+    }
+
+    #citizenFilterForm > :is(.search-box, :has(> .citizen-filter-actions)) { grid-column: 1 / -1; }
+
+    #citizenFilterForm .citizen-control-label {
+        color: var(--theme-text);
+        white-space: normal;
+    }
+
+    #citizenFilterForm :is(#citizenSearchInput, #purokFilter, #citizenAgeFilter, #openCitizenStatusFilter, #resetCitizenFilters) {
+        height: auto;
+        min-height: 44px;
+        border: 1px solid var(--theme-border);
+        border-radius: 999px;
+        background: var(--theme-raised);
+        color: var(--theme-text);
+    }
+
+    #citizenFilterForm #citizenSearchInput {
+        grid-area: 2 / 1;
+        padding-inline-start: 36px;
+    }
+
+    #citizenFilterForm .citizen-phone-filter-icon {
+        display: inline-block;
+        flex: none;
+        font-size: 16px;
+    }
+
+    #citizenFilterForm .search-box > .citizen-phone-filter-icon {
+        grid-area: 2 / 1;
+        align-self: center;
+        justify-self: start;
+        margin-inline-start: 13px;
+        color: var(--theme-muted);
+        pointer-events: none;
+    }
+
+    #citizenFilterForm .citizen-filter-actions { gap: 6px; }
+    #citizenFilterForm #openCitizenStatusFilter { gap: 5px; padding-inline: 10px; white-space: normal; }
+
+    #citizenFilterForm #resetCitizenFilters {
+        gap: 4px;
+        padding-inline: 10px;
+        background: var(--theme-hover);
+        color: var(--theme-link);
+        font-size: 12px;
+    }
+}
+
 @media (max-width: 1200px) {
     .citizen-management-page .toolbar-actions { align-self: flex-end; }
 }

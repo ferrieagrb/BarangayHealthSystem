@@ -1,6 +1,7 @@
 @extends('templates.layout')
 
 @section('CSSown')
+@include('partials.live-search-assets')
 <link rel="stylesheet" href="{{ asset('css/bhw/shared-ui.css') }}">
 <link rel="stylesheet" href="{{ asset('css/bhw/families.css') }}?v={{ filemtime(public_path('css/bhw/families.css')) }}">
 @include('bhw.partials.management-overview-assets')
@@ -68,9 +69,9 @@
         </article>
     </section>
 
-    <form class="family-filter-toolbar" method="GET" action="{{ route('bhw.families.index') }}" id="familySearchForm">
+    <form class="family-filter-toolbar" method="GET" action="{{ route('bhw.families.index') }}" id="familySearchForm" data-live-search="family-search-results">
         <label class="family-field"><span>Search citizen</span>
-            <input type="search" name="search" value="{{ $search }}" id="familySearchInput" class="form-control" placeholder="Search citizen name to find their family" autocomplete="off">
+            <input type="search" name="search" data-live-search-input value="{{ $search }}" id="familySearchInput" class="form-control" placeholder="Search citizen name to find their family" autocomplete="off">
         </label>
         <label class="family-field"><span>Purok / subgroup</span>
             <select name="subgroup_id" class="form-control" data-csp-action="requestSubmitForm" data-csp-event="change">
@@ -146,7 +147,7 @@
     @endif
 
     <!-- Registered Families Table -->
-    <div class="card family-card family-registry-card">
+    <div class="card family-card family-registry-card" id="family-search-results">
         <div class="family-list-heading">
             <div>
                 <h2>Registered Families</h2>

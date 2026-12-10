@@ -181,60 +181,9 @@ class AnnouncementController extends Controller
 
     public function destroy(Announcement $announcement)
     {
-        $announcement->load('images');
-        $facebookError = $this->deleteFromFacebookPage($announcement);
+        $announcement->delete();
+        $this->logAdminActivity('announcement.archived', "Archived announcement \"{$announcement->title}\".", 'governance', $announcement);
 
-        if ($facebookError) {
-            return redirect()->route('announcements')
-                ->with('error', "Announcement was not deleted because the Facebook post could not be removed: {$facebookError}");
-        }
-
-        foreach ($announcement->images as $image) {
-            Storage::disk('public')->delete($image->path);
-        }
-
-        $announcement->images()->delete();
-        $announcement->forceDelete();
-
-        return redirect()->route('announcements')->with('success', 'Announcement deleted.');
-    }
-
-    private function deleteFromFacebookPage(Announcement $announcement)
-    {
-        $postId = $announcement->facebook_post_id;
-        $accessToken = config('services.facebook.access_token');
-
-        if (!$postId) {
-            return null;
-        }
-
-        if (!$accessToken) {
-            return 'Facebook credentials are not configured.';
-        }
-
-        try {
-            $response = Http::timeout(20)->delete(
-                "https://graph.facebook.com/{$postId}?" . http_build_query(['access_token' => $accessToken])
-            );
-
-            // Error 100 / subcode 33 means the post no longer exists on Facebook.
-            $alreadyGone = $response->json('error.code') == 100 && $response->json('error.error_subcode') == 33;
-
-            if ($response->failed() && !$alreadyGone) {
-                Log::error('Facebook Delete Error: ' . $response->body());
-                $this->logAdminActivity('facebook.delete_failed', 'Facebook announcement deletion failed: ' . substr($response->body(), 0, 500), 'integration');
-
-                return $response->json('error.message') ?: 'Unexpected response from Facebook.';
-            }
-
-            $this->logAdminActivity('facebook.deleted', 'Announcement deleted from Facebook.', 'integration');
-
-            return null;
-        } catch (\Exception $e) {
-            Log::error('Facebook API Exception: ' . $e->getMessage());
-            $this->logAdminActivity('facebook.delete_failed', 'Facebook announcement deletion threw an exception: ' . $e->getMessage(), 'integration');
-
-            return 'Could not reach Facebook.';
-        }
+        return redirect()->route('announcements')->with('success', 'Announcement archived. You can restore it from Archive.');
     }
 }

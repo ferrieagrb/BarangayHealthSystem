@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
     
     <!-- Theme Stylesheets -->
-    <link rel="stylesheet" href="{{ asset('css/citizenhome.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/citizenhome.css') }}?v={{ filemtime(public_path('css/citizenhome.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/citizencalendar.css') }}">
     <link rel="stylesheet" href="{{ asset('css/typography.css') }}">
     @include('partials.button-action-assets')

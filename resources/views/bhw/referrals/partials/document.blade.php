@@ -13,7 +13,7 @@
     <h2 class="document-title">Patient Referral Form</h2>
     <p class="document-subtitle">Transfer of patient information to the receiving healthcare facility.</p>
     <table role="presentation"><tr>
-        <td class="document-field"><span class="document-label">REFERRAL NO.</span><span class="document-value">{{ $referral->exists ? 'REF-'.($referral->referred_at?->format('Y') ?? substr($referral->date_of_referral, 0, 4)).'-'.str_pad($referral->id, 6, '0', STR_PAD_LEFT) : 'Assigned on generation' }}</span></td>
+        <td class="document-field"><span class="document-label">REFERRAL NO.</span><span class="document-value">{{ $referral->exists ? $referral->referenceNumber() : 'Assigned on generation' }}</span></td>
         <td class="document-field"><span class="document-label">DATE AND TIME</span><span class="document-value">{{ $referral->referred_at?->format('M d, Y · h:i A') }}</span></td>
     </tr></table>
 

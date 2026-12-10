@@ -722,16 +722,22 @@ EDIT MODAL
 ADD MODAL
 ========================= -->
 
-<div id="addModal" class="modal">
+<div id="addModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="addEventTitle">
 
     <div class="modal-content add-event-modal-content">
 
-        <h2>Add Event</h2>
+        <div class="add-event-heading">
+            <div>
+                <h2 id="addEventTitle">Add Event</h2>
+                <p>Schedule a barangay health event or activity.</p>
+            </div>
+            <button class="add-event-close" type="button" aria-label="Close Add Event" data-csp-action="closeAddModal"><i class="bx bx-x" aria-hidden="true"></i></button>
+        </div>
 
         <div class="add-event-form-grid">
             <div class="add-event-field add-event-field-full">
                 <label for="add_title">Title</label>
-                <input type="text" id="add_title" required>
+                <input type="text" id="add_title" placeholder="e.g. Barangay Immunization Drive" required>
             </div>
 
             <div class="add-event-field">
@@ -746,24 +752,21 @@ ADD MODAL
 
             <div class="add-event-field add-event-field-full">
                 <label for="add_description">Description</label>
-                <textarea id="add_description" rows="5" required></textarea>
+                <textarea id="add_description" rows="3" placeholder="Add venue, target beneficiaries, or preparation notes…" required></textarea>
             </div>
         </div>
 
         <div class="modal-actions">
 
             <button
-                id="addSaveBtn"
-                class="btn-primary"
-             data-ui-action="primary">
-                Save
-            </button>
-
-            <button
                 data-csp-action="closeAddModal"
                 class="btn-secondary"
              data-ui-action="secondary">
                 Close
+            </button>
+
+            <button id="addSaveBtn" class="btn-primary" data-ui-action="primary">
+                <i class="bx bx-check" aria-hidden="true"></i> Save Event
             </button>
 
         </div>

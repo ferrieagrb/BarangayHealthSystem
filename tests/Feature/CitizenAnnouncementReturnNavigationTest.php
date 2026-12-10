@@ -6,7 +6,9 @@ use App\Models\Announcement;
 use App\Models\User;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class CitizenAnnouncementReturnNavigationTest extends TestCase
@@ -133,6 +135,48 @@ class CitizenAnnouncementReturnNavigationTest extends TestCase
             )
             ->assertSee('Full announcement details.')
             ->assertDontSee('citizenAnnouncementModal');
+    }
+
+    public function test_bhw_archive_preserves_announcement_images_for_restoration(): void
+    {
+        Schema::table('announcements', fn (Blueprint $table) => $table->string('facebook_post_id')->nullable());
+        Schema::create('admin_activity_logs', function (Blueprint $table): void {
+            $table->id();
+            $table->unsignedBigInteger('admin_id');
+            foreach (['action', 'scope', 'description', 'target_type', 'ip_address', 'old_values', 'new_values'] as $column) {
+                $table->text($column)->nullable();
+            }
+            $table->unsignedBigInteger('target_id')->nullable();
+            $table->timestamps();
+        });
+        Http::fake();
+        Storage::fake('public');
+        Storage::disk('public')->put('announcements/sample.jpg', 'sample image');
+        $announcement = $this->createAnnouncement();
+        $announcement->update(['facebook_post_id' => 'test-post']);
+        $image = $announcement->images()->create(['path' => 'announcements/sample.jpg']);
+        $bhw = User::create([
+            'name' => 'Test BHW',
+            'email' => 'bhw@example.test',
+            'password' => 'password',
+            'role' => 'bhw',
+            'must_change_password' => false,
+        ]);
+
+        $this->actingAs($bhw)
+            ->delete(route('announcements.destroy', $announcement))
+            ->assertRedirect(route('announcements'))
+            ->assertSessionHas('success');
+
+        $this->assertSoftDeleted($announcement);
+        $this->assertModelExists($image);
+        Storage::disk('public')->assertExists($image->path);
+        Http::assertNothingSent();
+
+        $this->post(route('archive.restore', ['type' => 'announcements', 'id' => $announcement->id]))
+            ->assertRedirect(route('archive.index', ['type' => 'announcements']));
+        $this->assertNotSoftDeleted($announcement);
+        $this->assertSame($image->id, $announcement->fresh()->images()->sole()->id);
     }
 
     private function createCitizen(): User

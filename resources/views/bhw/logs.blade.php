@@ -37,7 +37,7 @@
         </div>
     </div>
 
-    @include('partials.audit-action-legend')
+    @include('partials.audit-action-legend', ['allLevelsLabel' => 'All levels'])
 
     <div class="tabs" role="tablist" aria-label="Audit log sections">
         <button class="tab active" data-tab="citizens">Citizens</button>

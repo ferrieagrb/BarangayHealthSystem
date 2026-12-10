@@ -53,7 +53,8 @@
             control.removeAttribute('data-bheams-icon-only');
             return;
         }
-        if (control.closest('.fc, .leaflet-control, .diagnosis-dot-group, .map-mode-controls, [role="tablist"], .medical-autocomplete-results, .supply-form-trigger')) return;
+        if (control.closest('.fc, .leaflet-control, .diagnosis-dot-group, .map-mode-controls, [role="tablist"], .medical-autocomplete-results, .supply-form-trigger, .select-picker-trigger')) return;
+        if (control.closest('#bhwSidebar .sidebar-account-logout')) return;
         if (control.closest('.sidebar') && !control.closest('.logout-form, .citizen-sidebar-logout')) return;
         if (control.closest('.nav-menu') && !control.matches('.btn-login')) return;
 

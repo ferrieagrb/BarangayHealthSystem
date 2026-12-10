@@ -33,7 +33,16 @@ class Referral extends Model
         return [
             'birth_date' => 'date',
             'referred_at' => 'datetime',
+            'archived_at' => 'datetime',
+            'downloaded_at' => 'datetime',
         ];
+    }
+
+    public function referenceNumber(): string
+    {
+        $year = $this->referred_at?->format('Y') ?? substr((string) $this->date_of_referral, 0, 4);
+
+        return 'REF-'.$year.'-'.str_pad($this->id, 6, '0', STR_PAD_LEFT);
     }
 
     public function citizen()

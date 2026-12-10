@@ -157,6 +157,7 @@
                        placeholder="Search citizen name or ID"
                        aria-label="Search citizens by name or ID"
                        autocomplete="off">
+                <i class="bx bx-search citizen-phone-filter-icon" aria-hidden="true"></i>
             </div>
 
             {{-- GROUPED PUROK AND SUBGROUP FILTER --}}
@@ -205,7 +206,7 @@
                         <span>Status & Filters</span>
                         <span class="status-filter-arrow" aria-hidden="true">⌄</span>
                     </button>
-                    <a href="{{ route('citizenlist') }}" id="resetCitizenFilters" class="citizen-reset-filters btn-secondary" data-ui-action="reset">Reset Filters</a>
+                    <a href="{{ route('citizenlist') }}" id="resetCitizenFilters" class="citizen-reset-filters btn-secondary" data-ui-action="reset"><i class="bx bx-reset citizen-phone-filter-icon" aria-hidden="true"></i> Reset Filters</a>
                 </div>
             </div>
         </form>

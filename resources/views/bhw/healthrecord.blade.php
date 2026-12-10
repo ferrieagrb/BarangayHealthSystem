@@ -2,6 +2,7 @@
 @extends('templates.layout')
 
 @section('CSSown')
+@include('partials.live-search-assets')
 <link rel="stylesheet" href="{{ asset('css/bhw/healthrecord.css') }}">
 <link rel="stylesheet" href="{{ asset('css/bhw/shared-ui.css') }}">
 @endsection
@@ -115,7 +116,7 @@
 
             <!-- SEARCH AND FILTERS: SEARCH, PUROK, STATUS FILTER ON ONE ROW -->
             <div class="toolbar health-record-toolbar">
-                <form method="GET" action="{{ route('healthrecord') }}" class="health-record-filter-form">
+                <form method="GET" action="{{ route('healthrecord') }}" class="health-record-filter-form" data-live-search="health-record-search-results">
                     @if(request()->filled('health_filter_sex'))
                         <input type="hidden" name="health_filter_sex" value="{{ request('health_filter_sex') }}">
                     @endif
@@ -137,6 +138,7 @@
                     <input
                         type="text"
                         name="search"
+                        data-live-search-input
                         placeholder="Search citizen or diagnosis"
                         value="{{ request('search') }}"
                         class="form-control health-record-search"
@@ -159,7 +161,7 @@
             </div>
 
             <!-- CITIZENS TABLE -->
-            <div class="list-tab">
+            <div class="list-tab" id="health-record-search-results">
 
                 <div class="table-container">
 

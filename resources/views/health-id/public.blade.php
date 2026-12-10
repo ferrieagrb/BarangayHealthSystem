@@ -37,11 +37,13 @@
         .access-card h1 { margin:0 0 12px;font-size:25px; }
         .access-card p { color:#475569;line-height:1.6; }
         .access-card a { color:#155eef;font-weight:700; }
-        @media(max-width:560px) {
-            body { padding:10px; }
+        @media screen and (max-width:560px) {
+            body { padding:clamp(12px,4vw,16px); }
             .record-facts { grid-template-columns:1fr;gap:11px; }
-            .record-header { padding:14px; }
-            .brand-mark { width:36px;height:36px; }
+            .record-header, .record-card { padding:14px;overflow-wrap:anywhere; }
+            .brand-mark { width:36px;height:36px;flex:0 0 36px; }
+            .access-card { margin-block:32px; }
+            .access-card a { display:inline-flex;align-items:center;min-height:44px; }
         }
     </style>
 @include('partials.favicon')

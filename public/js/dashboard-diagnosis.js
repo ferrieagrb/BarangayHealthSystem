@@ -2,6 +2,11 @@
     function initialize() {
         const source = document.getElementById('dashboardDiagnosisData');
         if (!source) return;
+        const disclosure = source.closest('details');
+        if (disclosure && !disclosure.open) {
+            disclosure.addEventListener('toggle', initialize, { once: true });
+            return;
+        }
         const data = JSON.parse(source.textContent);
         const render = (id, options) => {
             const element = document.getElementById(id);
@@ -17,6 +22,7 @@
                 yaxis: { min: 0, forceNiceScale: true, decimalsInFloat: 0 },
                 legend: { position: 'bottom' },
                 grid: { borderColor: '#e2e8f0' },
+                ...(disclosure ? { responsive: [{ breakpoint: 768, options: { chart: { height: 220 } } }] } : {}),
                 ...options,
             }).render();
         };

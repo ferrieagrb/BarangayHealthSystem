@@ -48,6 +48,7 @@
     <link rel="stylesheet" href="{{ asset('css/typography.css') }}?v={{ filemtime(public_path('css/typography.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/sidebar-scroll.css') }}?v={{ filemtime(public_path('css/sidebar-scroll.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/superadmin/shared-ui.css') }}?v={{ filemtime(public_path('css/superadmin/shared-ui.css')) }}">
+    @include('partials.mobile-layout-assets')
 </head>
 
 
@@ -134,6 +135,11 @@
     <!-- MAIN -->
     <div class="main-content">
         <header class="sa-topbar">
+            @include('templates.partials.mobile-menu-button')
+            @include('templates.partials.mobile-account-brand', [
+                'homeUrl' => auth()->user()->isSuperAdmin() ? route('superadmin.dashboard') : route('admin.home'),
+                'roleLabel' => auth()->user()->isSuperAdmin() ? 'Super Admin' : 'Admin',
+            ])
             <div class="sa-context"><i class="bx bx-shield-quarter" aria-hidden="true"></i><span>Administration workspace</span></div>
             <div class="sa-account">
                 <span class="sa-avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
@@ -159,7 +165,7 @@
 @endauth
 
 <!-- JS -->
-<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/templates/superadmin-inline-2.js') }}?v={{ filemtime(public_path('js/templates/superadmin-inline-2.js')) }}"></script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/templates/admin-inline-1.js') }}?v={{ filemtime(public_path('js/templates/admin-inline-1.js')) }}"></script>
 
 @auth
     

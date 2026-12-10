@@ -8,17 +8,9 @@
 
         const targetRow = document.getElementById(rowId);
 
-        if (!masterRow.classList.contains("expanded")) {
-
-            masterRow.classList.add("expanded");
-            targetRow.classList.add("expanded");
-
-        } else {
-
-            masterRow.classList.remove("expanded");
-            targetRow.classList.remove("expanded");
-
-        }
+        const expanded = masterRow.classList.toggle("expanded");
+        targetRow.classList.toggle("expanded", expanded);
+        masterRow.querySelector(".inventory-item-button")?.setAttribute("aria-expanded", String(expanded));
 
     }
 

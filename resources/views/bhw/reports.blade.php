@@ -21,25 +21,6 @@
     .report-field #reportType optgroup { background: #f1f5f9; color: #334155; font-weight: 700; }
     .report-field #reportType option { padding: 8px 12px; background: #fff; color: #172033; font-weight: 400; }
     .report-field #reportType option:checked { background: #dbeafe; color: #173b82; font-weight: 600; }
-    .report-type-field.is-open { position: relative; z-index: 20; }
-    .report-type-picker { position: relative; min-width: 0; }
-    .report-type-native { position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
-    .report-type-trigger { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 42px; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 7px; background: #fff; color: #172033; font: inherit; text-align: left; cursor: pointer; }
-    .report-type-trigger:focus-visible { border-color: #2563eb; outline: 3px solid rgba(37, 99, 235, .18); outline-offset: 1px; }
-    .report-type-current { min-width: 0; overflow-wrap: anywhere; }
-    .report-type-chevron { flex: 0 0 8px; width: 8px; height: 8px; margin: -4px 3px 0 0; border-right: 1.5px solid #475569; border-bottom: 1.5px solid #475569; transform: rotate(45deg); transition: transform .16s ease; }
-    .report-type-trigger[aria-expanded="true"] .report-type-chevron { margin-top: 4px; transform: rotate(225deg); }
-    .report-type-options { position: absolute; top: calc(100% + 5px); right: 0; left: 0; z-index: 1100; max-height: min(320px, calc(100dvh - 24px)); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; box-shadow: 0 8px 24px rgba(15, 23, 42, .16); }
-    .report-type-options.opens-up { top: auto; bottom: calc(100% + 5px); }
-    .report-type-options[hidden] { display: none; }
-    .report-type-group + .report-type-group { border-top: 1px solid #cbd5e1; }
-    .report-type-group-label { padding: 9px 12px; border-bottom: 1px solid #e2e8f0; background: #f1f5f9; color: #334155; font-size: 11px; font-weight: 700; line-height: 1.35; text-transform: uppercase; }
-    .report-type-option { min-height: 40px; padding: 9px 12px 9px 24px; color: #172033; font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; cursor: pointer; }
-    .report-type-option + .report-type-option { border-top: 1px solid #f1f5f9; }
-    .report-type-option:hover, .report-type-option.is-active { background: #f1f5f9; }
-    .report-type-option[aria-selected="true"] { background: #dbeafe; color: #173b82; font-weight: 600; }
-    .report-type-option:focus { outline: none; }
-    @media (prefers-reduced-motion: reduce) { .report-type-chevron { transition: none; } }
     .report-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 18px; padding-top: 16px; border-top: 1px solid #e8edf4; }
     .report-actions button { border: 0; cursor: pointer; }
     .report-actions .btn-primary, .report-actions .btn-secondary { min-height: 40px; padding: 10px 16px; border-radius: 7px; font: inherit; font-weight: 600; }
@@ -132,7 +113,8 @@
             ];
         @endphp
         @if(request('export_format') !== 'pdf')
-        <form class="report-panel report-builder no-print" method="GET" action="{{ route('bhw.reports') }}" id="reportBuilder">
+        @include('partials.live-search-assets')
+        <form class="report-panel report-builder no-print" method="GET" action="{{ route('bhw.reports') }}" id="reportBuilder" data-live-search="printableReport">
             <h2>Report Builder</h2>
             <p>Select a report and adjust only the filters that apply to it.</p>
             @if($errors->any())
@@ -147,7 +129,7 @@
             @endif
 
             <div class="report-config-row">
-                <div class="report-field">
+                <div class="report-field report-type-field">
                     <label for="reportType" id="reportTypeLabel">Select Report Type</label>
                     <select id="reportType" name="report_type" required>
                         @foreach($reportGroups as $groupLabel => $sectionKeys)
@@ -164,6 +146,13 @@
                 </div>
 
                 <div class="report-fields">
+                    <div class="report-field report-search-field" data-reports="citizens,health_records,immunization,diagnosis_summary,diagnosis_by_purok">
+                        <label for="reportSearch">Search citizens</label>
+                        <div class="bhw-search-field">
+                            <i class="bx bx-search" aria-hidden="true"></i>
+                            <input id="reportSearch" type="search" name="search" data-live-search-input value="{{ request('search') }}" placeholder="Name or citizen ID">
+                        </div>
+                    </div>
                     <div class="report-field" data-reports="citizens,households,health_records,age_by_purok,sex_by_purok,pregnancy_by_purok,immunization,diagnosis_summary,diagnosis_by_purok,referrals">
                         <label for="reportPurok">Purok</label>
                         <select id="reportPurok" name="location" aria-label="Filter by Purok or Subgroup">
@@ -184,10 +173,6 @@
                                 </optgroup>
                             @endforeach
                         </select>
-                    </div>
-                    <div class="report-field" data-reports="citizens,health_records,immunization,diagnosis_summary,diagnosis_by_purok">
-                        <label for="reportSearch">Search citizens</label>
-                        <input id="reportSearch" type="search" name="search" value="{{ request('search') }}" placeholder="Name or citizen ID">
                     </div>
                     <div class="report-field" data-reports="citizens">
                         <label for="citizenStatus">Citizen status</label>
@@ -292,10 +277,10 @@
                     <input type="checkbox" name="include_summary" value="1" {{ $includeSummary ? 'checked' : '' }}>
                     Include summary counts
                 </label>
-                <button type="submit" class="btn-primary" data-ui-action="primary">Generate Report</button>
-                <a class="btn-secondary" href="{{ route('bhw.reports', ['report_type' => $selectedReport]) }}" data-ui-action="reset">Reset Filters</a>
-                <button type="submit" class="btn-secondary" name="export_format" value="xlsx" data-no-loader="true" data-ui-action="secondary">Export to Excel</button>
-                <button type="submit" class="btn-secondary" name="export_format" value="pdf" data-no-loader="true" data-ui-action="secondary">Export to PDF</button>
+                <button type="submit" class="btn-primary" data-ui-action="primary"><i class="bx bx-file" aria-hidden="true"></i> Generate Report</button>
+                <a class="btn-secondary" href="{{ route('bhw.reports', ['report_type' => $selectedReport]) }}" data-ui-action="reset">Reset</a>
+                <button type="submit" class="btn-secondary" name="export_format" value="xlsx" data-no-loader="true" data-ui-action="secondary"><i class="bx bx-spreadsheet" aria-hidden="true"></i> Excel</button>
+                <button type="submit" class="btn-secondary" name="export_format" value="pdf" data-no-loader="true" data-ui-action="secondary"><i class="bx bx-file" aria-hidden="true"></i> PDF</button>
                 <p id="reportExportFeedback" class="report-export-feedback" role="alert" hidden></p>
             </div>
         </form>

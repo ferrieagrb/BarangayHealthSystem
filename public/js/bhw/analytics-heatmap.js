@@ -18,8 +18,25 @@
         streets.on('tileerror', warn);
         satellite.on('tileerror', warn);
         satellite.addTo(map);
-        const basemaps = L.control.layers({ 'Satellite': satellite, 'Street map': streets }, null, { collapsed: false }).addTo(map);
-        const returnButton = L.DomUtil.create('button', 'heatmap-return-button', basemaps.getContainer());
+        const toolbar = document.getElementById(prefix + 'MapTools');
+        let returnButton;
+        if (toolbar) {
+            const select = toolbar.querySelector('select');
+            const layers = { satellite, street: streets };
+            select.value = 'satellite';
+            select.addEventListener('change', () => {
+                const selected = layers[select.value];
+                Object.values(layers).forEach(layer => {
+                    if (layer !== selected) map.removeLayer(layer);
+                });
+                selected.addTo(map);
+            });
+            returnButton = toolbar.querySelector('button');
+            toolbar.hidden = false;
+        } else {
+            const basemaps = L.control.layers({ 'Satellite': satellite, 'Street map': streets }, null, { collapsed: false }).addTo(map);
+            returnButton = L.DomUtil.create('button', 'heatmap-return-button', basemaps.getContainer());
+        }
         returnButton.type = 'button';
         returnButton.textContent = 'Balik sa Amuyong';
         returnButton.title = 'Ibalik ang mapa sa Barangay Amuyong';

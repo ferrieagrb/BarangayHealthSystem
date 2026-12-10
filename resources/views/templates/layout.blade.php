@@ -83,11 +83,14 @@
     @yield('CSSown')
     @include('partials.appearance-assets')
     <link rel="stylesheet" href="{{ asset('css/bhw/sidebar.css') }}?v={{ filemtime(public_path('css/bhw/sidebar.css')) }}">
-    <link rel="stylesheet" href="{{ asset('css/bhw/mobile.css') }}" media="screen and (max-width: 768px)">
     <link rel="stylesheet" href="{{ asset('css/sidebar-scroll.css') }}?v={{ filemtime(public_path('css/sidebar-scroll.css')) }}">
-    <script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/bhw-mobile.js') }}" defer></script>
+    <link rel="stylesheet" href="{{ asset('css/bhw/mobile.css') }}?v={{ filemtime(public_path('css/bhw/mobile.css')) }}" media="screen and (max-width: 768px)">
+    <link rel="stylesheet" href="{{ asset('css/bhw/operations.css') }}?v={{ filemtime(public_path('css/bhw/operations.css')) }}">
+    <script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/bhw-mobile.js') }}?v={{ filemtime(public_path('js/bhw-mobile.js')) }}" defer></script>
     <script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/sidebar-navigation.js') }}?v={{ filemtime(public_path('js/sidebar-navigation.js')) }}" defer></script>
     <link rel="stylesheet" href="{{ asset('css/typography.css') }}?v={{ filemtime(public_path('css/typography.css')) }}">
+    @include('partials.mobile-layout-assets')
+    @include('partials.select-picker-assets')
 </head>
 <body data-appearance-role="{{ auth()->user()->role }}" class="theme-{{ $currentTheme }} font-{{ $currentFontSize }}">
 @include('partials.global-loader')
@@ -229,6 +232,11 @@
     <!-- MAIN -->
     <div class="main-content">
         <div class="top-bar" id="accountHeader">
+            <button type="button" id="bhwMobileMenuButton" aria-label="Open navigation menu" aria-controls="bhwSidebar" aria-expanded="false" hidden>
+                <i class="bx bx-menu" aria-hidden="true"></i>
+                <span>Menu</span>
+            </button>
+            @include('templates.partials.mobile-account-brand', ['homeUrl' => url('/home'), 'roleLabel' => 'BHW'])
             <div class="header-user" style="margin-left:auto; font-weight:500; color:#334155;">{{ auth()->user()->name }}</div>
         </div>
         @yield('content')
