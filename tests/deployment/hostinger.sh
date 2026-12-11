@@ -69,9 +69,9 @@ prepare_commit() {
     mkdir -p "$case_dir/artifacts/$commit" "$case_dir/live/public/css"
     printf 'manual-style\n' > "$case_dir/live/public/css/new.css"
     tar -czf "$case_dir/artifacts/$commit/frontend.tar.gz" -C "$case_dir/build" build
-    sed -e "s|/home/u595702707/domains/bheams.com/public_html|$case_dir/live|g" \
-        -e "s|/home/u595702707/private-backups|$case_dir/backups|g" \
-        -e "s|/home/u595702707/deploy-artifacts|$case_dir/artifacts|g" \
+    sed -e "s|^app_dir=.*|app_dir=$case_dir/live|" \
+        -e "s|^backup_root=.*|backup_root=$case_dir/backups|" \
+        -e "s|^artifact=/home/u595702707/deploy-artifacts/|artifact=$case_dir/artifacts/|" \
         "$source_script" > "$case_dir/deploy.sh"
 }
 
@@ -94,6 +94,11 @@ bash "$case_dir/deploy.sh" "$commit" > "$case_dir/output" 2>&1
 backup=$(find "$case_dir/backups" -mindepth 1 -maxdepth 1 -type d | head -n 1)
 [[ -s "$backup/database.sql" && -s "$backup/source.tar.gz" ]]
 [[ "$(cat "$backup/untracked/public/css/new.css")" == manual-style ]]
+if [[ "$(uname -s)" == Linux ]]; then
+    [[ "$(stat -c %a "$case_dir/live/public/css/new.css")" == 644 ]]
+    [[ "$(stat -c %a "$case_dir/live/public/build/manifest.json")" == 644 ]]
+    [[ "$(stat -c %a "$backup")" == 700 ]]
+fi
 echo 'PASS: fast-forward, frontend, private backups, untracked collision, environment and uploads'
 
 setup_case dirty
