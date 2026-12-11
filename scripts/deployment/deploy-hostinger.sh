@@ -32,12 +32,12 @@ previous=$(git rev-parse HEAD)
 git merge-base --is-ancestor "$previous" "$commit" || { echo 'Deployment must fast-forward the server' >&2; exit 1; }
 
 # Unknown migrations left outside Git must not be run accidentally by migrate.
-while IFS= read -r -d '' file; do
+git ls-files --others --exclude-standard -z -- 'database/migrations/*.php' | while IFS= read -r -d '' file; do
     if ! git cat-file -e "$commit:$file" 2>/dev/null; then
         echo "Untracked migration needs review before deployment: $file" >&2
         exit 1
     fi
-done < <(git ls-files --others --exclude-standard -z -- 'database/migrations/*.php')
+done
 
 # Persistent configuration and user uploads must never be deployed from Git.
 if [[ -n "$(git diff --name-only "$previous" "$commit" -- .env storage/app public/storage)" ]]; then
@@ -85,7 +85,7 @@ maintenance=true
 
 # Earlier manual uploads can collide with newly tracked files. Preserve each
 # collision in the private backup before the fast-forward; leave other files alone.
-while IFS= read -r -d '' file; do
+git ls-files --others --exclude-standard -z | while IFS= read -r -d '' file; do
     if git cat-file -e "$commit:$file" 2>/dev/null; then
         case "$file" in
             .env|.env.*|storage/*|public/storage/*) echo "Protected collision: $file" >&2; exit 1 ;;
@@ -93,11 +93,12 @@ while IFS= read -r -d '' file; do
         mkdir -p "$backup/untracked/$(dirname "$file")"
         mv -- "$file" "$backup/untracked/$file"
     fi
-done < <(git ls-files --others --exclude-standard -z)
+done
 
-git merge --ff-only --no-edit "$commit"
+# Keep private backup permissions separate from files served by the web server.
+(umask 022; git merge --ff-only --no-edit "$commit")
 composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
-tar -xzf "$artifact" -C public
+(umask 022; tar -xzf "$artifact" -C public)
 php artisan config:clear
 php artisan route:clear
 php artisan view:clear
