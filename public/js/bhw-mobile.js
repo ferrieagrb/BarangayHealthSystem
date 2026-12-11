@@ -79,7 +79,8 @@
             return;
         }
         main.querySelectorAll('table').forEach(table => {
-            if (table.matches('.home-table, .bhw-referrals-table, .supplies-main-table') || table.closest('#calendar, .fc, .bhw-mobile-table-scroll, .citizen-table-scroll')) return;
+            if (table.matches('.home-table, .bhw-referrals-table, .supplies-main-table') ||
+                table.closest('#calendar, .fc, .bhw-mobile-table-scroll, .citizen-table-scroll, .archive-card, .report-table-scroll')) return;
             const wrapper = document.createElement('div');
             wrapper.className = 'bhw-mobile-table-scroll';
             wrapper.tabIndex = 0;

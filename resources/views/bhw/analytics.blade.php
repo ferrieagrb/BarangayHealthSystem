@@ -5,8 +5,8 @@
 <link rel="stylesheet" href="{{ asset('css/bhw/diagnosis-heatmap.css') }}?v={{ filemtime(public_path('css/bhw/diagnosis-heatmap.css')) }}">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
 <style nonce="{{ request()->attributes->get('csp_nonce') }}">
-    .analytics-period { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-top: 18px; color: #334155; font-size: 13px; font-weight: 600; }
-    .analytics-period span { color: #64748b; font-weight: 400; }
+    .analytics-period { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-top: 18px; color: var(--theme-text, #334155); font-size: 13px; font-weight: 600; }
+    .analytics-period span { color: var(--theme-muted, #64748b); font-weight: 400; }
     .analytics-scope { color: #64748b; font-size: 13px; line-height: 1.6; margin-bottom: 18px; }
     .analytics-activity { margin-bottom: 18px; }
     .analytics-activity-totals { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 16px; color: #64748b; font-size: 13px; }

@@ -9,7 +9,7 @@
 /* --- Announcements Layout --- */
 .announcements-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
     gap: 24px;
     margin-bottom: 60px;
 }
@@ -28,13 +28,16 @@
 }
 
 .announcement-card:hover {
-    transform: translateY(-4px);
     box-shadow: var(--shadow-md, 0 4px 12px rgba(0,0,0,0.08));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .announcement-card:hover { transform: translateY(-4px); }
 }
 
 .announcement-gallery {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
     gap: 8px;
     margin: -8px -8px 20px;
 }
@@ -55,8 +58,10 @@
 
 .announcement-header {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
+    gap: 4px 12px;
     margin-bottom: 12px;
 }
 

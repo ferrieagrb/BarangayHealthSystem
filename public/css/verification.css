@@ -1,4 +1,6 @@
 :root {
+    --verification-muted: #53647a;
+    --verification-focus: #3a73bc;
     color-scheme: light;
     font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
     color: #172b46;
@@ -28,7 +30,7 @@ a { color: #174d8e; text-underline-offset: 3px; }
 button { cursor: pointer; }
 button, a { touch-action: manipulation; }
 button:focus-visible, a:focus-visible, input:focus-visible {
-    outline: 3px solid #80b4f2;
+    outline: 3px solid var(--verification-focus);
     outline-offset: 3px;
 }
 .verification-shell { width: 100%; min-width: 0; max-width: 464px; }
@@ -64,10 +66,10 @@ button:focus-visible, a:focus-visible, input:focus-visible {
     border-radius: 16px;
 }
 .verification-icon svg { width: 26px; height: 26px; }
-.verification-eyebrow { margin: 0 0 6px; color: #6b7b90; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.verification-eyebrow { margin: 0 0 6px; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 h1 { margin: 0 0 9px; font-size: 26px; font-weight: 650; line-height: 1.25; letter-spacing: -.035em; }
 p { margin: 0; }
-.verification-description { color: #66768b; font-size: 14px; line-height: 1.65; }
+.verification-description { font-size: 14px; line-height: 1.65; }
 .verification-email { display: inline-block; margin-top: 7px; color: #243d5b; font-weight: 600; overflow-wrap: anywhere; }
 .verification-form { display: grid; gap: 16px; }
 .verification-label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 600; }
@@ -88,10 +90,10 @@ p { margin: 0; }
     text-indent: .35em;
     transition: border-color .15s, box-shadow .15s;
 }
-.verification-code::placeholder { color: #a2aec0; opacity: 1; }
-.verification-code:focus { border-color: #3a73bc; box-shadow: 0 0 0 3px #edf4ff; outline: none; }
+.verification-code::placeholder { color: var(--verification-muted); opacity: 1; }
+.verification-code:focus { border-color: var(--verification-focus); }
 .verification-code[aria-invalid="true"] { border-color: #bd4141; }
-.verification-hint { margin-top: 7px; color: #7a8798; font-size: 12px; }
+.verification-hint { margin-top: 7px; font-size: 12px; }
 .verification-button {
     display: inline-flex;
     justify-content: center;
@@ -117,17 +119,17 @@ p { margin: 0; }
 .verification-button--secondary:hover { background: #f3f7fc; border-color: #9db6d4; }
 .verification-button--danger { background: #fff; border-color: #e9cccc; color: #a43636; }
 .verification-button--danger:hover { background: #fff4f4; border-color: #d6a3a3; }
-.verification-divider { display: flex; align-items: center; gap: 12px; margin: 21px 0; color: #8994a4; font-size: 11px; }
+.verification-divider { display: flex; align-items: center; gap: 12px; margin: 21px 0; font-size: 11px; }
 .verification-divider::before, .verification-divider::after { content: ""; flex: 1; height: 1px; background: #e8edf3; }
 .verification-alternative { padding: 16px; border: 1px solid #e5ebf3; border-radius: 12px; background: #f8fafd; }
 .verification-alternative h2 { margin: 0 0 4px; font-size: 13px; font-weight: 600; }
-.verification-alternative p { margin-bottom: 12px; color: #6b7b90; font-size: 12px; line-height: 1.6; }
-.verification-help { margin-top: 22px; text-align: center; color: #7a8798; font-size: 12px; }
+.verification-alternative p { margin-bottom: 12px; font-size: 12px; line-height: 1.6; }
+.verification-help { margin-top: 22px; text-align: center; font-size: 12px; }
 .verification-actions { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 5px; }
 .verification-actions form { margin: 0; }
 .verification-link { min-height: 40px; padding: 7px 3px; border: 0; background: transparent; color: #24578f; font-size: 12px; font-weight: 600; }
 .verification-link:hover { text-decoration: underline; text-underline-offset: 3px; }
-.verification-link--muted { color: #778498; font-weight: 400; }
+.verification-link--muted { font-weight: 400; }
 .verification-action-divider { height: 12px; width: 1px; background: #dfe5ed; }
 .verification-footer { margin-top: 20px; color: #edf2f8; text-align: center; font-size: 11px; text-shadow: 0 1px 4px #0009; }
 .verification-alert { margin-bottom: 18px; padding: 12px 14px; border: 1px solid; border-radius: 9px; font-size: 13px; line-height: 1.6; }
@@ -136,9 +138,11 @@ p { margin: 0; }
 .verification-details { display: grid; gap: 0; margin: 0; padding: 0 16px; border: 1px solid #e5ebf3; border-radius: 12px; background: #f8fafd; }
 .verification-details > div { padding: 12px 0; }
 .verification-details > div + div { border-top: 1px solid #e5ebf3; }
-.verification-details dt { color: #7a8798; font-size: 11px; margin-bottom: 3px; }
+.verification-details dt { font-size: 11px; margin-bottom: 3px; }
 .verification-details dd { margin: 0; font-size: 12px; color: #354b66; overflow-wrap: anywhere; }
-.verification-note { margin-top: 16px; color: #7a8798; font-size: 12px; line-height: 1.65; text-align: center; }
+.verification-note { margin-top: 16px; font-size: 12px; line-height: 1.65; text-align: center; }
+:is(.verification-eyebrow, .verification-description, .verification-hint, .verification-divider, .verification-alternative p,
+    .verification-help, .verification-link--muted, .verification-details dt, .verification-note) { color: var(--verification-muted); }
 .verification-result { display: grid; gap: 16px; }
 .verification-result .verification-alert { margin: 0; }
 @media screen and (max-width: 768px) {

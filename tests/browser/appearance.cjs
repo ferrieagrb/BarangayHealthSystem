@@ -10,6 +10,26 @@ const fixtures = process.env.BHEAMS_APPEARANCE_FIXTURES;
 if (!fixtures) throw Error('Set BHEAMS_APPEARANCE_FIXTURES to the generated fixture directory.');
 const publicRoot = path.resolve(__dirname, '../../public');
 
+async function choosePreference(page, name, value) {
+    const select = page.locator(`[data-appearance-form] select[name="${name}"]`);
+    const id = await select.getAttribute('id');
+    const picker = page.locator(`#${id}_trigger`);
+    if (await picker.isVisible()) {
+        const index = await select.evaluate((field, optionValue) =>
+            Array.from(field.options).findIndex(option => option.value === optionValue), value);
+        assert(index >= 0, `Expected ${name} to have the option ${value}`);
+        await picker.scrollIntoViewIfNeeded();
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        await picker.press('Home');
+        for (let position = 0; position < index; position++) await picker.press('ArrowDown');
+        assert.equal(await picker.getAttribute('aria-activedescendant'), `${id}_option_${index}`);
+        await picker.press('Enter');
+        assert.equal(await select.inputValue(), value);
+        return;
+    }
+    await select.selectOption(value);
+}
+
 function contrastAudit() {
     const rgb = value => (value.match(/[\d.]+/g) || []).map(Number);
     const lum = color => color.slice(0, 3).map(c => {
@@ -93,10 +113,10 @@ function contrastAudit() {
                     page.on('request', observe);
                     const heading = page.locator('h2').first();
                     const size = await heading.evaluate(el => parseFloat(getComputedStyle(el).fontSize));
-                    await appearanceForm.locator('[name="theme"]').selectOption('light');
+                    await choosePreference(page, 'theme', 'light');
                     assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
-                    await appearanceForm.locator('[name="theme"]').selectOption('dark');
-                    await appearanceForm.locator('[name="font_size"]').selectOption('normal');
+                    await choosePreference(page, 'theme', 'dark');
+                    await choosePreference(page, 'font_size', 'normal');
                     const smaller = await heading.evaluate(el => parseFloat(getComputedStyle(el).fontSize));
                     assert(smaller < size, file + ': text size preview must change measured text');
                     await appearanceForm.locator('[type="reset"]').click();
@@ -105,17 +125,17 @@ function contrastAudit() {
                     assert.equal(await heading.evaluate(el => parseFloat(getComputedStyle(el).fontSize)), size);
                     assert.equal(writes, 0, 'Preview and Cancel must never POST');
                     assert.equal(await page.evaluate(() => localStorage.length), 0);
-                    await appearanceForm.locator('[name="theme"]').selectOption('light');
+                    await choosePreference(page, 'theme', 'light');
                     await page.reload();
                     assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
-                    await appearanceForm.locator('[name="theme"]').selectOption('light');
+                    await choosePreference(page, 'theme', 'light');
                     await page.goto(`${base}/bhw-qr_scanner.html`);
                     await page.goBack();
                     assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
                     // Verify Save still submits to the existing endpoint, without touching a server DB.
                     await page.route('**/settings/preferences', route => route.fulfill({ status: 200, contentType: 'text/html', body: 'Saved test submission' }));
-                    await page.locator('[data-appearance-form] [name="theme"]').selectOption('light');
-                    await page.locator('[data-appearance-form] [name="font_size"]').selectOption('large');
+                    await choosePreference(page, 'theme', 'light');
+                    await choosePreference(page, 'font_size', 'large');
                     const submitted = page.waitForRequest(r => r.method() === 'POST');
                     await page.locator('[data-appearance-form] [type="submit"]').click();
                     const request = await submitted;

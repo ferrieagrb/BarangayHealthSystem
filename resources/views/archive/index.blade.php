@@ -23,7 +23,7 @@
         @endforeach
     </nav>
 
-    <div class="archive-card">
+    <div class="archive-card" role="region" aria-label="Archived records" tabindex="0">
         <table class="archive-table">
             <thead>
                 <tr><th>Record</th><th>Details</th><th>Archived on</th><th>Action</th></tr>

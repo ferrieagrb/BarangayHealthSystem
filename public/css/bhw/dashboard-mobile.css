@@ -1,4 +1,6 @@
 .bhw-home .home-map-panel { margin-bottom: 18px; }
+.bhw-home :is(.home-mobile-diagnoses, .home-mobile-scope),
+.bhw-home .home-map-options > summary { display: none; }
 .bhw-home .home-map-tools:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .bhw-home .home-map-tools :is(select, button) {
     min-height: 44px;
@@ -79,11 +81,12 @@
         margin-bottom: 14px;
     }
     .bhw-home .summary-card { padding: 12px; }
-    .bhw-home .summary-card span { margin-bottom: 3px; }
-    .bhw-home .summary-card strong { font-size: clamp(18px, 5vw, 24px); line-height: 1.25; }
-    .bhw-home .dashboard-card-trend { margin: 4px 0 0; gap: 3px 5px; }
-    .bhw-home .dashboard-card-trend b { padding: 2px 5px; }
-    .bhw-home :is(.summary-card > small, .page-title-group > p, .home-referrals .home-card-header p) { display: none; }
+    body[data-appearance-role="bhw"] .main-content .bhw-home .summary-card > span { margin-bottom: 3px; font-size: 12px; }
+    body[data-appearance-role="bhw"] .main-content .bhw-home .summary-card > strong { font-size: clamp(18px, 5vw, 24px); line-height: 1.25; }
+    body[data-appearance-role="bhw"] .main-content .bhw-home .summary-card > small { display: block; margin-top: 4px; font-size: 11px; color: var(--theme-muted); }
+    .bhw-home :is(.dashboard-card-trend, .page-title-group > p:not(.home-mobile-scope), .home-referrals .home-card-header p) { display: none; }
+    .bhw-home .page-title-group .home-mobile-scope { display: block; }
+    body[data-appearance-role="bhw"] .main-content .bhw-home h1 { font-size: clamp(20px, 5.4vw, 26px); }
 
     .bhw-home .home-card { padding: 14px; }
     .bhw-home .home-referrals { margin-bottom: 10px; }
@@ -101,6 +104,19 @@
     .bhw-home .home-list-item time { flex-shrink: 0; }
     .bhw-home .home-list-item:nth-child(n+4) { display: none; }
     .bhw-home .home-empty { padding: 8px 0; }
+
+    .bhw-home .home-mobile-diagnoses { display: block; margin-bottom: 12px; }
+    .bhw-home .home-mobile-card-heading,
+    .bhw-home .home-mobile-ranking li > div { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 12px; }
+    .bhw-home .home-mobile-card-heading { flex-wrap: wrap; margin-bottom: 10px; }
+    body[data-appearance-role="bhw"] .main-content .bhw-home :is(.home-mobile-card-heading, .home-referrals .home-card-header) h2 { font-size: 14px; }
+    .bhw-home .home-mobile-card-heading > span { color: var(--theme-muted); font-size: 11px; }
+    .bhw-home .home-mobile-ranking { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 13px; }
+    .bhw-home .home-mobile-ranking li > div > span { min-width: 0; overflow-wrap: anywhere; }
+    .bhw-home .home-mobile-ranking-track { display: block; height: 6px; margin-top: 3px; overflow: hidden; border-radius: 6px; background: var(--theme-raised); }
+    .bhw-home .home-mobile-ranking-track span { display: block; height: 100%; border-radius: inherit; background: #234f9b; }
+    .bhw-home .home-mobile-ranking li:nth-child(2) .home-mobile-ranking-track span { background: #0f766e; }
+    .bhw-home .home-mobile-ranking li:nth-child(3) .home-mobile-ranking-track span { background: #64748b; }
 
     .bhw-home :is(.home-map-panel, .home-diagnosis-panel) {
         margin-bottom: 8px;
@@ -133,10 +149,18 @@
         transform: rotate(45deg);
     }
     .bhw-home .home-visual[open] > summary::after { transform: rotate(225deg); }
+    .bhw-home .home-map-panel > summary { grid-template-columns: minmax(0, 1fr) auto auto; }
+    .bhw-home .home-map-panel > summary strong { font-size: 13px; }
+    .bhw-home .home-map-panel > summary small { font-size: 11px; }
+    .bhw-home .home-map-panel > summary::after { grid-column: 3; grid-row: 1; }
     .bhw-home .home-visual[open] { padding: 0 12px 12px; }
     .bhw-home .home-visual[open] > summary { margin: 0 -12px 8px; border-bottom: 1px solid var(--theme-border, #e2e8f0); }
+    .bhw-home .home-map-panel[open] > .home-card-header { margin: 0; }
     .bhw-home .home-map-panel .home-card-header > div { display: none; }
-    .bhw-home .home-map { height: clamp(320px, 54svh, 440px); }
+    .bhw-home .home-map-panel .home-card-header a { min-height: 32px; font-size: 12px; }
+    .bhw-home .home-map { height: clamp(140px, 42vw, 260px); }
+    .bhw-home .home-map-options > summary { display: list-item; color: var(--theme-link); cursor: pointer; font-size: 12px; }
+    .bhw-home .home-map-options[open] { padding-bottom: 4px; }
     .bhw-home .home-map-tools :is(select, button) { flex: 1 1 auto; width: auto; }
     .bhw-home .diagnosis-heatmap-controls label[for="bhwHeatmapRadius"] {
         display: grid;

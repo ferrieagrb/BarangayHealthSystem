@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
     // Announcement slider: seamless infinite loop, with manual controls and a 5-second delay.
     const announcementSlider = document.getElementById('citizenAnnouncementSlider');
     const announcementTrack = document.getElementById('citizenAnnouncementTrack');
@@ -7,14 +9,15 @@ document.addEventListener('DOMContentLoaded', function () {
         : [];
     const announcementPrev = document.getElementById('citizenAnnouncementPrev');
     const announcementNext = document.getElementById('citizenAnnouncementNext');
+    const announcementPause = document.getElementById('citizenAnnouncementPause');
     const announcementIndicator = document.getElementById('citizenAnnouncementIndicator');
     const announcementSlideDelay = 5000;
-    const announcementTransitionMs = 650;
     let announcementAutoTimer = null;
     let announcementIndex = 0;
     let announcementPosition = 0;
     let announcementIsAnimating = false;
-    let announcementRealSlides = announcementOriginalSlides.slice();
+    let announcementPaused = false;
+    const announcementRealSlides = announcementOriginalSlides;
 
     function announcementMeasureStep() {
         if (!announcementTrack || !announcementRealSlides.length) return 0;
@@ -25,7 +28,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function announcementSetPosition(animate = true) {
         if (!announcementTrack || !announcementRealSlides.length) return;
-        announcementTrack.style.transition = animate
+        announcementTrack.style.transition = animate && !reducedMotion.matches
             ? 'transform .65s cubic-bezier(.22,.61,.36,1)'
             : 'none';
         announcementTrack.style.transform =
@@ -39,6 +42,9 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         if (announcementPrev) announcementPrev.disabled = announcementRealSlides.length < 2;
         if (announcementNext) announcementNext.disabled = announcementRealSlides.length < 2;
+        announcementRealSlides.forEach(function (slide, index) {
+            slide.inert = index !== announcementIndex;
+        });
     }
 
     function announcementMove(direction) {
@@ -49,6 +55,7 @@ document.addEventListener('DOMContentLoaded', function () {
             % announcementRealSlides.length;
         announcementSetPosition(true);
         announcementUpdateIndicator();
+        if (reducedMotion.matches) finishAnnouncementMove();
     }
 
     function stopAnnouncementAutoSlide() {
@@ -60,11 +67,28 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function startAnnouncementAutoSlide() {
         stopAnnouncementAutoSlide();
-        if (announcementRealSlides.length < 2) return;
+        if (announcementRealSlides.length < 2 || announcementPaused || reducedMotion.matches ||
+            announcementSlider?.matches(':hover, :focus-within')) return;
         announcementAutoTimer = window.setTimeout(function advanceAnnouncement() {
             announcementMove(1);
             // The next timeout is scheduled after the current slide transition completes.
         }, announcementSlideDelay);
+    }
+
+    function finishAnnouncementMove() {
+        if (!announcementIsAnimating) return;
+
+        // Reset the track when a cloned slide is reached at either end.
+        if (announcementPosition === announcementRealSlides.length + 1) {
+            announcementPosition = 1;
+            announcementSetPosition(false);
+        } else if (announcementPosition === 0) {
+            announcementPosition = announcementRealSlides.length;
+            announcementSetPosition(false);
+        }
+
+        announcementIsAnimating = false;
+        startAnnouncementAutoSlide();
     }
 
     if (announcementTrack && announcementOriginalSlides.length > 1) {
@@ -74,9 +98,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         [firstClone, lastClone].forEach(function (clone) {
             clone.setAttribute('aria-hidden', 'true');
-            clone.querySelectorAll('a, button, input, select, textarea, [tabindex]').forEach(function (el) {
-                el.setAttribute('tabindex', '-1');
-            });
+            clone.inert = true;
         });
 
         announcementTrack.appendChild(firstClone);
@@ -85,26 +107,28 @@ document.addEventListener('DOMContentLoaded', function () {
         announcementSetPosition(false);
         announcementUpdateIndicator();
 
-        // Force the initial no-transition position to be applied before enabling animation.
-        requestAnimationFrame(function () {
-            announcementTrack.style.transition = 'transform .65s cubic-bezier(.22,.61,.36,1)';
-        });
-
         announcementTrack.addEventListener('transitionend', function (event) {
-            if (event.propertyName !== 'transform') return;
-
-            // If we land on either clone, silently reset to the matching real slide.
-            if (announcementPosition === announcementRealSlides.length + 1) {
-                announcementPosition = 1;
-                announcementSetPosition(false);
-            } else if (announcementPosition === 0) {
-                announcementPosition = announcementRealSlides.length;
-                announcementSetPosition(false);
-            }
-
-            announcementIsAnimating = false;
+            if (event.target === announcementTrack && event.propertyName === 'transform') finishAnnouncementMove();
+        });
+        announcementTrack.addEventListener('transitioncancel', function (event) {
+            if (event.target === announcementTrack && event.propertyName === 'transform') finishAnnouncementMove();
+        });
+        reducedMotion.addEventListener('change', function () {
+            if (announcementPause) announcementPause.hidden = reducedMotion.matches;
+            if (reducedMotion.matches && announcementIsAnimating) announcementSetPosition(false);
             startAnnouncementAutoSlide();
         });
+
+        if (announcementPause) {
+            announcementPause.hidden = reducedMotion.matches;
+            announcementPause.addEventListener('click', function () {
+                announcementPaused = !announcementPaused;
+                const action = announcementPaused ? 'Play' : 'Pause';
+                announcementPause.textContent = action;
+                announcementPause.setAttribute('aria-label', action + ' automatic announcement rotation');
+                startAnnouncementAutoSlide();
+            });
+        }
 
         announcementPrev?.addEventListener('click', function () {
             stopAnnouncementAutoSlide();
@@ -119,7 +143,7 @@ document.addEventListener('DOMContentLoaded', function () {
         announcementSlider?.addEventListener('mouseenter', stopAnnouncementAutoSlide);
         announcementSlider?.addEventListener('mouseleave', startAnnouncementAutoSlide);
         announcementSlider?.addEventListener('focusin', stopAnnouncementAutoSlide);
-        announcementSlider?.addEventListener('focusout', startAnnouncementAutoSlide);
+        announcementSlider?.addEventListener('focusout', () => queueMicrotask(startAnnouncementAutoSlide));
 
         window.addEventListener('resize', function () {
             announcementSetPosition(false);
@@ -132,7 +156,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const nav = document.getElementById('citizenSectionNav');
     if (!nav) return;
 
-    const navTrack = nav.querySelector('.c-header-section-track');
     const links = [...nav.querySelectorAll('a[href^="#"]')];
 
     const sections = links
@@ -143,28 +166,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (!sections.length) return;
     let pendingNavigationSection = null;
-    let activeSection = null;
     let updateScheduled = false;
     let swipeStart = null;
     let suppressSwipeClick = false;
     let swipeClickTimer = null;
 
-    function centerActiveLink() {
-        if (!navTrack || !nav.clientWidth) return;
-
-        const activeLink = links.find(link => link.classList.contains('active'));
-        if (!activeLink) return;
-
-        const offset = nav.clientWidth / 2
-            - activeLink.offsetLeft
-            - activeLink.offsetWidth / 2;
-        navTrack.style.transform = `translate3d(${offset}px, 0, 0)`;
-    }
-
     function setActive(section) {
-        const changed = activeSection !== section;
-        activeSection = section;
-
         links.forEach(link => {
             const active =
                 link.getAttribute('href') === '#' + section.id;
@@ -178,7 +185,6 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
 
-        if (changed) centerActiveLink();
     }
 
     function getSectionFromHash() {
@@ -259,7 +265,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         window.scrollTo({
             top: Math.max(0, targetY),
-            behavior: 'smooth'
+            behavior: reducedMotion.matches ? 'auto' : 'smooth'
         });
     }
 
@@ -336,10 +342,7 @@ document.addEventListener('DOMContentLoaded', function () {
         passive: true
     });
 
-    window.addEventListener('resize', function () {
-        centerActiveLink();
-        scheduleActiveTabUpdate();
-    });
+    window.addEventListener('resize', scheduleActiveTabUpdate);
 
     function cancelPendingNavigation() {
         if (!pendingNavigationSection) return;
@@ -379,11 +382,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
     updateActiveTab();
     window.requestAnimationFrame(updateActiveTab);
-    centerActiveLink();
-    window.requestAnimationFrame(function () {
-        nav.classList.add('is-ready');
-        centerActiveLink();
-    });
     if (getSectionFromHash()) {
         window.requestAnimationFrame(restoreSectionFromHistory);
     }

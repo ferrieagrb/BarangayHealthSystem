@@ -240,10 +240,16 @@ body.theme-dark .archive-page .archive-tabs a:not(.active) {
 
 .archive-page .archive-card {
     min-width: 0;
-    overflow: hidden;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
     border-radius: 12px;
     background: #fff;
     box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
+}
+
+.archive-page .archive-card:focus-visible {
+    outline: 2px solid var(--theme-link, #234f9b);
+    outline-offset: 2px;
 }
 
 .archive-page .archive-table th,
@@ -268,10 +274,6 @@ body.theme-dark .archive-page .archive-tabs a:not(.active) {
 @media (max-width: 520px) {
     .admin-logs-page .tab-content {
         padding: 12px;
-    }
-
-    .archive-page .archive-card {
-        overflow-x: auto;
     }
 }
 @media screen and (max-width: 768px) {

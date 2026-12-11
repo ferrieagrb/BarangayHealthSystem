@@ -14,10 +14,6 @@
 <header class="main-header">
     <div class="public-header-bar">
         <div class="container nav-container">
-            <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false">
-                <i class="fa-solid fa-bars" aria-hidden="true"></i>
-            </button>
-
             <a href="{{ route('landing') }}" class="brand">
                 <img src="{{ \App\Models\SystemSetting::logoUrl() }}" alt="Barangay Amuyong Logo" class="brand-logo">
                 <div class="brand-text">
@@ -25,6 +21,10 @@
                     <span class="brand-subtitle">Health Services Portal</span>
                 </div>
             </a>
+
+            <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false">
+                <i class="navigation-menu-icon" aria-hidden="true"></i>
+            </button>
 
             <nav class="nav-menu" id="primary-navigation" aria-label="Public navigation">
                 <ul>

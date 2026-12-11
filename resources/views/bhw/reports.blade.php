@@ -10,7 +10,8 @@
     .report-panel { padding: 22px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; box-shadow: 0 3px 12px rgba(15,23,42,.06); }
     .report-panel h2 { margin: 0 0 6px; color: #173b82; font-size: 20px; }
     .report-panel > p { margin: 0 0 18px; color: #64748b; font-size: 13px; }
-    .report-config-row { display: grid; grid-template-columns: minmax(220px, 1.2fr) repeat(3, minmax(150px, 1fr)); gap: 14px; align-items: end; }
+    .report-builder { container-type: inline-size; }
+    .report-config-row { display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, 1fr)); gap: 14px; align-items: end; }
     .report-fields { display: contents; }
     .report-field { display: grid; gap: 6px; min-width: 0; }
     .report-field[hidden] { display: none; }
@@ -43,7 +44,8 @@
     .report-export-feedback { flex-basis: 100%; margin: 0; color: #991b1b; font-size: 13px; }
     .report-export-feedback[hidden] { display: none; }
     .report-graphic { display: grid; gap: 8px; margin: 12px 0 4px; padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; }
-    .report-table-scroll { width: 100%; overflow-x: auto; }
+    .report-table-scroll { width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+    .report-table-scroll:focus-visible { outline: 2px solid var(--theme-link, #234f9b); outline-offset: 2px; }
     .report-details-table { min-width: 1500px; }
     .graphic-row { display: grid; grid-template-columns: minmax(90px, .35fr) 1fr auto; gap: 8px; align-items: center; color: #475569; font-size: 11px; }
     .graphic-track { height: 9px; overflow: hidden; border-radius: 99px; background: #dbeafe; }
@@ -52,7 +54,8 @@
     .graphic-fill.orange { background: #f97316; }
     .graphic-fill.red { background: #dc2626; }
     .print-only { display: none; }
-    @media (max-width: 1000px) { .report-config-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @container (max-width: 712px) { .report-config-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @container (max-width: 360px) { .report-config-row { grid-template-columns: minmax(0, 1fr); } }
     @media (max-width: 600px) {
         .reports-page { padding: 14px; }
         .report-panel { padding: 16px; }
@@ -301,7 +304,9 @@
                 <section class="report-section">
                     <h3>Citizen Profiles ({{ $citizensReport->count() }})</h3>
                     @if($citizensReport->isEmpty()) <div class="report-empty">No citizens match the selected filters.</div>
-                    @else <table class="report-table"><thead><tr>
+                    @else
+                    <div class="report-table-scroll" role="region" aria-label="Citizen profiles" tabindex="0">
+                    <table class="report-table"><thead><tr>
                         <th style="width: 8%;">Citizen ID</th>
                         <th style="width: 14%;">First Name</th>
                         <th style="width: 11%;">Middle Name</th>
@@ -316,7 +321,9 @@
                         @foreach($citizensReport as $citizen)
                             <tr><td>C-{{ str_pad($citizen->id, 4, '0', STR_PAD_LEFT) }}</td><td>{{ $citizen->Citizen_FName }}</td><td>{{ $citizen->Citizen_MName }}</td><td>{{ $citizen->Citizen_LName }}</td><td>{{ $citizen->Citizen_BirthDate ? \Illuminate\Support\Carbon::parse($citizen->Citizen_BirthDate)->format('M d, Y') : 'Not recorded' }}</td><td>{{ $citizen->ageForEligibility() ?? 'Not recorded' }}</td><td>{{ $citizen->Citizen_Sex ?: 'Not recorded' }}</td><td>{{ $citizen->Citizen_ContactNo ?: 'Not recorded' }}</td><td>{{ $citizen->subgroup?->purok?->name ?? $citizen->family?->subgroup?->purok?->name ?? $citizen->family?->purok?->name ?? ($citizen->Citizen_Purok ?: 'Unassigned') }}</td><td>{{ $citizen->family->family_name ?? 'No family' }} / {{ $citizen->subgroup->name ?? $citizen->family?->subgroup?->name ?? 'Not assigned' }}</td></tr>
                         @endforeach
-                    </tbody></table>@endif
+                    </tbody></table>
+                    </div>
+                    @endif
                 </section>
             @endif
 
@@ -334,6 +341,7 @@
                         @php
                             $householdsByPurok = $households->groupBy(fn ($f) => $f->subgroup?->purok?->name ?? $f->purok?->name ?? 'Unassigned');
                         @endphp
+                        <div class="report-table-scroll" role="region" aria-label="Household profiles" tabindex="0">
                         <table class="report-table household-table">
                             <thead><tr><th>Family ID</th><th>Family Name</th><th>Family Head</th><th>Member</th><th>Role</th><th>Age</th><th>Sex</th><th>Birthdate</th><th>Contact No.</th><th>Purok / Subgroup</th></tr></thead>
                             <tbody>
@@ -376,6 +384,7 @@
                             @endforeach
                             </tbody>
                         </table>
+                        </div>
                     @endif
                 </section>
             @endif
@@ -425,7 +434,7 @@
                     @if($vaccinationDoseSummary->isEmpty())
                         <div class="report-empty">No vaccination records or scheduled doses match the selected filters.</div>
                     @else
-                        <div class="report-table-scroll">
+                        <div class="report-table-scroll" role="region" aria-label="Vaccination details" tabindex="0">
                             <table class="report-table report-details-table">
                             <thead><tr><th>Citizen ID</th><th>Citizen name</th><th>Age</th><th>Sex</th><th>Purok</th><th>Subgroup</th><th>Vaccine</th><th>Dose number(s)</th><th>Total administered doses</th><th>Latest vaccination date</th><th>Vaccination status</th><th>Next dose due date</th></tr></thead>
                             <tbody>
@@ -524,7 +533,7 @@
                         @if($healthRecordDetails->isEmpty())
                             <div class="report-empty">No health records match the selected citizens, diagnosis, and date range.</div>
                         @else
-                            <div class="report-table-scroll">
+                            <div class="report-table-scroll" role="region" aria-label="Health record details" tabindex="0">
                                 <table class="report-table report-details-table">
                                     <thead><tr><th>Citizen name</th><th>Age</th><th>Sex</th><th>Purok</th><th>Diagnosis</th><th>Consultation date</th><th>Blood pressure</th><th>Weight kg</th><th>Height cm</th><th>BMI</th><th>Temperature °C</th></tr></thead>
                                     <tbody>
@@ -556,7 +565,7 @@
                     @if($medicationHistory->isEmpty())
                         <div class="report-empty">No medication or maintenance medicine records match the selected citizens and date range.</div>
                     @else
-                        <div class="report-table-scroll">
+                            <div class="report-table-scroll" role="region" aria-label="Medication and maintenance records" tabindex="0">
                             <table class="report-table report-details-table">
                                 <thead><tr><th>Citizen ID</th><th>Citizen</th><th>Date</th><th>Medicine</th><th>Dosage</th><th>Quantity</th><th>Frequency</th><th>End date</th><th>Recorded by</th><th>Record type</th></tr></thead>
                                 <tbody>

@@ -120,7 +120,7 @@ body[data-appearance-role]:is(.font-normal, .font-large, .font-xl) { font-size: 
         .modal-content, .modal-card, .custom-modal-box, .deceased-modal-box,
         [class$="-dialog"], [class*="-dialog "], .inventory-modal-content,
         .settings-modal-content, .permission-modal-content, .deposit-modal-content,
-        .supplies-modal-content, .add-event-modal-content, .photo-preview-panel,
+        .supplies-modal-content, .add-event-modal-content, .photo-preview-panel, .citizen-photo-frame,
         #session-timeout-modal > div, .leaflet-popup-content-wrapper, .leaflet-popup-tip
     ):not(.bheams-id-card):not(.c-id-card):not(.ecard-id-card) {
         background: var(--theme-surface) !important;
@@ -156,7 +156,7 @@ body[data-appearance-role]:is(.font-normal, .font-large, .font-xl) { font-size: 
     body.theme-dark :is(h1, h2, h3, h4, h5, h6, label, legend, .page-title, .security-label,
         .dashboard-card-title, .table-user-name, .bhw-name, .section-card-title,
         strong, b, .analytics-stat-value, .vaccine-label, .diagnosis-vital-value, .diagnosis-count,
-        .citizen-name, .record-name, .print-health-record > div.grid > div > span):not(.bheams-id-card *, .c-id-card *, .ecard-id-card *) {
+        .citizen-name, .record-name, .print-health-record > div.grid > div > span):not(.bheams-id-card *, .c-id-card *, .ecard-id-card *, .referral-document *) {
         color: var(--theme-text) !important;
     }
     body.theme-dark :is(.header-user, .header-user span, .summary-card > span, .summary-card > div > span,
@@ -177,7 +177,7 @@ body[data-appearance-role]:is(.font-normal, .font-large, .font-xl) { font-size: 
         .table-user-email, .record-meta, .ann-date, .post-date, .announcement-modal-meta,
         .announcement-detail-meta, .citizen-announcement-meta, .settings-field-help,
         .modal-description, .empty-text, .empty-log, .empty-members-message,
-        .loader-status-text, .qr-info-item small, .c-stat-label):not(.bheams-id-card *, .c-id-card *, .ecard-id-card *) {
+        .loader-status-text, .qr-info-item small, .c-stat-label):not(.bheams-id-card *, .c-id-card *, .ecard-id-card *, .referral-document *) {
         color: var(--theme-muted) !important;
     }
     body.theme-dark :is(.ann-content, .announcement-body, .announcement-detail-content,

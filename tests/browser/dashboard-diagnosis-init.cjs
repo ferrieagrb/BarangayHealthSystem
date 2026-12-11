@@ -13,7 +13,7 @@ function initialize({ available = true, libraries = true, readyState = 'loading'
         observed: [3, null, null, null], estimated: [null, 3, 3, 3],
     };
     const elements = new Map([
-        ['dashboardDiagnosisData', { textContent: JSON.stringify(data) }],
+        ['dashboardDiagnosisData', { textContent: JSON.stringify(data), closest: () => null }],
         ['dashboardDiagnosisRanking', {}], ['dashboardDiagnosisMonthly', {}],
     ]);
     if (available) elements.set('dashboardDiagnosisForecast', {});

@@ -18,6 +18,7 @@
         @include('partials.pwa-meta')
         @yield('CSSown')<style nonce="{{ request()->attributes->get('csp_nonce') }}">
 html { scroll-behavior: smooth; scroll-padding-top: 165px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .c-header-section-nav a { font-size: 14px; min-height: 44px; }
 .c-header-section-nav { gap: 7px; }
 @media (max-width: 600px) { html { scroll-padding-top: 150px; } .c-header-section-nav a { padding: 0 12px; font-size: 13px; } }
@@ -806,35 +807,24 @@ body,
 
 .c-header-section-nav {
     display: block !important;
-    position: relative;
-    width: clamp(270px, 42vw, 460px);
-    max-width: calc(100vw - 250px);
+    width: min(100%, 460px);
     min-width: 0;
-    height: 52px;
     padding: 0;
-    overflow: hidden;
+    overflow: visible;
     justify-self: center;
-    touch-action: pan-y;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
 }
 .c-header-section-track {
-    display: flex;
-    align-items: center;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 8px;
-    width: max-content;
-    height: 100%;
-    will-change: transform;
-}
-.c-header-section-nav.is-ready .c-header-section-track {
-    transition: transform .42s cubic-bezier(.22, .61, .36, 1);
 }
 .c-header-section-nav a {
-    flex: 0 0 auto;
-    min-height: 40px;
-    padding: 0 14px;
+    min-height: 44px;
+    padding: 4px 6px;
     border-radius: 10px;
-    white-space: nowrap;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
     transition: background .18s ease, color .18s ease, box-shadow .18s ease;
 }
 .c-header-section-nav a.active {
@@ -846,17 +836,13 @@ body,
     .c-header-section-nav {
         grid-column: 1;
         grid-row: 2;
-        width: min(460px, 100%);
-        max-width: calc(100vw - 28px);
-        height: 48px;
         margin-inline: auto;
     }
 }
-@media (max-width: 480px) {
-    .c-header-section-nav a {
-        min-height: 38px;
-        padding: 0 11px;
-        font-size: 12px;
+@media (max-width: 520px) {
+    .c-header-section-track {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px;
     }
 }
 
@@ -937,7 +923,7 @@ body,
     <div class="top-bar">
         <div class="c-header-brand">
             <button type="button" class="citizen-menu-button" id="citizenMenuOpen" aria-controls="citizenSidebar" aria-expanded="false" aria-label="Open citizen navigation menu">
-                <i class="bx bx-menu" aria-hidden="true"></i>
+                <i class="navigation-menu-icon" aria-hidden="true"></i>
                 <span>Menu</span>
             </button>
             @include('templates.partials.mobile-account-brand', ['homeUrl' => route('citizen.dashboard'), 'roleLabel' => 'Citizen'])
