@@ -1,12 +1,11 @@
     (() => {
         const toggle = document.querySelector('.menu-toggle');
-        const toggleIcon = toggle?.querySelector('i');
         const navigation = document.querySelector('#primary-navigation');
         const header = document.querySelector('.main-header');
         const headerBar = header?.querySelector('.public-header-bar');
         const backdrop = document.querySelector('.mobile-nav-backdrop');
 
-        if (!toggle || !toggleIcon || !navigation || !headerBar || !backdrop) return;
+        if (!toggle || !navigation || !headerBar || !backdrop) return;
 
         const mobileNavigation = window.matchMedia('(max-width: 768px)');
         let isOpen = false;
@@ -22,8 +21,6 @@
             navigation.classList.toggle('is-open', isOpen);
             toggle.setAttribute('aria-expanded', String(isOpen));
             toggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
-            toggleIcon.classList.toggle('fa-bars', !isOpen);
-            toggleIcon.classList.toggle('fa-xmark', isOpen);
             backdrop.hidden = !isOpen;
             document.body.classList.toggle('nav-menu-open', isOpen);
         };
@@ -32,6 +29,10 @@
         backdrop.addEventListener('click', () => setMenuOpen(false));
         navigation.addEventListener('click', (event) => {
             if (event.target.closest('a')) setMenuOpen(false);
+        });
+
+        document.addEventListener('focusin', (event) => {
+            if (isOpen && !headerBar.contains(event.target)) setMenuOpen(false);
         });
 
         document.addEventListener('keydown', (event) => {

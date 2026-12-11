@@ -104,6 +104,22 @@
         font-size: 23px;
     }
 
+    .main-content #bhwMobileMenuButton > .navigation-menu-icon {
+        display: grid;
+        place-items: center;
+        width: 16px;
+        height: 16px;
+    }
+
+    .main-content #bhwMobileMenuButton > .navigation-menu-icon::before {
+        content: '';
+        position: static;
+        width: 100%;
+        height: 2px;
+        background: currentColor;
+        box-shadow: 0 -5px currentColor, 0 5px currentColor;
+    }
+
     .main-content :is(#accountHeader > .header-user, .sa-topbar > .sa-context, .sa-topbar > .sa-account, .c-header-brand > .c-header-logo, .c-header-page-spacer) {
         display: none;
     }
@@ -147,6 +163,7 @@
     }
 
     .mobile-header-account-label { min-width: 0; }
+    #bhwSidebar ~ .main-content .mobile-header-account-label { text-align: end; }
     .mobile-header-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; font-weight: 600; }
     .mobile-header-role { display: block; color: var(--theme-muted); font-size: 10px; white-space: nowrap; }
 

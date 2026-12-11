@@ -2,8 +2,8 @@
 :root {
     --action-primary: #234f9b;
     --action-primary-hover: #193e7e;
-    --action-success: #16a34a;
-    --action-success-hover: #15803d;
+    --action-success: #15803d;
+    --action-success-hover: #166534;
     --action-danger: #b91c1c;
     --action-danger-hover: #991b1b;
     --action-secondary: #f1f5f9;
@@ -34,6 +34,29 @@ body.theme-dark, html[data-theme="dark"] {
     --action-warning-ink: var(--action-reset-ink);
     --action-warning-border: var(--action-reset-border);
 }
+
+.navigation-menu-icon {
+    position: relative;
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex: none;
+}
+
+.navigation-menu-icon::before,
+.navigation-menu-icon::after {
+    content: "";
+    position: absolute;
+    inset: 7px 0 auto;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+}
+
+.navigation-menu-icon::before { box-shadow: 0 -5px currentColor, 0 5px currentColor; }
+.navigation-menu-icon::after { display: none; }
+[aria-expanded="true"] > .navigation-menu-icon::before { box-shadow: none; transform: rotate(45deg); }
+[aria-expanded="true"] > .navigation-menu-icon::after { display: block; transform: rotate(-45deg); }
 
 /* Important declarations intentionally take precedence over legacy inline button styles. */
 body button,

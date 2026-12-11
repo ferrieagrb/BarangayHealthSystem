@@ -7,7 +7,7 @@
 .dashboard-diagnosis-card h3 { margin: 0; font-size: 17px; color: #173b82; }
 .dashboard-diagnosis-wide { grid-column: 1 / -1; }
 .dashboard-diagnosis-chart { min-height: 300px; width: 100%; }
-.dashboard-diagnosis-empty { display: grid; place-items: center; min-height: 180px; padding: 20px; text-align: center; color: #64748b; font-size: 13px; }
+.dashboard-diagnosis-empty { display: grid; place-items: center; min-height: 180px; padding: 20px; text-align: center; color: var(--theme-muted, #64748b); font-size: 13px; }
 .dashboard-diagnosis-title { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
 .dashboard-diagnosis-status { padding: 5px 10px; border-radius: 16px; font-size: 11px; color: #173b82; background: #eff6ff; }
 .dashboard-diagnosis-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
@@ -15,7 +15,7 @@
 .dashboard-diagnosis-metrics span, .dashboard-diagnosis-metrics small { display: block; color: #64748b; font-size: 12px; }
 .dashboard-diagnosis-metrics strong { display: block; margin: 5px 0; color: #0f766e; font-size: 25px; }
 .dashboard-diagnosis details { overflow-x: auto; margin-top: 12px; font-size: 12px; }
-.dashboard-diagnosis summary { cursor: pointer; color: #1d4ed8; }
+.dashboard-diagnosis summary { cursor: pointer; color: var(--theme-link, #1d4ed8); }
 .dashboard-diagnosis table { width: 100%; border-collapse: collapse; margin-top: 10px; }
 .dashboard-diagnosis th, .dashboard-diagnosis td { padding: 8px; text-align: left; border-bottom: 1px solid #e2e8f0; }
 @media (max-width: 800px) { .dashboard-diagnosis-grid { grid-template-columns: 1fr; } }

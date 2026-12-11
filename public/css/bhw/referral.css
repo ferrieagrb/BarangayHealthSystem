@@ -76,6 +76,11 @@
 .referral-record-actions form { margin: 0; }
 
 @media screen and (max-width: 768px) {
+    .bhw-referrals-page .referral-filter-links a {
+        padding-inline: 8px;
+        font-size: clamp(10px, 3vw, 12px);
+    }
+
     .bhw-referrals-page .referral-record-actions :is(.referral-archive, .btn-primary) {
         min-height: 44px !important;
         padding-inline: 8px;
@@ -89,7 +94,26 @@
         --control-border: var(--theme-border);
         --control-ink: var(--theme-text);
         --control-hover: var(--theme-hover);
+        --bheams-action-background: var(--control-background);
+        --bheams-action-border: var(--control-border);
+        --bheams-action-ink: var(--control-ink);
+        --bheams-action-hover: var(--control-hover);
         gap: 4px;
+    }
+}
+
+@media screen and (max-width: 360px) {
+    #bhwSidebar ~ .main-content .referral-search-field input { padding-inline-start: 30px; font-size: 13px; }
+
+    #bhwSidebar ~ .main-content .bhw-referrals-table .referral-record {
+        grid-template-columns: minmax(65px, 1fr) minmax(0, max-content);
+    }
+
+    #bhwSidebar ~ .main-content .bhw-referrals-table .referral-author { font-size: 11px; }
+
+    #bhwSidebar ~ .main-content .referral-record-actions :is(.referral-archive, .btn-primary) {
+        padding-inline: 5px !important;
+        font-size: 11px !important;
     }
 }
 

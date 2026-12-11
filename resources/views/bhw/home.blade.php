@@ -38,6 +38,7 @@
         <div class="page-title-group">
             <h1>BHW Dashboard</h1>
             <p>Daily operational view for residents, health services, inventory, and follow-up work.</p>
+            <p class="home-mobile-scope">{{ $dashboardDiagnosis['scope'] }}</p>
         </div>
     </div>
 
@@ -48,18 +49,43 @@
         <div class="summary-card"><span>Trending Diagnosis</span><strong>{{ $popularDisease }}</strong><div class="dashboard-card-trend trend-{{ $dashboardTrends['diagnoses']['state'] }}"><b>{{ $dashboardTrends['diagnoses']['icon'] }} {{ $dashboardTrends['diagnoses']['value'] }}</b><small>vs previous 14 days</small></div><small>Most recorded diagnosis</small></div>
     </div>
 
-    <details class="home-card home-visual home-map-panel">
-        <summary><strong>Diagnosis heatmap</strong><small>Past 7 days</small></summary>
+    <section class="home-card home-mobile-diagnoses" aria-labelledby="home-mobile-diagnosis-title">
+        <div class="home-mobile-card-heading">
+            <h2 id="home-mobile-diagnosis-title">Top Recorded Diagnoses</h2>
+            <span>Last 30 days</span>
+        </div>
+        @php
+            $mobileDiagnosisLabels = array_slice($dashboardDiagnosis['rankingLabels'], 0, 3);
+            $mobileDiagnosisPeak = max([1, ...$dashboardDiagnosis['rankingRecords']]);
+        @endphp
+        <ol class="home-mobile-ranking">
+            @forelse($mobileDiagnosisLabels as $index => $label)
+                @php $records = $dashboardDiagnosis['rankingRecords'][$index]; @endphp
+                <li>
+                    <div><span>{{ $label }}</span><strong>{{ number_format($records) }}</strong></div>
+                    <span class="home-mobile-ranking-track" aria-hidden="true"><span style="width: {{ 100 * $records / $mobileDiagnosisPeak }}%"></span></span>
+                </li>
+            @empty
+                <li class="home-empty">No diagnosis counts meet the privacy threshold.</li>
+            @endforelse
+        </ol>
+    </section>
+
+    <details class="home-card home-visual home-map-panel" open>
+        <summary><strong>Barangay Coverage Map</strong><small>Amuyong, Alfonso</small></summary>
         <div class="home-card-header"><div><h2>Geospatial Diagnosis Heatmap</h2><p>Diagnosis hotspots in the last 7 days, by Purok and subgroup.</p></div><a href="{{ route('healthrecord') }}">Open health records</a></div>
         <div id="bhwCitizenHeatmap" class="home-map" role="region" aria-label="Diagnosis concentration heatmap" aria-describedby="bhwHeatmapStatus"></div>
-        <div id="bhwHeatmapMapTools" class="home-map-tools" hidden>
-            <select aria-label="Map view">
-                <option value="satellite">Satellite</option>
-                <option value="street">Street map</option>
-            </select>
-            <button type="button">Balik sa Amuyong</button>
-        </div>
-        @include('bhw.partials.heatmap-controls', ['prefix' => 'bhwHeatmap'])
+        <details class="home-map-options" open>
+            <summary>Map controls</summary>
+            <div id="bhwHeatmapMapTools" class="home-map-tools" hidden>
+                <select aria-label="Map view">
+                    <option value="satellite">Satellite</option>
+                    <option value="street">Street map</option>
+                </select>
+                <button type="button">Balik sa Amuyong</button>
+            </div>
+            @include('bhw.partials.heatmap-controls', ['prefix' => 'bhwHeatmap'])
+        </details>
     </details>
 
     <details class="home-visual home-diagnosis-panel">
@@ -112,14 +138,21 @@
     (() => {
         const mobile = window.matchMedia('(max-width: 768px)');
         const dashboard = document.querySelector('.bhw-home');
-        const visuals = dashboard.querySelectorAll('.home-visual');
+        const map = dashboard.querySelector('.home-map-panel');
+        const mapHeading = map.querySelector('.home-card-header');
+        const mapCanvas = map.querySelector('.home-map');
+        const mapOptions = dashboard.querySelector('.home-map-options');
+        const diagnosisDetails = dashboard.querySelector('.home-diagnosis-panel');
         const referrals = dashboard.querySelector('.home-referrals');
-        const summary = dashboard.querySelector('.summary-cards');
         const referralSlot = document.createComment('Desktop referrals position');
         referrals.before(referralSlot);
         const update = () => {
-            (mobile.matches ? summary : referralSlot).after(referrals);
-            visuals.forEach(visual => { visual.open = !mobile.matches; });
+            (mobile.matches ? map : referralSlot).after(referrals);
+            if (mobile.matches) mapCanvas.after(mapHeading);
+            else mapCanvas.before(mapHeading);
+            map.open = true;
+            mapOptions.open = !mobile.matches;
+            diagnosisDetails.open = !mobile.matches;
         };
         update();
         mobile.addEventListener('change', update);

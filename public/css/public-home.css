@@ -392,7 +392,6 @@
     }
 
     .public-home .nav-container {
-        justify-content: flex-start;
         height: auto;
         min-height: 56px;
         gap: 8px;

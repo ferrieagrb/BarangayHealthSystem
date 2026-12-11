@@ -856,11 +856,13 @@ body.theme-dark .c-home {
     font-size: 13px;
     font-weight: 600;
 }
-.c-home .c-ann-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+.c-home .c-ann-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 8px; }
 .c-home .c-ann-control-buttons { display: flex; gap: 8px; }
 .c-home .c-ann-arrow { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border: 1px solid #c9d8ed; border-radius: 10px; background: #fff; color: #173b82; font-size: 22px; cursor: pointer; }
 .c-home .c-ann-arrow:hover { background: #edf4ff; }
 .c-home .c-ann-arrow:disabled { opacity: .4; cursor: not-allowed; }
+.c-home .c-ann-pause { width: auto; min-width: 44px; padding-inline: 8px; font-size: 13px; }
+.c-home .c-ann-pause[hidden] { display: none; }
 .c-home .c-ann-indicator { color: #53657c; font-size: 13px; font-weight: 700; }
 .c-home .c-ann-priority { display: inline-block; margin: 0 0 10px 7px; padding: 4px 8px; border-radius: 999px; background: #fee2e2; color: #991b1b; font-size: 11px; font-weight: 600; vertical-align: middle; }
 .c-home .c-heading a {
@@ -1638,6 +1640,7 @@ body.theme-dark .c-home {
                         <div class="c-ann-controls">
                             <span class="c-ann-indicator" id="citizenAnnouncementIndicator">Announcement 1 of {{ $sortedAnnouncements->count() }}</span>
                             <div class="c-ann-control-buttons">
+                                <button type="button" class="c-ann-arrow c-ann-pause" id="citizenAnnouncementPause" aria-label="Pause automatic announcement rotation" hidden>Pause</button>
                                 <button type="button" class="c-ann-arrow" id="citizenAnnouncementPrev" aria-label="Previous announcement">‹</button>
                                 <button type="button" class="c-ann-arrow" id="citizenAnnouncementNext" aria-label="Next announcement">›</button>
                             </div>

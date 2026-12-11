@@ -20,6 +20,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const selectedMedicineLabel = document.getElementById("selectedMedicineLabel");
 
     function closeMedicinePickerModal() {
+        if (!medicinePickerModal) return;
 
         medicinePickerModal.classList.remove("active");
 
@@ -100,6 +101,8 @@ document.addEventListener("DOMContentLoaded", function () {
         updateMedicineSourceFields();
     }
     setEditGatedState(false);
+
+    const diagnosisForm = document.getElementById('diagnosisForm');
 
     const diagnosisInput =
 

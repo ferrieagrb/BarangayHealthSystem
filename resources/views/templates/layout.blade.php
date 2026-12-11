@@ -90,7 +90,6 @@
     <script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/sidebar-navigation.js') }}?v={{ filemtime(public_path('js/sidebar-navigation.js')) }}" defer></script>
     <link rel="stylesheet" href="{{ asset('css/typography.css') }}?v={{ filemtime(public_path('css/typography.css')) }}">
     @include('partials.mobile-layout-assets')
-    @include('partials.select-picker-assets')
 </head>
 <body data-appearance-role="{{ auth()->user()->role }}" class="theme-{{ $currentTheme }} font-{{ $currentFontSize }}">
 @include('partials.global-loader')
@@ -233,7 +232,7 @@
     <div class="main-content">
         <div class="top-bar" id="accountHeader">
             <button type="button" id="bhwMobileMenuButton" aria-label="Open navigation menu" aria-controls="bhwSidebar" aria-expanded="false" hidden>
-                <i class="bx bx-menu" aria-hidden="true"></i>
+                <i class="navigation-menu-icon" aria-hidden="true"></i>
                 <span>Menu</span>
             </button>
             @include('templates.partials.mobile-account-brand', ['homeUrl' => url('/home'), 'roleLabel' => 'BHW'])

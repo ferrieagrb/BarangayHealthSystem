@@ -15,7 +15,7 @@ body[data-appearance-role="superadmin"] .main-content {
 .sa-account > div:last-child { min-width: 0; }
 .sa-account strong { display: block; font-size: 12px; font-weight: 600; overflow-wrap: anywhere; }
 .sa-account small { display: block; font-size: 10px; color: var(--theme-muted); }
-.sa-avatar { display: grid; place-items: center; flex-shrink: 0; width: 34px; height: 34px; border: 1px solid var(--theme-border); border-radius: 10px; background: var(--theme-raised); color: var(--theme-brand); font-size: 14px; font-weight: 600; }
+.sa-avatar { display: grid; place-items: center; flex-shrink: 0; width: 34px; height: 34px; border: 1px solid var(--theme-border); border-radius: 10px; background: var(--theme-raised); color: var(--theme-link); font-size: 14px; font-weight: 600; }
 body[data-appearance-role="superadmin"] .sidebar-nav a[aria-current="page"],
 body[data-appearance-role="superadmin"] .sidebar-bottom a[aria-current="page"] { background: #ffffff18; box-shadow: inset 3px 0 #a9cef6; }
 body[data-appearance-role="superadmin"] .main-content :is(.page-top, .audit-page-header, .settings-page-header) { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; margin: 0 0 24px; }

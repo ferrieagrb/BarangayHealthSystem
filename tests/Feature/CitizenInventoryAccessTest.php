@@ -40,7 +40,6 @@ class CitizenInventoryAccessTest extends TestCase
     {
         foreach ([
             ['POST', '/supplies'],
-            ['PUT', '/supplies/1'],
             ['DELETE', '/supplies/1'],
             ['DELETE', '/supplies/catalog/1'],
             ['POST', '/supplies/store'],
@@ -52,6 +51,8 @@ class CitizenInventoryAccessTest extends TestCase
         ] as [$method, $url]) {
             $this->json($method, $url, ['quantity' => 1])->assertForbidden();
         }
+
+        $this->putJson('/supplies/1', ['quantity' => 1])->assertStatus(405);
     }
 
     public function test_removed_vehicle_endpoint_is_unavailable(): void
