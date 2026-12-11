@@ -6,6 +6,7 @@
 <script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/pagination.js') }}?v={{ is_file(public_path('js/pagination.js')) ? filemtime(public_path('js/pagination.js')) : '1' }}" defer></script>
 @include('partials.input-autocomplete-assets')
 @include('partials.button-action-assets')
+@include('partials.select-picker-assets')
 @if(auth()->check())
     @include('partials.medical-autocomplete-assets')
 @endif

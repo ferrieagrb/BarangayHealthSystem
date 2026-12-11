@@ -4,12 +4,8 @@
     $initials = mb_strtoupper(implode('', array_map(fn ($part) => mb_substr($part, 0, 1), array_slice($nameParts, 0, 2))));
 @endphp
 <a class="mobile-header-brand" href="{{ $homeUrl }}" aria-label="Amuyong dashboard" hidden>
-    @if($roleLabel === 'BHW')
-        <span class="mobile-header-wordmark">Barangay Amuyong<br>BHEAMS</span>
-    @else
-        <img src="{{ asset('images/barangay-amuyong.png') }}" alt="" width="32" height="32">
-        <span>Amuyong</span>
-    @endif
+    <img src="{{ asset('images/barangay-amuyong.png') }}" alt="" width="32" height="32">
+    <span>Amuyong</span>
 </a>
 <div class="mobile-header-account" hidden>
     <span class="mobile-header-avatar" aria-hidden="true">{{ $initials }}</span>

@@ -90,7 +90,6 @@
     <script nonce="{{ request()->attributes->get('csp_nonce') }}" src="{{ asset('js/sidebar-navigation.js') }}?v={{ filemtime(public_path('js/sidebar-navigation.js')) }}" defer></script>
     <link rel="stylesheet" href="{{ asset('css/typography.css') }}?v={{ filemtime(public_path('css/typography.css')) }}">
     @include('partials.mobile-layout-assets')
-    @include('partials.select-picker-assets')
 </head>
 <body data-appearance-role="{{ auth()->user()->role }}" class="theme-{{ $currentTheme }} font-{{ $currentFontSize }}">
 @include('partials.global-loader')

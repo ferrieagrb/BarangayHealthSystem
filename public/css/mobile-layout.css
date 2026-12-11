@@ -139,28 +139,6 @@
 
     .mobile-header-brand img { display: block; flex: none; width: 32px; height: 32px; object-fit: contain; }
 
-    body[data-appearance-role="bhw"] .main-content #accountHeader .mobile-header-brand {
-        flex: 1 1 auto;
-        min-width: 0;
-        font-size: clamp(10px, 3.7vw, 14px);
-        line-height: 1.2;
-        white-space: nowrap;
-    }
-
-    body[data-appearance-role="bhw"] .main-content #accountHeader .mobile-header-account {
-        flex: 0 1 auto;
-        max-width: 35%;
-    }
-
-    body[data-appearance-role="bhw"] .dashboard #bhwSidebar ~ .main-content > #accountHeader {
-        min-height: 46px;
-        margin-block-start: calc(-1 * max(10px, env(safe-area-inset-top)));
-        margin-inline: calc(-1 * var(--mobile-gutter));
-        padding: 0 8px;
-        border-width: 0 0 1px;
-        border-radius: 0;
-    }
-
     .main-content .mobile-header-account {
         display: flex;
         align-items: center;
@@ -185,6 +163,7 @@
     }
 
     .mobile-header-account-label { min-width: 0; }
+    #bhwSidebar ~ .main-content .mobile-header-account-label { text-align: end; }
     .mobile-header-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; font-weight: 600; }
     .mobile-header-role { display: block; color: var(--theme-muted); font-size: 10px; white-space: nowrap; }
 
